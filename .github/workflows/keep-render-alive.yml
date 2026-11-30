@@ -1,9 +1,9 @@
 name: Keep Render Backend Alive
 
 on:
-  schedule:
-    # Run every 8 minutes (Render sleeps after 15 minutes of inactivity)
-    - cron: '*/8 * * * *'
+  # Scheduled cron disabled in favor of 9 AM - 10 PM IST cron-job.org keep-alive (keeps Render within 750 free hrs/mo)
+  # schedule:
+  #   - cron: '*/8 * * * *'
   workflow_dispatch:
 
 concurrency:
