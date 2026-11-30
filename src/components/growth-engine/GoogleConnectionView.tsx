@@ -272,7 +272,7 @@ export const GoogleConnectionView: React.FC = () => {
               {currentState === 'NOT_CONNECTED' && 'Next Action: Complete Setup in Google Cloud Console'}
             </h3>
             <p className="text-xs text-slate-400 mt-1 leading-relaxed">
-              {currentState === 'NOT_CONFIGURED' && 'Create an OAuth 2.0 Web Client in Google Cloud Console. Set Redirect URI to https://rais-growth-backend.onrender.com/api/v1/google/callback, then add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.'}
+              {currentState === 'NOT_CONFIGURED' && 'Create an OAuth 2.0 Web Client in Google Cloud Console. Set Redirect URI to https://rais-growth-backend-vdmt.onrender.com/api/v1/google/callback, then add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET.'}
               {currentState === 'AUTHORIZATION_PENDING' && 'Client credentials detected in backend/.env. Click "Connect Google" above to grant profile management permissions to RAIS Agencies.'}
               {currentState === 'API_ACCESS_NOT_APPROVED' && 'Google restricts GBP API access. The application draft is prepared in docs/GOOGLE_BUSINESS_PROFILE_API_ACCESS_APPLICATION.md. Submit the form to Google and await manual approval (~14 business days).'}
               {currentState === 'CONNECTED' && 'RAIS Agencies is officially authenticated with Google Business Profile. Location information and review synchronization are operational.'}
@@ -346,7 +346,7 @@ export const GoogleConnectionView: React.FC = () => {
               <span>Production Setup (Google Cloud Console)</span>
             </h2>
             <button
-              onClick={() => copyConfig('USE_MOCK_GBP=False\nGOOGLE_CLIENT_ID=\nGOOGLE_CLIENT_SECRET=\nGOOGLE_REDIRECT_URI=https://rais-growth-backend.onrender.com/api/v1/google/callback\nFRONTEND_URL=https://dataengineer-irfan.github.io/RAIS-AGENCIES')}
+              onClick={() => copyConfig('USE_MOCK_GBP=False\nGOOGLE_CLIENT_ID=\nGOOGLE_CLIENT_SECRET=\nGOOGLE_REDIRECT_URI=https://rais-growth-backend-vdmt.onrender.com/api/v1/google/callback\nFRONTEND_URL=https://dataengineer-irfan.github.io/RAIS-AGENCIES')}
               className="text-slate-400 hover:text-slate-200 text-xs flex items-center gap-1"
             >
               {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
@@ -366,13 +366,13 @@ export const GoogleConnectionView: React.FC = () => {
               <li>
                 Add Authorized JavaScript origin:
                 <code className="block bg-[#070b14] p-1.5 rounded mt-1 font-mono text-[10px] text-amber-300">
-                  https://rais-growth-backend.onrender.com
+                  https://rais-growth-backend-vdmt.onrender.com
                 </code>
               </li>
               <li>
                 Add Authorized Redirect URI:
                 <code className="block bg-[#070b14] p-1.5 rounded mt-1 font-mono text-[10px] text-amber-300">
-                  https://rais-growth-backend.onrender.com/api/v1/google/callback
+                  https://rais-growth-backend-vdmt.onrender.com/api/v1/google/callback
                 </code>
               </li>
               <li>

@@ -2,7 +2,7 @@
 
 const API_HOST =
   (import.meta as any).env?.VITE_GROWTH_ENGINE_API_URL ||
-  'https://rais-growth-backend.onrender.com';
+  'https://rais-growth-backend-vdmt.onrender.com';
 const BASE_URL = `${API_HOST.replace(/\/$/, '')}/api/v1`;
 
 const TOKEN_STORAGE_KEY = 'rais_admin_jwt';

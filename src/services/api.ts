@@ -1,6 +1,6 @@
 import { AuthService } from './authService';
 
-const API_HOST = (import.meta as any).env?.VITE_GROWTH_ENGINE_API_URL || 'https://rais-growth-backend.onrender.com';
+const API_HOST = (import.meta as any).env?.VITE_GROWTH_ENGINE_API_URL || 'https://rais-growth-backend-vdmt.onrender.com';
 const BASE_URL = `${API_HOST.replace(/\/$/, '')}/api/v1`;
 
 async function authFetch(url: string, init: RequestInit = {}): Promise<Response> {

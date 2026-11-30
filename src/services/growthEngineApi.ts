@@ -3,7 +3,7 @@
  * Connects the public website and admin portal to the live cloud backend on Render.
  */
 
-const API_BASE = (import.meta as any).env?.VITE_GROWTH_ENGINE_API_URL || 'https://rais-growth-backend.onrender.com';
+const API_BASE = (import.meta as any).env?.VITE_GROWTH_ENGINE_API_URL || 'https://rais-growth-backend-vdmt.onrender.com';
 
 export interface GoogleConnectionStatus {
   status: 'NOT_CONFIGURED' | 'API_ACCESS_NOT_APPROVED' | 'NOT_CONNECTED' | 'AUTHORIZATION_PENDING' | 'CONNECTED' | 'TOKEN_EXPIRED' | 'ACCESS_REVOKED' | 'API_ERROR';
