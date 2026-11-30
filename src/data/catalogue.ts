@@ -114,7 +114,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 Packet',
     hsn: '02071400',
     price: 180.0,
-    image: '/assets/products/enhanced_chicken-001.jpg',
+    image: '/assets/enhanced_insta_photos/01_Frozen_Chicken/triken_chicken_momos_pack_details.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from TRIKEN. Pack size: 1 Packet. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -127,7 +127,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '02071400',
     price: 340.0,
-    image: '/assets/products/enhanced_chicken-002.jpg',
+    image: '/assets/enhanced_insta_photos/01_Frozen_Chicken/itc_crunchy_chicken_nuggets_highres.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from Master Chef. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -140,7 +140,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1.1 KG',
     hsn: '02071400',
     price: 430.0,
-    image: '/assets/products/enhanced_chicken-003.jpg',
+    image: '/assets/enhanced_insta_photos/01_Frozen_Chicken/itc_chicken_breast_strips_1kg.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from RAIS Master. Pack size: 1.1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -153,7 +153,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '02071400',
     price: 325.0,
-    image: '/assets/products/enhanced_chicken-004.jpg',
+    image: '/assets/products/chicken_patty.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Nutrich. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -166,7 +166,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '02071400',
     price: 350.0,
-    image: '/assets/products/enhanced_chicken-005.jpg',
+    image: '/assets/enhanced_insta_photos/01_Frozen_Chicken/itc_chicken_popcorn_pack_highres.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Nutrich. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -179,7 +179,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '500g',
     hsn: '02071400',
     price: 180.0,
-    image: '/assets/products/enhanced_chicken-006.jpg',
+    image: '/assets/enhanced_insta_photos/01_Frozen_Chicken/itc_chicken_spring_roll_pack.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from RAIS Master. Pack size: 500g. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -192,7 +192,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '2.5 KG',
     hsn: '20041000',
     price: 285.0,
-    image: '/assets/products/enhanced_veg-001.jpg',
+    image: '/assets/enhanced_insta_photos/02_Veg_Snacks/amul_french_fries_9mm.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from AMUL. Pack size: 2.5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -205,7 +205,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1.5 KG',
     hsn: '20041000',
     price: 245.0,
-    image: '/assets/products/enhanced_veg-002.jpg',
+    image: '/assets/enhanced_insta_photos/02_Veg_Snacks/chill_fill_aloo_tikki_1_5kg.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from Chill Fill. Pack size: 1.5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -218,7 +218,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '20041000',
     price: 320.0,
-    image: '/assets/products/enhanced_veg-003.jpg',
+    image: '/images/products/itc_crispy_cheese_fills.webp',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Godrej. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -231,7 +231,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '20041000',
     price: 510.0,
-    image: '/assets/products/enhanced_veg-004.jpg',
+    image: '/images/products/paneer_pops.png',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Godrej. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -244,7 +244,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '20041000',
     price: 360.0,
-    image: '/assets/products/enhanced_veg-005.jpg',
+    image: '/images/products/itc_cheese_jalapeno_nuggets.webp',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Godrej. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -257,7 +257,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '2.5kg',
     hsn: '20041000',
     price: 280.0,
-    image: '/assets/products/enhanced_veg-006.jpg',
+    image: '/assets/enhanced_insta_photos/02_Veg_Snacks/hup_hup_french_fries_6mm.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from Hup Hup / Amul. Pack size: 2.5kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -270,7 +270,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 Packet',
     hsn: '20041000',
     price: 165.0,
-    image: '/assets/products/triken_veg_momos_pack.jpg',
+    image: '/images/products/veg_momos.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from TRIKEN. Pack size: 1 Packet (approx. 25 pcs). Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -283,7 +283,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '20041000',
     price: 350.0,
-    image: '/assets/products/enhanced_veg-008.jpg',
+    image: '/images/products/itc_cheesy_corn_triangles.webp',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from ITC Master Chef. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -296,7 +296,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1.2kg',
     hsn: '20041000',
     price: 220.0,
-    image: '/assets/products/enhanced_veg-009.jpg',
+    image: '/images/products/itc_veg_burger_patty.webp',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from ITC / Chilli Fill. Pack size: 1.2kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -309,7 +309,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1.02 KG',
     hsn: '20041000',
     price: 530.0,
-    image: '/assets/products/enhanced_veg-010.jpg',
+    image: '/assets/products/itc_spicy_paneer_patty_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from ITC Master Chef. Pack size: 1.02 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -322,7 +322,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1.5 KG',
     hsn: '20041000',
     price: 340.0,
-    image: '/assets/products/enhanced_veg-011.jpg',
+    image: '/images/products/mccain_french_fries.png',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from MC cain. Pack size: 1.5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -335,7 +335,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1.5 KG',
     hsn: '20041000',
     price: 370.0,
-    image: '/assets/products/enhanced_veg-012.jpg',
+    image: '/assets/enhanced_insta_photos/02_Veg_Snacks/mccain_smiles_crispy_happy_potatoes_1kg.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from MC cain. Pack size: 1.5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -374,7 +374,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1L',
     hsn: '04061000',
     price: undefined,
-    image: '/assets/products/enhanced_dairy-001.jpg',
+    image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/madhusudan_fresh_cream_carton_fruit_bowl.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Amul. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -387,7 +387,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '500g',
     hsn: '04061000',
     price: 120.0,
-    image: '/assets/products/enhanced_dairy-002.jpg',
+    image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/nutrilite_professional_butter_boxes.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from Nutrilite. Pack size: 500g. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -400,7 +400,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '765g',
     hsn: '04061000',
     price: 450.0,
-    image: '/assets/products/enhanced_dairy-003.jpg',
+    image: '/assets/products/milky_mist_cheese_slices_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Milky Mist. Pack size: 765g. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -413,7 +413,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '04061000',
     price: 460.0,
-    image: '/assets/products/enhanced_dairy-004.jpg',
+    image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/milky_mist_mozzarella_diced_packs.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from Milky Mist. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -426,7 +426,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '2KG',
     hsn: '04061000',
     price: 910.0,
-    image: '/assets/products/enhanced_dairy-005.jpg',
+    image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/milky_mist_mozzarella_2kg_pack_studio.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Milky Mist. Pack size: 2KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -439,7 +439,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg',
     hsn: '04061000',
     price: 465.0,
-    image: '/assets/products/enhanced_dairy-006.jpg',
+    image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/milky_mist_malai_paneer_cubes_1kg.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Milky Mist. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -452,7 +452,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '04061000',
     price: 420.0,
-    image: '/assets/products/enhanced_dairy-007.jpg',
+    image: '/assets/enhanced_insta_photos/02_Veg_Snacks/chill_fill_potato_cheese_shotz_1kg.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Chill Fill. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -465,7 +465,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg',
     hsn: '04061000',
     price: 100.0,
-    image: '/assets/products/enhanced_dairy-008.jpg',
+    image: '/assets/enhanced_insta_photos/02_Veg_Snacks/american_sweet_corn_1kg.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Fresh Agro. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -478,7 +478,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1L Pouch',
     hsn: '04029110',
     price: 210.0,
-    image: '/assets/products/enhanced_dairy-001.jpg',
+    image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/madhusudan_fresh_cream_carton_fruit_bowl.jpg',
     isFeatured: true,
     description: 'Rich culinary dairy fresh cream from Sudarshan for butter chicken gravies, restaurant paneer curries, white sauce pasta, and cafe desserts. Fresh cream sudarshan dairy cream.'
   },
@@ -491,7 +491,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 Pc',
     hsn: '19059090',
     price: 10.0,
-    image: '/assets/products/enhanced_bakery-001.jpg',
+    image: '/assets/products/burger_buns.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from Bake Fresh. Pack size: 1 Pc. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -504,7 +504,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 Packet',
     hsn: '19059090',
     price: 35.0,
-    image: '/assets/products/enhanced_bakery-002.jpg',
+    image: '/images/products/pizza_base.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from Bake Fresh. Pack size: 1 Packet. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -517,7 +517,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5 Pcs',
     hsn: '19059090',
     price: 100.0,
-    image: '/assets/products/enhanced_bakery-003.jpg',
+    image: '/images/products/pizza_base.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Bake Fresh. Pack size: 5 Pcs. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -530,7 +530,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: 'Commercial Pack',
     hsn: '19059090',
     price: 105.0,
-    image: '/assets/products/enhanced_bakery-004.jpg',
+    image: '/assets/enhanced_insta_photos/05_Bakery_Breading/signature_tortilla_wraps_stack.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Signature. Pack size: Commercial Pack. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -543,7 +543,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: 'Commercial Pack',
     hsn: '19059090',
     price: 85.0,
-    image: '/assets/products/enhanced_bakery-005.jpg',
+    image: '/assets/enhanced_insta_photos/05_Bakery_Breading/fresh2go_tortilla_wrap_8_5_inch.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Signature. Pack size: Commercial Pack. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -556,7 +556,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg',
     hsn: '21039090',
     price: undefined,
-    image: '/assets/products/enhanced_sauces-001.jpg',
+    image: '/images/products/foodrite_mayonnaise.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -569,7 +569,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '800g Tin',
     hsn: '20058000',
     price: 165.0,
-    image: '/assets/products/enhanced_sauces-002.jpg',
+    image: '/assets/enhanced_insta_photos/06_Canned_Syrups/habit_canned_mushrooms_babycorn_jalapenos.jpg',
     isFeatured: true,
     description: 'Crisp tender whole baby corn in brine from Habit. Essential for Chinese wok dishes, pizza toppings, fried rice, manchurian, and cafe stir-fry. Habit baby cor.'
   },
@@ -582,7 +582,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '800g Tin',
     hsn: '20031000',
     price: 185.0,
-    image: '/assets/products/enhanced_sauces-003.jpg',
+    image: '/assets/enhanced_insta_photos/06_Canned_Syrups/habit_canned_mushrooms_babycorn_jalapenos.jpg',
     isFeatured: true,
     description: 'Premium whole button mushrooms in brine from Habit. Ready-to-slice topping for commercial pizzerias, pastas, burger stuffing, and continental gravies. Habit button musroom.'
   },
@@ -595,7 +595,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG Pouch',
     hsn: '21039090',
     price: 180.0,
-    image: '/assets/products/enhanced_sauces-004.jpg',
+    image: '/assets/products/spics_sauce_5kg_hd.jpg',
     isFeatured: true,
     description: "Chef-grade finishing culinary sauce from Spic's for sizzling platters, continental kitchen marinades, and cafe gravies. Spics curilinary sause."
   },
@@ -608,7 +608,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg',
     hsn: '21039090',
     price: 315.0,
-    image: '/assets/products/enhanced_sauces-005.jpg',
+    image: '/assets/products/delmonte_tandoori_mayo_hd.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -621,7 +621,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: 'Commercial Pack',
     hsn: '21039090',
     price: 120.0,
-    image: '/assets/products/enhanced_sauces-006.jpg',
+    image: '/assets/products/delmonte_ketchup_bottle.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Del Monte. Pack size: Commercial Pack. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -634,7 +634,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg',
     hsn: '21039090',
     price: 195.0,
-    image: '/assets/products/enhanced_sauces-007.jpg',
+    image: '/assets/products/delmonte_creamy_cheese.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -647,7 +647,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '8g Pkt Dispenser',
     hsn: '21039090',
     price: 75.2,
-    image: '/assets/products/enhanced_sauces-008.jpg',
+    image: '/assets/products/ketchup_sachets_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Del Monte. Pack size: 8g Pkt Dispenser. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -660,7 +660,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg',
     hsn: '21039090',
     price: 170.0,
-    image: '/assets/products/enhanced_sauces-009.jpg',
+    image: '/assets/products/delmonte_pizza_pasta_hd.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -673,7 +673,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '3kg Tin',
     hsn: '20059900',
     price: 420.0,
-    image: '/assets/products/enhanced_sauces-010.jpg',
+    image: '/assets/enhanced_insta_photos/06_Canned_Syrups/habit_canned_mushrooms_babycorn_jalapenos.jpg',
     isFeatured: true,
     description: 'Spicy tangy sliced pickled jalapeños from Del Monte for commercial pizza kitchens, loaded nachos, submarine sandwiches, and cafe burgers. Jalapeno sliced.'
   },
@@ -686,7 +686,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg',
     hsn: '21039090',
     price: 230.0,
-    image: '/assets/products/enhanced_sauces-011.jpg',
+    image: '/assets/products/delmonte_barbeque_sauce_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -699,7 +699,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '21039090',
     price: 195.0,
-    image: '/assets/products/enhanced_sauces-012.jpg',
+    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/delmonte_eggless_mayonnaise_premium_pouch.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -712,7 +712,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '8g Packet',
     hsn: '21039090',
     price: 190.0,
-    image: '/assets/products/enhanced_sauces-013.jpg',
+    image: '/assets/products/foodrite_mayo_sachets_pack_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Foodrite. Pack size: 8g Packet. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -738,7 +738,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '21039090',
     price: 65.0,
-    image: '/assets/products/enhanced_sauces-015.jpg',
+    image: '/assets/products/foodrite_tomato_ketchup_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -751,7 +751,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5 KG',
     hsn: '21039090',
     price: 280.0,
-    image: '/assets/products/enhanced_sauces-016.jpg',
+    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Foodrite. Pack size: 5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -764,7 +764,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5kg Can',
     hsn: '21039090',
     price: 360.0,
-    image: '/assets/products/enhanced_sauces-017.jpg',
+    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Foodrite. Pack size: 5kg Can. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -777,7 +777,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '9g Packet',
     hsn: '21039090',
     price: 70.0,
-    image: '/assets/products/enhanced_sauces-018.jpg',
+    image: '/assets/products/ketchup_sachets_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Mayank Gold. Pack size: 9g Packet. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -803,7 +803,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5 KG Jar',
     hsn: '21039090',
     price: 260.0,
-    image: '/assets/products/enhanced_sauces-020.jpg',
+    image: '/assets/products/spics_sauce_5kg_hd.jpg',
     isFeatured: true,
     description: "Extra pungent bulk commercial hot chilli sauce from Spic's for Indo-Chinese wok cooking, fast food noodles, and dipping counters. Spics chilli sause."
   },
@@ -816,7 +816,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '21039090',
     price: 240.0,
-    image: '/assets/products/enhanced_sauces-021.jpg',
+    image: '/assets/products/delmonte_spicy_pizza_pasta_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Commercial Food Service. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -829,7 +829,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5 KG',
     hsn: '21039090',
     price: 260.0,
-    image: '/assets/products/enhanced_sauces-022.jpg',
+    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Commercial Food Service. Pack size: 5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -842,7 +842,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 L Bottle',
     hsn: '22090000',
     price: 28.0,
-    image: '/assets/products/enhanced_sauces-023.jpg',
+    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg',
     isFeatured: true,
     description: 'High purity commercial synthetic white vinegar for Chinese fast food marinations, noodles, manchurian gravies, and pickling. White vinegar veniger.'
   },
@@ -855,7 +855,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg Pouch',
     hsn: '19059090',
     price: 180.0,
-    image: '/assets/products/enhanced_sauces-024.jpg',
+    image: '/assets/products/golden_crown_panko_breadcrumbs.jpg',
     isFeatured: false,
     description: 'Crispy Japanese style panko bread crumbs from Golden Crown for fried chicken nuggets, paneer strips, and crunchy cutlets.'
   },
@@ -868,7 +868,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5kg Can / 1kg Bottle',
     hsn: '21031000',
     price: 85.0,
-    image: '/assets/products/enhanced_sauces-025.jpg',
+    image: '/assets/products/meal_time_dark_soya_5kg.jpg',
     isFeatured: true,
     description: 'Rich dark color and savory umami profile from Meal Time for authentic Indo-Chinese fried rice, noodles, and manchurian gravy. Meal time dark soya sause.'
   },
@@ -881,7 +881,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5kg Can / 1kg Bottle',
     hsn: '21039090',
     price: 75.0,
-    image: '/assets/products/enhanced_sauces-026.jpg',
+    image: '/assets/products/red_sauce_can_5kg_side.jpg',
     isFeatured: true,
     description: 'Sharp tangy and spicy red chilli condiment from Meal Time for street fast food counters, momo dips, wraps, and rolls. Meal time red chilli sause.'
   },
@@ -894,7 +894,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5kg Can / 1kg Bottle',
     hsn: '21039090',
     price: 75.0,
-    image: '/assets/products/enhanced_sauces-027.jpg',
+    image: '/assets/products/meal_time_green_chilli_5kg.jpg',
     isFeatured: true,
     description: 'Zesty green pepper sauce from Meal Time for Indo-Chinese cooking, chaat counters, and snack seasoning. Meal time green chilli sause.'
   },
@@ -907,7 +907,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 Bottle',
     hsn: '21069099',
     price: 290.0,
-    image: '/assets/products/enhanced_syrups-001.jpg',
+    image: '/images/products/mojito_blue_curacao.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1 Bottle. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -972,7 +972,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 Bottle',
     hsn: '21069099',
     price: 290.0,
-    image: '/assets/products/enhanced_syrups-006.jpg',
+    image: '/images/products/mojito_lime_mint.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1 Bottle. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -985,7 +985,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1L',
     hsn: '21069099',
     price: undefined,
-    image: '/assets/products/enhanced_syrups-007.jpg',
+    image: '/assets/products/manama_bar_syrups_shelf.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -998,7 +998,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1L',
     hsn: '21069099',
     price: undefined,
-    image: '/assets/products/enhanced_syrups-008.jpg',
+    image: '/assets/products/manama_bar_syrups_shelf.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1011,7 +1011,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1L',
     hsn: '21069099',
     price: undefined,
-    image: '/assets/products/enhanced_syrups-009.jpg',
+    image: '/assets/products/manama_bar_syrups_shelf.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1024,7 +1024,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1L',
     hsn: '21069099',
     price: undefined,
-    image: '/assets/products/enhanced_syrups-010.jpg',
+    image: '/assets/products/manama_bar_syrups_shelf.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1037,7 +1037,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1L',
     hsn: '21069099',
     price: undefined,
-    image: '/assets/products/enhanced_syrups-011.jpg',
+    image: '/assets/products/manama_bar_syrups_shelf.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1050,7 +1050,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg',
     hsn: '21069099',
     price: 215.0,
-    image: '/assets/products/enhanced_syrups-012.jpg',
+    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/foodrite_thick_chocolate_dressing_bottle.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1063,7 +1063,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg Squeeze Bottle',
     hsn: '21069099',
     price: 240.0,
-    image: '/assets/products/enhanced_syrups-012.jpg',
+    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/foodrite_thick_chocolate_dressing_bottle.jpg',
     isFeatured: true,
     description: 'Smooth decadent rich chocolate syrup from Del Monte for cafe cold coffees, thick milkshakes, sundae ice creams, and waffle toppings. Chocolate syrup delmonte.'
   },
@@ -1076,7 +1076,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg Bottle',
     hsn: '21069099',
     price: 195.0,
-    image: '/assets/products/enhanced_syrups-012.jpg',
+    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/foodrite_thick_chocolate_dressing_bottle.jpg',
     isFeatured: true,
     description: 'High-yield commercial chocolate syrup from Foodcraft for juice centers, bakery cake drizzles, and thick shake preparation. Chocolate syrup foodcraft.'
   },
@@ -1089,7 +1089,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '09109929',
     price: 350.0,
-    image: '/assets/products/enhanced_spices-001.jpg',
+    image: '/images/products/chilli_powder.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Pure Spices. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1128,7 +1128,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 kg',
     hsn: '09109929',
     price: 350.0,
-    image: '/assets/products/enhanced_spices-004.jpg',
+    image: '/assets/products/chilli_flakes.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from BHARAT. Pack size: 1 kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1141,7 +1141,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1/2kg',
     hsn: '09109929',
     price: 310.0,
-    image: '/assets/products/big_bell_oregano.jpg',
+    image: '/assets/products/big_bell_oregano_back.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from VKL. Pack size: 1/2kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1154,7 +1154,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '09109929',
     price: 200.0,
-    image: '/assets/products/enhanced_spices-006.jpg',
+    image: '/images/products/turmeric_powder.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Pure Spices. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1167,7 +1167,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1kg',
     hsn: '09109929',
     price: 315.0,
-    image: '/assets/products/enhanced_spices-007.jpg',
+    image: '/assets/enhanced_insta_photos/05_Bakery_Breading/vkl_crispy_cajun_breading_mix_pack.jpg',
     isFeatured: true,
     description: 'Verified commercial wholesale supply from VKL. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1180,7 +1180,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '09109929',
     price: 370.0,
-    image: '/assets/products/enhanced_spices-008.jpg',
+    image: '/assets/products/chefs_art_hot_spicy_marinade.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from VKL. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1193,7 +1193,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '250g',
     hsn: '09109929',
     price: 150.0,
-    image: '/assets/products/enhanced_spices-009.jpg',
+    image: '/assets/products/vkl_peri_peri_sprinkler_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Pure Spices. Pack size: 250g. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1245,7 +1245,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '48192020',
     price: 120.0,
-    image: '/assets/products/enhanced_packaging-004.jpg',
+    image: '/assets/products/butter_paper_pack_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1284,7 +1284,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 Packet',
     hsn: '48192020',
     price: 50.0,
-    image: '/assets/products/enhanced_packaging-007.jpg',
+    image: '/assets/products/mayo_portion_cups.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 1 Packet. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1310,7 +1310,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '100 Nos',
     hsn: '48192020',
     price: 600.0,
-    image: '/assets/products/enhanced_packaging-009.jpg',
+    image: '/images/products/kraft_pizza_box.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 100 Nos. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1323,7 +1323,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '100 Nos',
     hsn: '48192020',
     price: 800.0,
-    image: '/assets/products/enhanced_packaging-010.jpg',
+    image: '/images/products/kraft_pizza_box.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 100 Nos. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },
@@ -1336,7 +1336,7 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1 KG',
     hsn: '48192020',
     price: 17.0,
-    image: '/assets/products/enhanced_packaging-011.jpg',
+    image: '/assets/products/tissue_papers_pack_hd.jpg',
     isFeatured: false,
     description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
   },

@@ -54,6 +54,7 @@ export const AnalyticsView: React.FC = () => {
   };
 
   // Determine explicit telemetry state (Strict 4-state authenticity model + restricted API access state)
+  const isInitialLoading = loading && !data;
   const currentState: TelemetryState = 
     data?.status === 'LIVE_DATA_AVAILABLE' ? 'LIVE_DATA_AVAILABLE' :
     data?.status === 'CONNECTED_BUT_NO_DATA' ? 'CONNECTED_BUT_NO_DATA' :
@@ -73,7 +74,7 @@ export const AnalyticsView: React.FC = () => {
 
   // Strict metric formatter: Unavailable states render '—', genuine zero renders '0'
   const formatMetric = (val: number | null | undefined, unit: string = ''): string => {
-    if (currentState === 'NOT_CONNECTED' || currentState === 'API_ERROR' || currentState === 'API_ACCESS_NOT_APPROVED' || val === null || val === undefined) {
+    if (isInitialLoading || currentState === 'NOT_CONNECTED' || currentState === 'API_ERROR' || currentState === 'API_ACCESS_NOT_APPROVED' || val === null || val === undefined) {
       return '—';
     }
     return `${val.toLocaleString()}${unit ? ' ' + unit : ''}`;
@@ -89,31 +90,37 @@ export const AnalyticsView: React.FC = () => {
             <h1 className="text-xl font-bold text-white">Google Business Profile Performance Telemetry</h1>
             
             {/* Status Badge */}
-            {currentState === 'NOT_CONNECTED' && (
+            {isInitialLoading && (
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 flex items-center gap-1">
+                <RefreshCw className="w-3 h-3 animate-spin" />
+                <span>SYNCING TELEMETRY</span>
+              </span>
+            )}
+            {!isInitialLoading && currentState === 'NOT_CONNECTED' && (
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1">
                 <AlertCircle className="w-3 h-3" />
                 <span>NOT CONNECTED</span>
               </span>
             )}
-            {currentState === 'CONNECTED_BUT_NO_DATA' && (
+            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && (
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 flex items-center gap-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>CONNECTED (ZERO INTERACTIONS)</span>
               </span>
             )}
-            {currentState === 'LIVE_DATA_AVAILABLE' && (
+            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && (
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                 <CheckCircle2 className="w-3 h-3" />
                 <span>LIVE AUTHENTICATED DATA</span>
               </span>
             )}
-            {currentState === 'API_ACCESS_NOT_APPROVED' && (
+            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && (
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 flex items-center gap-1">
                 <ShieldAlert className="w-3 h-3 text-amber-400" />
                 <span>API ACCESS PENDING GOOGLE APPROVAL</span>
               </span>
             )}
-            {currentState === 'API_ERROR' && (
+            {!isInitialLoading && currentState === 'API_ERROR' && (
               <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center gap-1">
                 <ShieldAlert className="w-3 h-3" />
                 <span>API ERROR</span>
@@ -122,25 +129,28 @@ export const AnalyticsView: React.FC = () => {
           </div>
 
           <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
-            {currentState === 'NOT_CONNECTED' && (
+            {isInitialLoading && (
+              <span>Syncing live Google Maps & Search performance telemetry from Google Business Profile API...</span>
+            )}
+            {!isInitialLoading && currentState === 'NOT_CONNECTED' && (
               <span>Google Cloud OAuth credentials not authorized. Telemetry metrics remain unavailable (<span className="font-mono text-slate-300">—</span>) until connected. No mock data is presented as genuine.</span>
             )}
-            {currentState === 'CONNECTED_BUT_NO_DATA' && (
+            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && (
               <span>Authenticated Google Business Profile API connection active. Google reports zero customer interactions during this reporting window.</span>
             )}
-            {currentState === 'LIVE_DATA_AVAILABLE' && (
+            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && (
               <span>Verified performance telemetry powered directly by official Google Business Profile Performance API.</span>
             )}
-            {currentState === 'API_ACCESS_NOT_APPROVED' && (
+            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && (
               <span className="text-amber-300">Google Business Profile API access is restricted and awaiting Google approval (~14 business days). See docs/GOOGLE_BUSINESS_PROFILE_API_ACCESS_APPLICATION.md. Telemetry counters remain unavailable (<span className="font-mono text-slate-300">—</span>).</span>
             )}
-            {currentState === 'API_ERROR' && (
+            {!isInitialLoading && currentState === 'API_ERROR' && (
               <span className="text-rose-300">API Error: {data?.error_message || 'Failed to retrieve telemetry from Google API. Check network and OAuth permissions.'}</span>
             )}
           </p>
 
           <div className="mt-2 text-[11px] text-slate-500 flex items-center gap-2">
-            <span>Provenance: <strong className="text-slate-400">{data?.source || 'Unconnected'}</strong></span>
+            <span>Provenance: <strong className="text-slate-400">{data?.source || (isInitialLoading ? 'Syncing...' : 'Unconnected')}</strong></span>
             <span>•</span>
             <span>Reporting: <strong className="text-slate-400">{data?.date_range || 'Past 30 Days'}</strong></span>
           </div>
@@ -172,11 +182,12 @@ export const AnalyticsView: React.FC = () => {
           </div>
           <div className="text-2xl font-black text-white">{formatMetric(totalViews)}</div>
           <div className="text-[11px] text-slate-500 mt-2">
-            {currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
-            {currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
-            {currentState === 'API_ERROR' && 'Unavailable (API Error)'}
-            {currentState === 'CONNECTED_BUT_NO_DATA' && '0 views reported by Google'}
-            {currentState === 'LIVE_DATA_AVAILABLE' && 'Verified views across Search & Maps'}
+            {isInitialLoading && 'Syncing Google Maps telemetry...'}
+            {!isInitialLoading && currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
+            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
+            {!isInitialLoading && currentState === 'API_ERROR' && 'Unavailable (API Error)'}
+            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && '0 views reported by Google'}
+            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && 'Verified views across Search & Maps'}
           </div>
         </div>
 
@@ -188,11 +199,12 @@ export const AnalyticsView: React.FC = () => {
           </div>
           <div className="text-2xl font-black text-white">{formatMetric(metrics?.call_clicks, 'Calls')}</div>
           <div className="text-[11px] text-slate-500 mt-2">
-            {currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
-            {currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
-            {currentState === 'API_ERROR' && 'Unavailable (API Error)'}
-            {currentState === 'CONNECTED_BUT_NO_DATA' && '0 call clicks reported by Google'}
-            {currentState === 'LIVE_DATA_AVAILABLE' && 'Customer call clicks from profile'}
+            {isInitialLoading && 'Syncing Google Maps telemetry...'}
+            {!isInitialLoading && currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
+            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
+            {!isInitialLoading && currentState === 'API_ERROR' && 'Unavailable (API Error)'}
+            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && '0 call clicks reported by Google'}
+            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && 'Customer call clicks from profile'}
           </div>
         </div>
 
@@ -204,11 +216,12 @@ export const AnalyticsView: React.FC = () => {
           </div>
           <div className="text-2xl font-black text-white">{formatMetric(metrics?.direction_requests, 'Visits')}</div>
           <div className="text-[11px] text-slate-500 mt-2">
-            {currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
-            {currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
-            {currentState === 'API_ERROR' && 'Unavailable (API Error)'}
-            {currentState === 'CONNECTED_BUT_NO_DATA' && '0 directions requested from Google Maps'}
-            {currentState === 'LIVE_DATA_AVAILABLE' && 'Customer navigation requests to hub'}
+            {isInitialLoading && 'Syncing Google Maps telemetry...'}
+            {!isInitialLoading && currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
+            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
+            {!isInitialLoading && currentState === 'API_ERROR' && 'Unavailable (API Error)'}
+            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && '0 directions requested from Google Maps'}
+            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && 'Customer navigation requests to hub'}
           </div>
         </div>
 
@@ -220,11 +233,12 @@ export const AnalyticsView: React.FC = () => {
           </div>
           <div className="text-2xl font-black text-white">{formatMetric(metrics?.website_clicks, 'Clicks')}</div>
           <div className="text-[11px] text-slate-500 mt-2">
-            {currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
-            {currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
-            {currentState === 'API_ERROR' && 'Unavailable (API Error)'}
-            {currentState === 'CONNECTED_BUT_NO_DATA' && '0 web clicks reported by Google'}
-            {currentState === 'LIVE_DATA_AVAILABLE' && 'Clicks to dataengineer-irfan.github.io'}
+            {isInitialLoading && 'Syncing Google Maps telemetry...'}
+            {!isInitialLoading && currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
+            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
+            {!isInitialLoading && currentState === 'API_ERROR' && 'Unavailable (API Error)'}
+            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && '0 web clicks reported by Google'}
+            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && 'Clicks to dataengineer-irfan.github.io'}
           </div>
         </div>
       </div>
@@ -260,9 +274,10 @@ export const AnalyticsView: React.FC = () => {
               })
             ) : (
               <div className="p-4 bg-[#070b14] border border-slate-800/80 rounded-lg text-xs text-slate-500">
-                {currentState === 'NOT_CONNECTED' && 'Search query telemetry unavailable. Connect Google Business Profile API to view keywords.'}
-                {currentState === 'CONNECTED_BUT_NO_DATA' && 'Zero search query records reported by Google for this 30-day reporting window.'}
-                {currentState === 'API_ERROR' && 'Search query telemetry unavailable due to API error.'}
+                {isInitialLoading && 'Syncing search query telemetry from Google...'}
+                {!isInitialLoading && currentState === 'NOT_CONNECTED' && 'Search query telemetry unavailable. Connect Google Business Profile API to view keywords.'}
+                {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && 'Zero search query records reported by Google for this 30-day reporting window.'}
+                {!isInitialLoading && currentState === 'API_ERROR' && 'Search query telemetry unavailable due to API error.'}
               </div>
             )}
           </div>
@@ -296,13 +311,16 @@ export const AnalyticsView: React.FC = () => {
             </div>
 
             <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-400 leading-relaxed">
-              {currentState === 'NOT_CONNECTED' && (
+              {isInitialLoading && (
+                <span><strong>Status:</strong> Syncing live platform distribution telemetry from Google Business Profile...</span>
+              )}
+              {!isInitialLoading && currentState === 'NOT_CONNECTED' && (
                 <span><strong>Status:</strong> Not connected to Google API. Device breakdown counters will record customer platform origin once Google OAuth is configured.</span>
               )}
-              {currentState === 'CONNECTED_BUT_NO_DATA' && (
+              {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && (
                 <span><strong>Status:</strong> Connected. Google API reports zero platform interactions during this reporting window.</span>
               )}
-              {currentState === 'LIVE_DATA_AVAILABLE' && (
+              {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && (
                 <span><strong>Live Telemetry:</strong> Customer platform impressions verified from official Google Performance API.</span>
               )}
               {currentState === 'API_ERROR' && (

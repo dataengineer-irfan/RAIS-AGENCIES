@@ -82,7 +82,9 @@ export const AutomationDashboardPage: React.FC<AutomationDashboardPageProps> = (
       const isKillSwitch = settings.status === 'fulfilled' ? Boolean(settings.value?.emergency_kill_switch) : false;
       const leadsCount = leads.status === 'fulfilled' && Array.isArray(leads.value) ? leads.value.length : 0;
       const pendingRev = reviews.status === 'fulfilled' && Array.isArray(reviews.value)
-        ? reviews.value.filter(r => !r.has_replied && (!r.reply_drafts || r.reply_drafts.some(d => !d.is_approved))).length 
+        ? reviews.value.filter(
+            r => !r.has_replied && (!r.reply_drafts || r.reply_drafts.length === 0 || r.reply_drafts.some(d => !d.is_approved || d.status === 'APPROVED_NOT_PUBLISHED'))
+          ).length
         : 0;
       const seoCompleteness =
         seo.status === 'fulfilled' && seo.value && typeof seo.value.completeness_score === 'number'

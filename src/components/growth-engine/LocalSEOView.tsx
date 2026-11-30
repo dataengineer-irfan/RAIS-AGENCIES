@@ -63,16 +63,12 @@ export const LocalSEOView: React.FC = () => {
   const loadData = async () => {
     try {
       setLoading(true);
-      const [kwData, auditData, qnaRes, gscRes] = await Promise.all([
-        api.listKeywords(),
-        api.getSeoAudit(),
-        api.getGoogleQnA().catch(() => null),
-        api.getSearchConsoleData().catch(() => null)
+      await Promise.allSettled([
+        api.listKeywords().then(setKeywords).catch((err) => console.error('Failed to load SEO keywords', err)),
+        api.getSeoAudit().then(setAudit).catch((err) => console.error('Failed to load SEO audit', err)),
+        api.getGoogleQnA().then(setQnaData).catch(() => setQnaData(null)),
+        api.getSearchConsoleData().then(setGscData).catch(() => setGscData(null)),
       ]);
-      setKeywords(kwData);
-      setAudit(auditData);
-      setQnaData(qnaRes);
-      setGscData(gscRes);
     } catch (err) {
       console.error('Failed to load SEO data', err);
     } finally {
@@ -98,7 +94,11 @@ export const LocalSEOView: React.FC = () => {
           <div className="px-3 py-1.5 bg-[#070b14] border border-slate-800 rounded-lg text-xs flex items-center gap-2">
             <span className="text-slate-400">Internal DB Check:</span>
             <span className={`font-bold ${typeof audit?.completeness_score === 'number' ? 'text-emerald-400' : 'text-amber-400'}`}>
-              {typeof audit?.completeness_score === 'number' ? `${audit.completeness_score}%` : 'Unavailable'}
+              {typeof audit?.completeness_score === 'number'
+                ? `${audit.completeness_score}%`
+                : loading
+                  ? 'Checking...'
+                  : 'Unavailable'}
             </span>
           </div>
           <button

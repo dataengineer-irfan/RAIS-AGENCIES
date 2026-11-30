@@ -15,6 +15,9 @@ export const TrafficAnalyticsTab: React.FC = () => {
   const [ga4Input, setGa4Input] = useState<string>('');
   const [ga4Saved, setGa4Saved] = useState<boolean>(false);
   const [isRefreshing, setIsRefreshing] = useState<boolean>(false);
+  const [loadingSummary, setLoadingSummary] = useState<boolean>(true);
+  const [loadingSocial, setLoadingSocial] = useState<boolean>(true);
+  const [loadingGoogle, setLoadingGoogle] = useState<boolean>(true);
 
   useEffect(() => {
     loadData();
@@ -23,18 +26,32 @@ export const TrafficAnalyticsTab: React.FC = () => {
 
   const loadData = async () => {
     setIsRefreshing(true);
+    setLoadingSummary(true);
+    setLoadingSocial(true);
+    setLoadingGoogle(true);
     try {
-      const [dbSummary, socialRes, ga4Res, gscRes] = await Promise.all([
-        api.getAnalyticsSummary(30).catch(() => null),
-        api.getSocialAnalytics().catch(() => null),
-        api.getGa4Analytics(30).catch(() => null),
-        api.getSearchConsoleData().catch(() => null),
+      await Promise.allSettled([
+        api
+          .getAnalyticsSummary(30)
+          .then((res) => setSummary(res))
+          .catch(() => setSummary(null))
+          .finally(() => setLoadingSummary(false)),
+        api
+          .getSocialAnalytics()
+          .then((res) => setSocial(res))
+          .catch(() => setSocial(null))
+          .finally(() => setLoadingSocial(false)),
+        api
+          .getGa4Analytics(30)
+          .then((res) => setGa4Data(res))
+          .catch(() => setGa4Data(null)),
+        api
+          .getSearchConsoleData()
+          .then((res) => setGscData(res))
+          .catch(() => setGscData(null)),
       ]);
-      setSummary(dbSummary);
-      setSocial(socialRes);
-      setGa4Data(ga4Res);
-      setGscData(gscRes);
     } finally {
+      setLoadingGoogle(false);
       setIsRefreshing(false);
     }
   };
@@ -96,7 +113,11 @@ export const TrafficAnalyticsTab: React.FC = () => {
             {totalPageViews !== null ? totalPageViews.toLocaleString() : '—'}
           </div>
           <p className="text-[11px] text-cyan-300/80 mt-1 font-semibold">
-            {uniqueVisitors !== null ? `${uniqueVisitors} unique visitor(s)` : 'Backend summary unavailable'}
+            {uniqueVisitors !== null
+              ? `${uniqueVisitors} unique visitor(s)`
+              : loadingSummary
+                ? 'Loading telemetry...'
+                : 'Backend summary unavailable'}
           </p>
         </div>
 
@@ -111,7 +132,11 @@ export const TrafficAnalyticsTab: React.FC = () => {
             {catalogueOpens !== null ? catalogueOpens.toLocaleString() : '—'}
           </div>
           <p className="text-[11px] text-amber-300/80 mt-1 font-semibold">
-            {summary ? 'Multi-device Neon event log' : 'Backend unavailable'}
+            {summary
+              ? 'Multi-device Neon event log'
+              : loadingSummary
+                ? 'Loading telemetry...'
+                : 'Backend unavailable'}
           </p>
         </div>
 
@@ -133,7 +158,9 @@ export const TrafficAnalyticsTab: React.FC = () => {
           <p className="text-[11px] text-pink-300/80 mt-1 font-semibold">
             {socialSummary
               ? `IG Likes: ${socialSummary.instagram_likes} · Comments: ${socialSummary.instagram_comments}`
-              : 'YouTube & Meta API unavailable'}
+              : loadingSocial
+                ? 'Fetching live YouTube & Meta metrics...'
+                : 'YouTube & Meta API unavailable'}
           </p>
         </div>
 
@@ -148,7 +175,11 @@ export const TrafficAnalyticsTab: React.FC = () => {
             {whatsappClicks !== null && quoteAdds !== null ? (whatsappClicks + quoteAdds).toLocaleString() : '—'}
           </div>
           <p className="text-[11px] text-emerald-300/80 mt-1 font-semibold">
-            {whatsappClicks !== null ? `${whatsappClicks} WA inquiries · ${quoteAdds || 0} quote adds` : 'Backend unavailable'}
+            {whatsappClicks !== null
+              ? `${whatsappClicks} WA inquiries · ${quoteAdds || 0} quote adds`
+              : loadingSummary
+                ? 'Loading telemetry...'
+                : 'Backend unavailable'}
           </p>
         </div>
       </div>
@@ -159,7 +190,7 @@ export const TrafficAnalyticsTab: React.FC = () => {
           <div className="flex items-center justify-between">
             <span className="font-bold text-white">Google Analytics 4 (Data API v1beta)</span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-slate-700">
-              {ga4Data?.status || 'UNAVAILABLE'}
+              {ga4Data?.status || (loadingGoogle ? 'CHECKING...' : 'UNAVAILABLE')}
             </span>
           </div>
           {ga4Data?.metrics ? (
@@ -171,7 +202,7 @@ export const TrafficAnalyticsTab: React.FC = () => {
             </div>
           ) : (
             <p className="text-[11px] text-amber-300">
-              Metrics: — ({ga4Data?.message || 'GA4 Data API awaiting property ID / OAuth authorization.'})
+              Metrics: — ({ga4Data?.message || (loadingGoogle ? 'Checking GA4 API status...' : 'GA4 Data API awaiting property ID / OAuth authorization.')})
             </p>
           )}
         </div>
@@ -180,7 +211,7 @@ export const TrafficAnalyticsTab: React.FC = () => {
           <div className="flex items-center justify-between">
             <span className="font-bold text-white">Google Search Console (Search Analytics)</span>
             <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-900 text-cyan-300 border border-slate-700">
-              {gscData?.status || 'UNAVAILABLE'}
+              {gscData?.status || (loadingGoogle ? 'CHECKING...' : 'UNAVAILABLE')}
             </span>
           </div>
           {gscData?.rows?.length > 0 ? (
