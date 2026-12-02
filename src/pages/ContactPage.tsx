@@ -120,11 +120,11 @@ export const ContactPage: React.FC = () => {
                   Instagram Direct Message (DM)
                 </h3>
                 <p className="text-xs text-slate-400 mt-0.5">
-                  Message @raisfrozenfoods for instant catalogue & wholesale rates:
+                  Message {BUSINESS_INFO.instagramHandle} for instant catalogue & wholesale rates:
                 </p>
                 <div className="flex flex-wrap items-center gap-3 mt-2">
                   <a
-                    href="https://ig.me/m/raisfrozenfoods"
+                    href={BUSINESS_INFO.instagramDmUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-bold text-pink-300 hover:text-white transition-colors"
@@ -134,12 +134,12 @@ export const ContactPage: React.FC = () => {
                   </a>
                   <span className="text-slate-600">•</span>
                   <a
-                    href="https://instagram.com/raisfrozenfoods"
+                    href={BUSINESS_INFO.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-xs font-bold text-slate-300 hover:text-pink-300 transition-colors"
                   >
-                    @raisfrozenfoods
+                    {BUSINESS_INFO.instagramHandle}
                   </a>
                 </div>
               </div>
@@ -184,6 +184,46 @@ export const ContactPage: React.FC = () => {
                 <div className="mt-3 p-2.5 rounded-xl bg-[#081026] border border-cyan-500/20 text-[11px] font-mono text-slate-400">
                   <span>UPI Payment ID: </span>
                   <strong className="text-white">{BUSINESS_INFO.upiId}</strong>
+                </div>
+              </div>
+            </div>
+
+            {/* All-in-One 1-QR Smart Hub */}
+            <div className="p-6 rounded-3xl bg-gradient-to-br from-[#0f1c3f]/95 to-[#081026] border border-amber-400/35 shadow-xl backdrop-blur-xl flex flex-col sm:flex-row items-center gap-5">
+              <div className="size-28 sm:size-32 rounded-2xl bg-white p-2 shrink-0 shadow-lg flex items-center justify-center">
+                <img
+                  src={assetUrl('/images/rais_master_connect_qr.png')}
+                  alt="RAIS Agencies 1-in-All Master Connect QR"
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="space-y-1.5 text-center sm:text-left">
+                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-[10px] font-bold text-amber-300 uppercase tracking-wider">
+                  <span>1-QR Smart Connect Hub</span>
+                </div>
+                <h3 className="text-sm font-bold text-white">
+                  1 QR for Website, Maps, WhatsApp, IG, YT &amp; FB
+                </h3>
+                <p className="text-xs text-slate-300 leading-relaxed">
+                  Print once for cartons, pizza boxes, and counters — opens your bilingual product finder &amp; all 6 channels.
+                </p>
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-1">
+                  <a
+                    href="#/connect"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-cyan-300 hover:text-white transition-colors"
+                  >
+                    <span>Open 1-QR Hub</span>
+                    <ExternalLink className="size-3.5" />
+                  </a>
+                  <span className="text-slate-600">•</span>
+                  <a
+                    href={assetUrl('/images/rais_master_connect_standee_300dpi.png')}
+                    download="RAIS-Master-Counter-Standee-300DPI.png"
+                    className="inline-flex items-center gap-1 text-xs font-bold text-amber-300 hover:text-white transition-colors"
+                  >
+                    <span>Download 300 DPI Standee</span>
+                    <ExternalLink className="size-3.5" />
+                  </a>
                 </div>
               </div>
             </div>

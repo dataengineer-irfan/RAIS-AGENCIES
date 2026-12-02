@@ -88,7 +88,7 @@ export const ContactSection: React.FC = () => {
               </a>
 
               <a
-                href="https://instagram.com/raisfrozenfoods"
+                href={BUSINESS_INFO.instagramUrl}
                 target="_blank"
                 rel="noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border border-pink-500/40 bg-pink-500/10 hover:bg-pink-500/20 text-pink-300 font-bold text-sm transition-all hover:scale-[1.02]"

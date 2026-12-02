@@ -14,7 +14,7 @@ export interface AnalyticsEvent {
   timestamp: string;
   type: 'PAGE_VIEW' | 'PRODUCT_VIEW' | 'WHATSAPP_CLICK' | 'CATALOGUE_OPEN' | 'QUOTE_ADD' | 'BROCHURE_DOWNLOAD';
   path: string;
-  source: 'Instagram' | 'WhatsApp' | 'Google / Direct' | 'Catalogue Link' | 'Internal';
+  source: 'Master QR Hub' | 'Instagram' | 'YouTube' | 'Facebook' | 'WhatsApp' | 'Google / Direct' | 'Catalogue Link' | 'Internal';
   details?: string;
   sku?: string;
   productName?: string;
@@ -66,17 +66,27 @@ export class AnalyticsService {
   }
 
   /**
-   * Detects the referrer source (Instagram, WhatsApp, Direct).
+   * Detects the referrer or UTM source (Master QR Hub, Instagram, YouTube, Facebook, WhatsApp, Direct).
    */
-  static detectSource(): 'Instagram' | 'WhatsApp' | 'Google / Direct' | 'Catalogue Link' | 'Internal' {
+  static detectSource(): AnalyticsEvent['source'] {
     if (typeof window === 'undefined') return 'Google / Direct';
 
     const urlParams = new URLSearchParams(window.location.search);
     const utmSource = (urlParams.get('utm_source') || '').toLowerCase();
+    const hash = (window.location.hash || '').toLowerCase();
     const referrer = (document.referrer || '').toLowerCase();
 
+    if (utmSource.includes('qr') || hash.startsWith('#/connect') || hash.startsWith('#/qr') || hash.startsWith('#/hub') || hash.startsWith('#/links')) {
+      return 'Master QR Hub';
+    }
     if (utmSource.includes('instagram') || referrer.includes('instagram.com') || referrer.includes('ig.me')) {
       return 'Instagram';
+    }
+    if (utmSource.includes('youtube') || referrer.includes('youtube.com') || referrer.includes('youtu.be')) {
+      return 'YouTube';
+    }
+    if (utmSource.includes('facebook') || referrer.includes('facebook.com') || referrer.includes('fb.com')) {
+      return 'Facebook';
     }
     if (utmSource.includes('whatsapp') || referrer.includes('whatsapp.com') || referrer.includes('wa.me')) {
       return 'WhatsApp';
@@ -88,6 +98,26 @@ export class AnalyticsService {
       return 'Internal';
     }
     return 'Google / Direct';
+  }
+
+  /**
+   * Records a tap on any Smart Connect Hub channel button so QR scan conversions track per channel.
+   */
+  static trackHubAction(channel: 'whatsapp' | 'catalogue' | 'website' | 'maps' | 'review' | 'instagram' | 'youtube' | 'facebook' | 'ai_helper', details?: string): void {
+    const type: AnalyticsEvent['type'] =
+      channel === 'whatsapp'
+        ? 'WHATSAPP_CLICK'
+        : channel === 'catalogue'
+          ? 'CATALOGUE_OPEN'
+          : 'PAGE_VIEW';
+
+    this.logEvent({
+      type,
+      path: `#/connect/${channel}`,
+      source: 'Master QR Hub',
+      details: details || `Master QR Hub click: ${channel}`,
+    });
+    this.sendGA4Event('hub_action', { channel, traffic_source: 'Master QR Hub' });
   }
 
   /**

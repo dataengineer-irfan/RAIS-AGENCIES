@@ -6,6 +6,7 @@ import { CategoryDetailPage } from './pages/CategoryDetailPage';
 import { WhoWeServePage } from './pages/WhoWeServePage';
 import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
+import { ConnectHubPage } from './pages/ConnectHubPage';
 import { LegalPage } from './pages/LegalPage';
 import { AutomationDashboardPage } from './pages/AutomationDashboardPage';
 import { AdminLoginPage } from './pages/AdminLoginPage';
@@ -65,6 +66,10 @@ const PAGE_SEO: Record<string, { title: string; description: string }> = {
   contact: {
     title: 'Contact RAIS Agencies | Sundupalli Road Depot & WhatsApp Ordering — Rayachoty',
     description: 'Connect with RAIS Agencies wholesale depot in Rayachoty. WhatsApp 9347453135 for catalog, quotations, and commercial kitchen supplies.'
+  },
+  connect: {
+    title: '1-QR Smart Connect Hub | Website, WhatsApp, Maps, IG, YT & FB — RAIS Agencies',
+    description: 'One-tap access to RAIS Agencies Rayachoty: WhatsApp ordering (9347453135), 96-SKU catalogue, Google Maps reviews, Instagram, YouTube & Facebook.'
   },
   legal: {
     title: 'Terms of Wholesale Supply & Cold Chain Quality Guarantee | RAIS Agencies',
@@ -131,6 +136,9 @@ export const App: React.FC = () => {
         setSelectedCategoryCode(null);
       } else if (hash === 'contact') {
         setCurrentPage('contact');
+        setSelectedCategoryCode(null);
+      } else if (hash === 'connect' || hash === 'qr' || hash === 'hub' || hash === 'links') {
+        setCurrentPage('connect');
         setSelectedCategoryCode(null);
       } else if (hash === 'legal' || hash === 'terms') {
         setCurrentPage('legal');
@@ -291,6 +299,13 @@ export const App: React.FC = () => {
           <AboutPage />
         ) : currentPage === 'contact' ? (
           <ContactPage />
+        ) : currentPage === 'connect' ? (
+          <ConnectHubPage
+            onNavigate={handleNavigate}
+            onAddToQuote={handleAddToQuote}
+            onOpenQuote={() => setIsQuoteOpen(true)}
+            quoteCount={totalQuoteCount}
+          />
         ) : currentPage === 'legal' ? (
           <LegalPage />
         ) : (

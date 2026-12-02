@@ -1,9 +1,9 @@
 import React, { useState } from 'react';
 import { RaisLogo } from './RaisLogo';
-import { Phone, MessageSquare, FileText, Menu, X, MapPin, ChevronRight, Lock } from 'lucide-react';
+import { Phone, MessageSquare, FileText, Menu, X, MapPin, ChevronRight, Lock, QrCode } from 'lucide-react';
 import { BUSINESS_INFO } from '../data/catalogue';
 
-export type NavPage = 'home' | 'products' | 'who-we-serve' | 'about' | 'contact' | 'legal' | 'automation';
+export type NavPage = 'home' | 'products' | 'who-we-serve' | 'about' | 'contact' | 'connect' | 'legal' | 'automation';
 
 interface HeaderProps {
   currentPage: NavPage;
@@ -24,6 +24,7 @@ export const Header: React.FC<HeaderProps> = ({
     { label: 'Home', page: 'home' },
     { label: 'Products & Catalogue', page: 'products' },
     { label: 'Who We Serve', page: 'who-we-serve' },
+    { label: '1-QR Hub', page: 'connect', badge: 'ALL' },
     { label: 'About RAIS', page: 'about' },
     { label: 'Contact & Hub', page: 'contact' },
   ];
@@ -102,6 +103,7 @@ export const Header: React.FC<HeaderProps> = ({
                   : 'text-slate-300 hover:text-cyan-300'
               }`}
             >
+              {link.page === 'connect' && <QrCode className="w-3.5 h-3.5 text-cyan-300" />}
               <span>{link.label}</span>
               {link.badge && (
                 <span className="px-1.5 py-0.2 rounded bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 text-[9px] font-black uppercase tracking-wider">
@@ -198,7 +200,8 @@ export const Header: React.FC<HeaderProps> = ({
                     : 'text-slate-200 hover:bg-slate-900 hover:text-amber-400'
                 }`}
               >
-                <span>{link.label}</span>
+                {link.page === 'connect' && <QrCode className="w-3.5 h-3.5 text-cyan-300" />}
+              <span>{link.label}</span>
                 <ChevronRight className="w-4 h-4 text-slate-600" />
               </button>
             ))}

@@ -118,15 +118,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <Instagram className="w-4 h-4 text-pink-400 flex-shrink-0" />
                 <div className="flex flex-col text-xs">
                   <a
-                    href="https://instagram.com/raisfrozenfoods"
+                    href={BUSINESS_INFO.instagramUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-pink-400 hover:text-pink-300 font-bold"
                   >
-                    Instagram: @raisfrozenfoods
+                    Instagram: {BUSINESS_INFO.instagramHandle}
                   </a>
                   <a
-                    href="https://ig.me/m/raisfrozenfoods"
+                    href={BUSINESS_INFO.instagramDmUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="text-slate-400 hover:text-pink-300 text-[11px]"
@@ -134,6 +134,33 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     💬 Direct Message (DM)
                   </a>
                 </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 text-[11px] pt-1">
+                <a
+                  href={BUSINESS_INFO.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-rose-400 hover:text-rose-300 font-bold"
+                >
+                  YouTube Shorts
+                </a>
+                <span className="text-slate-600">•</span>
+                <a
+                  href={BUSINESS_INFO.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-400 hover:text-blue-300 font-bold"
+                >
+                  Facebook Page
+                </a>
+                <span className="text-slate-600">•</span>
+                <button
+                  onClick={() => onNavigate('connect')}
+                  className="text-cyan-300 hover:text-cyan-200 font-bold"
+                >
+                  1-QR Smart Hub
+                </button>
               </div>
 
               <div className="flex items-center gap-2.5">
