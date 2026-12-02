@@ -259,8 +259,24 @@ export const ConnectHubPage: React.FC<ConnectHubPageProps> = ({
   ] as const;
 
   return (
-    <div className="min-h-screen bg-[#081026] text-slate-100 py-8 sm:py-12">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-8">
+    <div className="min-h-screen bg-[#081026] text-slate-100 py-6 sm:py-10">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 space-y-6">
+        <div className="flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => onNavigate('home')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#0f1c3f] border border-cyan-500/30 hover:border-cyan-400 text-xs font-bold text-cyan-300 transition-colors"
+          >
+            <span>← Full Website</span>
+          </button>
+          <a
+            href={BUSINESS_INFO.connectHubQrUrl}
+            className="text-[11px] font-bold text-amber-300 hover:underline"
+          >
+            Standalone Link: connect.html
+          </a>
+        </div>
+
         {/* Top Hero Hub Header */}
         <div className="rounded-3xl bg-gradient-to-br from-[#0f1c3f] via-[#0b1530] to-[#081026] border border-cyan-500/30 p-6 sm:p-8 shadow-2xl space-y-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
@@ -271,17 +287,19 @@ export const ConnectHubPage: React.FC<ConnectHubPageProps> = ({
 
             <div className="inline-flex rounded-xl bg-[#070d1f] border border-slate-700 p-1 text-xs font-bold">
               <button
+                type="button"
                 onClick={() => setLang('en')}
                 className={`px-3 py-1 rounded-lg transition-colors ${
-                  lang === 'en' ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
+                  lang === 'en' ? 'bg-amber-400 text-slate-950' : 'bg-transparent text-slate-300 hover:text-white'
                 }`}
               >
                 English
               </button>
               <button
+                type="button"
                 onClick={() => setLang('te')}
                 className={`px-3 py-1 rounded-lg transition-colors ${
-                  lang === 'te' ? 'bg-amber-400 text-slate-950' : 'text-slate-300 hover:text-white'
+                  lang === 'te' ? 'bg-amber-400 text-slate-950' : 'bg-transparent text-slate-300 hover:text-white'
                 }`}
               >
                 తెలుగు

@@ -118,7 +118,13 @@ export const App: React.FC = () => {
   useEffect(() => {
     const handleHashChange = () => {
       const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
-      if (!hash || hash === 'home') {
+      const params = new URLSearchParams(window.location.search);
+      const isMasterQr = (params.get('utm_source') || '').toLowerCase().includes('master_qr');
+
+      if (hash === 'connect' || hash === 'qr' || hash === 'hub' || hash === 'links' || (!hash && isMasterQr)) {
+        setCurrentPage('connect');
+        setSelectedCategoryCode(null);
+      } else if (!hash || hash === 'home') {
         setCurrentPage('home');
         setSelectedCategoryCode(null);
       } else if (hash === 'products') {
@@ -137,9 +143,6 @@ export const App: React.FC = () => {
       } else if (hash === 'contact') {
         setCurrentPage('contact');
         setSelectedCategoryCode(null);
-      } else if (hash === 'connect' || hash === 'qr' || hash === 'hub' || hash === 'links') {
-        setCurrentPage('connect');
-        setSelectedCategoryCode(null);
       } else if (hash === 'legal' || hash === 'terms') {
         setCurrentPage('legal');
         setSelectedCategoryCode(null);
@@ -147,7 +150,7 @@ export const App: React.FC = () => {
         setCurrentPage('automation');
         setSelectedCategoryCode(null);
       }
-      AnalyticsService.trackPageView(window.location.hash || '#/');
+      AnalyticsService.trackPageView(window.location.hash || (isMasterQr ? '#/connect' : '#/'));
     };
 
     window.addEventListener('hashchange', handleHashChange);
@@ -234,6 +237,28 @@ export const App: React.FC = () => {
   const totalQuoteCount = Object.values(quoteItems).reduce((sum, qty) => sum + qty, 0);
   const distinctProductCount = Object.keys(quoteItems).filter((sku) => quoteItems[sku] > 0).length;
 
+  // Dedicated Full-Screen Standalone 1-QR Smart Connect Hub (no website header/footer distraction)
+  if (currentPage === 'connect') {
+    return (
+      <div className="min-h-screen bg-[#081026] text-slate-100 font-sans selection:bg-cyan-400 selection:text-slate-950">
+        <ConnectHubPage
+          onNavigate={handleNavigate}
+          onAddToQuote={handleAddToQuote}
+          onOpenQuote={() => setIsQuoteOpen(true)}
+          quoteCount={totalQuoteCount}
+        />
+        <QuoteModal
+          isOpen={isQuoteOpen}
+          onClose={() => setIsQuoteOpen(false)}
+          quoteItems={quoteItems}
+          onUpdateQty={handleUpdateQty}
+          onRemoveItem={handleRemoveItem}
+          onClearQuote={handleClearQuote}
+        />
+      </div>
+    );
+  }
+
   // Dedicated Full-Screen Standalone Web Application for Wholesale Admin Portal
   if (currentPage === 'automation') {
     if (isAdminAuthenticated) {
@@ -299,13 +324,6 @@ export const App: React.FC = () => {
           <AboutPage />
         ) : currentPage === 'contact' ? (
           <ContactPage />
-        ) : currentPage === 'connect' ? (
-          <ConnectHubPage
-            onNavigate={handleNavigate}
-            onAddToQuote={handleAddToQuote}
-            onOpenQuote={() => setIsQuoteOpen(true)}
-            quoteCount={totalQuoteCount}
-          />
         ) : currentPage === 'legal' ? (
           <LegalPage />
         ) : (

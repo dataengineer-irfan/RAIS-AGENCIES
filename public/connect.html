@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAIS Agencies — 1-Tap Connect Hub | Website, Maps, WhatsApp & Social</title>
+  <meta name="description" content="Official 1-Tap Smart Connect Hub for RAIS Agencies Rayachoty: WhatsApp Wholesale Orders (9347453135), Google Maps & 5-Star Review, 96-SKU Catalogue, Instagram, YouTube & Facebook." />
+  <link rel="icon" type="image/png" href="./images/ref-assets/rais_logo_icon.png" />
+  <style>
+    :root {
+      --bg: #070d1d;
+      --card: #0f1b38;
+      --border: rgba(56, 189, 248, 0.25);
+      --gold: #f5c842;
+      --cyan: #22d3ee;
+      --green: #25d366;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #13234a 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px 14px 48px;
+    }
+    .wrap { max-width: 540px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .hero {
+      background: linear-gradient(145deg, #122146, #0a1228);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .pill {
+      font-size: 11px; font-weight: 800; letter-spacing: .05em;
+      padding: 5px 11px; border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14); color: var(--cyan); border: 1px solid rgba(34, 211, 238, 0.35);
+    }
+    .lang-box { display: inline-flex; background: #060b18; border: 1px solid #334155; border-radius: 10px; padding: 3px; }
+    .lang-btn {
+      border: 0; background: transparent; color: var(--muted); font-size: 12px; font-weight: 700;
+      padding: 5px 12px; border-radius: 7px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--gold); color: #070d1d; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { width: 60px; height: 60px; border-radius: 14px; border: 1px solid rgba(245, 200, 66, 0.45); background: #060b18; padding: 3px; }
+    .brand h1 { font-size: 20px; font-weight: 900; color: #fff; line-height: 1.2; }
+    .brand p { font-size: 12px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+    .chip-info { font-size: 11px; font-weight: 700; padding: 5px 10px; border-radius: 10px; background: rgba(255,255,255,0.06); color: #e2e8f0; text-decoration: none; }
+    .chip-gold { color: var(--gold); background: rgba(245,200,66,0.12); border: 1px solid rgba(245,200,66,0.3); }
+    .links { display: flex; flex-direction: column; gap: 11px; }
+    .btn-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      text-decoration: none; color: #fff;
+      background: var(--card); border: 1px solid rgba(255,255,255,0.12);
+      padding: 14px 16px; border-radius: 18px;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .btn-card:hover { transform: translateY(-1px); border-color: var(--cyan); }
+    .btn-card.wa { background: linear-gradient(135deg, #0d3b26, #0b291c); border-color: rgba(37, 211, 102, 0.45); }
+    .btn-card.gmb { border-color: rgba(245, 200, 66, 0.45); }
+    .btn-card.ig { border-color: rgba(236, 72, 153, 0.45); }
+    .btn-card.yt { border-color: rgba(239, 68, 68, 0.45); }
+    .btn-card.fb { border-color: rgba(59, 130, 246, 0.45); }
+    .btn-card.web { border-color: rgba(34, 211, 238, 0.45); }
+    .left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .ico {
+      width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center;
+      font-weight: 900; font-size: 16px; flex-shrink: 0; background: rgba(255,255,255,0.09);
+    }
+    .title { font-size: 15px; font-weight: 800; }
+    .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .arrow { font-size: 12px; font-weight: 800; color: var(--gold); white-space: nowrap; }
+    .split-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .mini-btn {
+      text-align: center; text-decoration: none; font-size: 12px; font-weight: 800;
+      padding: 11px 10px; border-radius: 14px; background: #0d1630; color: #f8fafc;
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+    .mini-btn.gold { color: var(--gold); border-color: rgba(245, 200, 66, 0.4); }
+    .ai-box {
+      background: var(--card); border: 1px solid rgba(245, 200, 66, 0.35);
+      border-radius: 22px; padding: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .ai-box h2 { font-size: 16px; font-weight: 900; color: var(--gold); }
+    .ai-box p { font-size: 12px; color: var(--muted); }
+    .search-input {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid #334155;
+      background: #060b18; color: #fff; font-size: 14px; outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .qchip {
+      border: 1px solid #334155; background: #080f22; color: #e2e8f0;
+      font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 999px; cursor: pointer;
+    }
+    .qchip:hover { border-color: var(--cyan); color: var(--cyan); }
+    .results { display: flex; flex-direction: column; gap: 9px; }
+    .sku-card {
+      display: flex; align-items: center; gap: 11px; padding: 10px; border-radius: 14px;
+      background: #070d1d; border: 1px solid #1e293b;
+    }
+    .sku-card img { width: 52px; height: 52px; border-radius: 10px; object-fit: cover; flex-shrink: 0; background: #0f172a; }
+    .sku-info { flex: 1; min-width: 0; }
+    .sku-brand { font-size: 10px; color: var(--cyan); font-weight: 700; }
+    .sku-name { font-size: 13px; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wa-ask {
+      text-decoration: none; background: var(--green); color: #fff; font-size: 11px; font-weight: 800;
+      padding: 7px 10px; border-radius: 9px; white-space: nowrap;
+    }
+    .route-card {
+      padding: 12px; border-radius: 14px; background: rgba(34,211,238,0.1);
+      border: 1px solid rgba(34,211,238,0.3); font-size: 12px; line-height: 1.5; color: #e0f2fe;
+    }
+    .foot { text-align: center; font-size: 11px; color: #94a3b8; padding-top: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <div class="top-row">
+        <span class="pill" id="badgeText">ALL-IN-1 SMART HUB</span>
+        <div class="lang-box">
+          <button type="button" id="btnEn" class="lang-btn active">English</button>
+          <button type="button" id="btnTe" class="lang-btn">తెలుగు</button>
+        </div>
+      </div>
+      <div class="brand">
+        <img src="./images/ref-assets/rais_logo_icon.png" alt="RAIS Agencies" />
+        <div>
+          <h1 id="hubTitle">RAIS Agencies — Rayachoty</h1>
+          <p id="hubSub">One-tap access to WhatsApp ordering, Google Maps &amp; 5-Star Reviews, Full Website, 96-SKU Catalogue, Instagram, YouTube &amp; Facebook.</p>
+        </div>
+      </div>
+      <div class="meta-row">
+        <a class="chip-info chip-gold" href="https://search.google.com/local/writereview?placeid=ChIJWWL3zBgDszsR-lQG81niw0c" target="_blank" rel="noopener">★ 5.0 Google Rated</a>
+        <a class="chip-info" href="tel:9347453135">📞 +91 93474 53135</a>
+        <span class="chip-info">❄ -18°C Cold Chain • Open 24h</span>
+      </div>
+    </section>
+
+    <section class="links" aria-label="Official Channels">
+      <a class="btn-card wa" data-ch="whatsapp" href="https://wa.me/919347453135?text=Namaste%20RAIS%20Agencies!%20I%20scanned%20your%20QR%20and%20want%20today's%20wholesale%20rates." target="_blank" rel="noopener">
+        <div class="left">
+          <div class="ico" style="color:#25d366;">WA</div>
+          <div>
+            <div class="title" id="lblWa">Order &amp; Ask Rates on WhatsApp</div>
+            <div class="sub">+91 93474 53135 • Direct Rayachoty Depot Desk</div>
+          </div>
+        </div>
+        <span class="arrow">Chat →</span>
+      </a>
+
+      <a class="btn-card gmb" data-ch="review" href="https://search.google.com/local/writereview?placeid=ChIJWWL3zBgDszsR-lQG81niw0c" target="_blank" rel="noopener">
+        <div class="left">
+          <div class="ico" style="color:#f5c842;">G★</div>
+          <div>
+            <div class="title" id="lblGmb">Rate Us 5 Stars on Google Maps</div>
+            <div class="sub">Share quick feedback for RAIS Agencies Rayachoty</div>
+          </div>
+        </div>
+        <span class="arrow">Review →</span>
+      </a>
+
+      <div class="split-row">
+        <a class="mini-btn gold" data-ch="maps" href="https://www.google.com/maps/dir/?api=1&destination=RAIS+Agencies+Sundupalli+Road+Rayachoty&destination_place_id=ChIJWWL3zBgDszsR-lQG81niw0c" target="_blank" rel="noopener">📍 Depot Directions</a>
+        <a class="mini-btn" data-ch="website" href="./index.html">🌐 Full Website</a>
+      </div>
+
+      <a class="btn-card web" data-ch="catalogue" href="./#/products">
+        <div class="left">
+          <div class="ico" style="color:#22d3ee;">96</div>
+          <div>
+            <div class="title" id="lblCat">Browse 96-SKU Wholesale Catalogue</div>
+            <div class="sub">Fries, Mozzarella Cheese, Momos, Sauces &amp; Pizza Boxes</div>
+          </div>
+        </div>
+        <span class="arrow">Open →</span>
+      </a>
+
+      <a class="btn-card ig" data-ch="instagram" href="https://www.instagram.com/rais_agencies_frozen_foods/" target="_blank" rel="noopener">
+        <div class="left">
+          <div class="ico" style="color:#ec4899;">IG</div>
+          <div>
+            <div class="title">Instagram (@rais_agencies_frozen_foods)</div>
+            <div class="sub">Daily Reels, Fresh Stock Arrivals &amp; Offers</div>
+          </div>
+        </div>
+        <span class="arrow">Follow →</span>
+      </a>
+
+      <a class="btn-card yt" data-ch="youtube" href="https://www.youtube.com/@raisfrozenfoods" target="_blank" rel="noopener">
+        <div class="left">
+          <div class="ico" style="color:#ef4444;">YT</div>
+          <div>
+            <div class="title">YouTube Shorts (@raisfrozenfoods)</div>
+            <div class="sub">Commercial Kitchen Product Videos &amp; Reviews</div>
+          </div>
+        </div>
+        <span class="arrow">Watch →</span>
+      </a>
+
+      <a class="btn-card fb" data-ch="facebook" href="https://www.facebook.com/profile.php?id=1473424802510788" target="_blank" rel="noopener">
+        <div class="left">
+          <div class="ico" style="color:#3b82f6;">f</div>
+          <div>
+            <div class="title">Facebook Page (RAIS Agencies)</div>
+            <div class="sub">Wholesale Distribution &amp; Community Updates</div>
+          </div>
+        </div>
+        <span class="arrow">Visit →</span>
+      </a>
+    </section>
+
+    <section class="ai-box">
+      <h2 id="aiTitle">⚡ Smart Product &amp; Delivery Finder</h2>
+      <p id="aiSub">Type any item, brand, or town name (e.g. Mozzarella, Fries, Momos, Pizza Box, Kadiri):</p>
+      <input id="qInput" class="search-input" type="text" placeholder="Search 96 products or delivery towns..." />
+      <div class="chips">
+        <button type="button" class="qchip" data-q="French Fries">French Fries</button>
+        <button type="button" class="qchip" data-q="Mozzarella">Mozzarella Cheese</button>
+        <button type="button" class="qchip" data-q="Momos">Triken Momos</button>
+        <button type="button" class="qchip" data-q="Pizza Box">Pizza Boxes</button>
+        <button type="button" class="qchip" data-q="Sauce">Sauces 5kg</button>
+        <button type="button" class="qchip" data-q="Kadiri Delivery">Delivery Towns</button>
+      </div>
+      <div id="results" class="results"></div>
+    </section>
+
+    <footer class="foot">
+      Beside Indel Money Bank, Sundupalli Road, Near Reddies Colony, Rayachoty – 516269<br />
+      <a href="./catalogue.html" style="color:#38bdf8;font-weight:700;text-decoration:none;">Print HTML Catalogue</a> •
+      <a href="./images/rais_master_connect_standee_300dpi.png" download="RAIS-Master-Standee-300DPI.png" style="color:#f5c842;font-weight:700;text-decoration:none;">Download QR Standee</a>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var API_TRACK = 'https://rais-growth-backend-vdmt.onrender.com/api/v1/analytics/track';
+      var VID_KEY = 'rais_visitor_anon_id';
+      var vid = localStorage.getItem(VID_KEY);
+      if (!vid) {
+        vid = 'v_' + Math.random().toString(36).slice(2, 11) + '_' + Date.now().toString(36);
+        localStorage.setItem(VID_KEY, vid);
+      }
+      function track(type, path, sku, pname) {
+        try {
+          fetch(API_TRACK, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            keepalive: true,
+            body: JSON.stringify({ event_type: type, path: path, source: 'Master QR Hub', sku: sku, product_name: pname, visitor_id: vid })
+          }).catch(function () {});
+        } catch (e) {}
+      }
+      track('PAGE_VIEW', '/connect.html');
+
+      document.querySelectorAll('[data-ch]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var ch = el.getAttribute('data-ch');
+          var t = ch === 'whatsapp' ? 'WHATSAPP_CLICK' : (ch === 'catalogue' ? 'CATALOGUE_OPEN' : 'PAGE_VIEW');
+          track(t, '#/connect/' + ch);
+        });
+      });
+
+      var PRODUCTS = [{"s":"CHICKEN-001","n":"TRIKEN CHICKEN MOMOS (1 Packet)","b":"TRIKEN","p":"1 Packet","c":"Chicken & Non-Veg Snacks","i":"./assets/enhanced_insta_photos/01_Frozen_Chicken/triken_chicken_momos_pack_details.jpg"},{"s":"CHICKEN-002","n":"ITC Master Chef Chicken Nuggets (1 KG)","b":"ITC Master Chef","p":"1 KG","c":"Chicken & Non-Veg Snacks","i":"./assets/enhanced_insta_photos/01_Frozen_Chicken/itc_crunchy_chicken_nuggets_highres.jpg"},{"s":"CHICKEN-003","n":"Crispy Chicken Breast Fingers (1.1 KG)","b":"RAIS Master","p":"1.1 KG","c":"Chicken & Non-Veg Snacks","i":"./assets/enhanced_insta_photos/01_Frozen_Chicken/itc_chicken_breast_strips_1kg.jpg"},{"s":"CHICKEN-004","n":"NUTRICH CHICKEN BURGER PATTY (1 KG)","b":"Nutrich","p":"1 KG","c":"Chicken & Non-Veg Snacks","i":"./assets/products/chicken_patty.jpg"},{"s":"CHICKEN-005","n":"NUTRICH CHICKEN POPCORN BALL (1 KG)","b":"Nutrich","p":"1 KG","c":"Chicken & Non-Veg Snacks","i":"./assets/enhanced_insta_photos/01_Frozen_Chicken/itc_chicken_popcorn_pack_highres.jpg"},{"s":"CHICKEN-006","n":"Crispy Chicken Spring Rolls (500g)","b":"RAIS Master","p":"500g","c":"Chicken & Non-Veg Snacks","i":"./assets/enhanced_insta_photos/01_Frozen_Chicken/itc_chicken_spring_roll_pack.jpg"},{"s":"VEG-001","n":"AMUL FRENCH FRIES 9MM (2.5 KG)","b":"AMUL","p":"2.5 KG","c":"Veg Snacks & Fries","i":"./assets/enhanced_insta_photos/02_Veg_Snacks/amul_french_fries_9mm.jpg"},{"s":"VEG-002","n":"Aloo Tikki (1.5 KG)","b":"Chill Fill","p":"1.5 KG","c":"Veg Snacks & Fries","i":"./assets/enhanced_insta_photos/02_Veg_Snacks/chill_fill_aloo_tikki_1_5kg.jpg"},{"s":"VEG-003","n":"Godrej Cheesy Pizza Fingers (1 KG)","b":"Godrej","p":"1 KG","c":"Veg Snacks & Fries","i":"./images/products/itc_crispy_cheese_fills.webp"},{"s":"VEG-004","n":"GODREJ PANEER POPS (1 KG)","b":"Godrej","p":"1 KG","c":"Veg Snacks & Fries","i":"./images/products/paneer_pops.png"},{"s":"VEG-005","n":"GODREJ TANDOORI PANEER NUGGETS (1 KG)","b":"Godrej","p":"1 KG","c":"Veg Snacks & Fries","i":"./images/products/itc_cheese_jalapeno_nuggets.webp"},{"s":"VEG-006","n":"Hup Hup Crispy French Fries 6mm (2.5 KG)","b":"Hup Hup","p":"2.5kg","c":"Veg Snacks & Fries","i":"./assets/enhanced_insta_photos/02_Veg_Snacks/hup_hup_french_fries_6mm.jpg"},{"s":"VEG-007","n":"TRIKEN VEG MOMOS (1 Packet)","b":"TRIKEN","p":"1 Packet","c":"Veg Snacks & Fries","i":"./images/products/veg_momos.jpg"},{"s":"VEG-008","n":"ITC CHEESY CORN TRIANGLE (1 KG)","b":"ITC Master Chef","p":"1 KG","c":"Veg Snacks & Fries","i":"./images/products/itc_cheesy_corn_triangles.webp"},{"s":"VEG-009","n":"ITC Master Chef Crispy Veg Patty (1.2 KG)","b":"ITC Master Chef","p":"1.2kg","c":"Veg Snacks & Fries","i":"./images/products/itc_veg_burger_patty.webp"},{"s":"VEG-010","n":"ITC PANEER PATTY (1.02 KG)","b":"ITC Master Chef","p":"1.02 KG","c":"Veg Snacks & Fries","i":"./assets/products/itc_spicy_paneer_patty_hd.jpg"},{"s":"VEG-011","n":"McCain Masala French Fries (1.5 KG)","b":"McCain","p":"1.5 KG","c":"Veg Snacks & Fries","i":"./images/products/mccain_french_fries.png"},{"s":"VEG-012","n":"McCain Smiles Potato Shapes (1.5 KG)","b":"McCain","p":"1.5 KG","c":"Veg Snacks & Fries","i":"./assets/enhanced_insta_photos/02_Veg_Snacks/mccain_smiles_crispy_happy_potatoes_1kg.jpg"},{"s":"VEG-013","n":"VEG SPRING ROLLS (500g)","b":"RAIS Master","p":"500g","c":"Veg Snacks & Fries","i":"./assets/products/enhanced_veg-013.jpg"},{"s":"VEG-014","n":"VEGGIE BALLS (1 KG)","b":"RAIS Master","p":"1 KG","c":"Veg Snacks & Fries","i":"./assets/products/enhanced_veg-014.jpg"},{"s":"DAIRY-001","n":"Amul Fresh Cream (1L)","b":"Amul","p":"1L","c":"Dairy Essentials & Sweet Corn","i":"./assets/enhanced_insta_photos/03_Dairy_Cheese/madhusudan_fresh_cream_carton_fruit_bowl.jpg"},{"s":"DAIRY-002","n":"BUTTER NUTRILITE (500g)","b":"Nutrilite","p":"500g","c":"Dairy Essentials & Sweet Corn","i":"./assets/enhanced_insta_photos/03_Dairy_Cheese/nutrilite_professional_butter_boxes.jpg"},{"s":"DAIRY-003","n":"MILKY MIST CHEESE SLICE (765g)","b":"Milky Mist","p":"765g","c":"Dairy Essentials & Sweet Corn","i":"./assets/products/milky_mist_cheese_slices_hd.jpg"},{"s":"DAIRY-004","n":"Milky Mist Mozzarella Diced (1 KG)","b":"Milky Mist","p":"1 KG","c":"Dairy Essentials & Sweet Corn","i":"./assets/enhanced_insta_photos/03_Dairy_Cheese/milky_mist_mozzarella_diced_packs.jpg"},{"s":"DAIRY-005","n":"Milky Mist Mozzarella Diced (2 KG)","b":"Milky Mist","p":"2KG","c":"Dairy Essentials & Sweet Corn","i":"./assets/enhanced_insta_photos/03_Dairy_Cheese/milky_mist_mozzarella_2kg_pack_studio.jpg"},{"s":"DAIRY-006","n":"MILKY MIST PANEER CUBES (1kg)","b":"Milky Mist","p":"1kg","c":"Dairy Essentials & Sweet Corn","i":"./assets/enhanced_insta_photos/03_Dairy_Cheese/milky_mist_malai_paneer_cubes_1kg.jpg"},{"s":"DAIRY-007","n":"Potato Cheese Shots (1 KG)","b":"Chill Fill","p":"1 KG","c":"Dairy Essentials & Sweet Corn","i":"./assets/enhanced_insta_photos/02_Veg_Snacks/chill_fill_potato_cheese_shotz_1kg.jpg"},{"s":"DAIRY-008","n":"SWEET CORN (1kg)","b":"Fresh Agro","p":"1kg","c":"Dairy Essentials & Sweet Corn","i":"./assets/enhanced_insta_photos/02_Veg_Snacks/american_sweet_corn_1kg.jpg"},{"s":"DAIRY-009","n":"Sudarshan Fresh Cream (1L)","b":"Sudarshan","p":"1L Pouch","c":"Dairy Essentials & Sweet Corn","i":"./assets/enhanced_insta_photos/03_Dairy_Cheese/madhusudan_fresh_cream_carton_fruit_bowl.jpg"},{"s":"BAKERY-001","n":"BURGER BUN (1 Pc)","b":"Bake Fresh","p":"1 Pc","c":"Bakery, Buns & Pizza Bases","i":"./assets/products/burger_buns.jpg"},{"s":"BAKERY-002","n":"PIZZA BASE 8 INCH (1 Packet)","b":"Bake Fresh","p":"1 Packet","c":"Bakery, Buns & Pizza Bases","i":"./images/products/pizza_base.jpg"},{"s":"BAKERY-003","n":"PIZZA BASE 9 INCH (5 Pcs)","b":"Bake Fresh","p":"5 Pcs","c":"Bakery, Buns & Pizza Bases","i":"./images/products/pizza_base.jpg"},{"s":"BAKERY-004","n":"SIGNATURE TORTILLAH 10 INCHES","b":"Signature","p":"Commercial Pack","c":"Bakery, Buns & Pizza Bases","i":"./assets/enhanced_insta_photos/05_Bakery_Breading/signature_tortilla_wraps_stack.jpg"},{"s":"BAKERY-005","n":"SIGNATURE TORTILLAH 8.5 INCHES","b":"Signature","p":"Commercial Pack","c":"Bakery, Buns & Pizza Bases","i":"./assets/enhanced_insta_photos/05_Bakery_Breading/fresh2go_tortilla_wrap_8_5_inch.jpg"},{"s":"SAUCES-001","n":"Burger Dressing / Sauce (1kg)","b":"Foodrite","p":"1kg","c":"Gourmet Sauces & Mayonnaise","i":"./images/products/foodrite_mayonnaise.jpg"},{"s":"SAUCES-002","n":"Habit Canned Whole Baby Corn (800g)","b":"Habit","p":"800g Tin","c":"Gourmet Sauces & Mayonnaise","i":"./assets/enhanced_insta_photos/06_Canned_Syrups/habit_canned_mushrooms_babycorn_jalapenos.jpg"},{"s":"SAUCES-003","n":"Habit Canned Button Mushroom (800g)","b":"Habit","p":"800g Tin","c":"Gourmet Sauces & Mayonnaise","i":"./assets/enhanced_insta_photos/06_Canned_Syrups/habit_canned_mushrooms_babycorn_jalapenos.jpg"},{"s":"SAUCES-004","n":"Spic","b":"Spic","p":"1 KG Pouch","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/spics_sauce_5kg_hd.jpg"},{"s":"SAUCES-005","n":"DELMONT TANDOORI MAYO (1kg)","b":"Del Monte","p":"1kg","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/delmonte_tandoori_mayo_hd.jpg"},{"s":"SAUCES-006","n":"DELMONT TOMATO KETCHUP 1.1kg","b":"Del Monte","p":"Commercial Pack","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/delmonte_ketchup_bottle.jpg"},{"s":"SAUCES-007","n":"DELMONTE CREAMY CHEESE SAUCE (1kg)","b":"Del Monte","p":"1kg","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/delmonte_creamy_cheese.jpg"},{"s":"SAUCES-008","n":"DELMONTE KETCHUP (8g Pkt Dispenser)","b":"Del Monte","p":"8g Pkt Dispenser","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/ketchup_sachets_hd.jpg"},{"s":"SAUCES-009","n":"DELMONTE PIZZA PASTA SAUCE (1kg)","b":"Del Monte","p":"1kg","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/delmonte_pizza_pasta_hd.jpg"},{"s":"SAUCES-010","n":"Del Monte Sliced Jalapenos (3kg)","b":"Del Monte","p":"3kg Tin","c":"Gourmet Sauces & Mayonnaise","i":"./assets/enhanced_insta_photos/06_Canned_Syrups/habit_canned_mushrooms_babycorn_jalapenos.jpg"},{"s":"SAUCES-011","n":"Delmonte Barbique sauce (1kg)","b":"Del Monte","p":"1kg","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/delmonte_barbeque_sauce_hd.jpg"},{"s":"SAUCES-012","n":"Del Monte Classic Mayonnaise (1 KG)","b":"Del Monte","p":"1 KG","c":"Gourmet Sauces & Mayonnaise","i":"./assets/enhanced_insta_photos/04_Sauces_Condiments/delmonte_eggless_mayonnaise_premium_pouch.jpg"},{"s":"SAUCES-013","n":"FOODRITE MAYONNAISE (8g Packet)","b":"Foodrite","p":"8g Packet","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/foodrite_mayo_sachets_pack_hd.jpg"},{"s":"SAUCES-014","n":"FOODRITE SALAD MAYONNAISE (1 KG)","b":"Foodrite","p":"1 KG","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/enhanced_sauces-014.jpg"},{"s":"SAUCES-015","n":"FOODRITE TOMATO KETCHUP (1 KG)","b":"Foodrite","p":"1 KG","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/foodrite_tomato_ketchup_hd.jpg"},{"s":"SAUCES-016","n":"Foodrite Green Chilli Sauce (5 KG)","b":"Foodrite","p":"5 KG","c":"Gourmet Sauces & Mayonnaise","i":"./assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg"},{"s":"SAUCES-017","n":"Foodrite Tomato Ketchup Commercial Can (5 KG)","b":"Foodrite","p":"5kg Can","c":"Gourmet Sauces & Mayonnaise","i":"./assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg"},{"s":"SAUCES-018","n":"MAYANK GOLD KETCHUP (9g Packet)","b":"Mayank Gold","p":"9g Packet","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/ketchup_sachets_hd.jpg"},{"s":"SAUCES-019","n":"SCHEZWAN SAUCE Culinary (1.1 KG)","b":"Del Monte","p":"1.1 KG","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/enhanced_sauces-019.jpg"},{"s":"SAUCES-020","n":"Spic","b":"Spic","p":"5 KG Jar","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/spics_sauce_5kg_hd.jpg"},{"s":"SAUCES-021","n":"Spicy Pizza pasta sauce (1 KG)","b":"Commercial Food Service","p":"1 KG","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/delmonte_spicy_pizza_pasta_hd.jpg"},{"s":"SAUCES-022","n":"TOMATO SAUCE 5KG CAN (5 KG)","b":"Commercial Food Service","p":"5 KG","c":"Gourmet Sauces & Mayonnaise","i":"./assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg"},{"s":"SAUCES-023","n":"Commercial Synthetic White Vinegar (1 L)","b":"Meal Time / Foodrite","p":"1 L Bottle","c":"Gourmet Sauces & Mayonnaise","i":"./assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg"},{"s":"SAUCES-024","n":"Golden Crown Panko Bread Crumbs (1kg)","b":"Golden Crown","p":"1kg Pouch","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/golden_crown_panko_breadcrumbs.jpg"},{"s":"SAUCES-025","n":"Meal Time Dark Soya Sauce (5kg / 1kg)","b":"Meal Time","p":"5kg Can / 1kg Bottle","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/meal_time_dark_soya_5kg.jpg"},{"s":"SAUCES-026","n":"Meal Time Red Chilli Sauce (5kg / 1kg)","b":"Meal Time","p":"5kg Can / 1kg Bottle","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/red_sauce_can_5kg_side.jpg"},{"s":"SAUCES-027","n":"Meal Time Green Chilli Sauce (5kg / 1kg)","b":"Meal Time","p":"5kg Can / 1kg Bottle","c":"Gourmet Sauces & Mayonnaise","i":"./assets/products/meal_time_green_chilli_5kg.jpg"},{"s":"SYRUPS-001","n":"MANAMA Blue Curacao Bar Syrup (1 L)","b":"MANAMA","p":"1 Bottle","c":"Mojito Syrups & Fruit Crushes","i":"./images/products/mojito_blue_curacao.jpg"},{"s":"SYRUPS-002","n":"Foodrite Blackcurrant Fruit Crush (1kg)","b":"Foodrite","p":"1kg","c":"Mojito Syrups & Fruit Crushes","i":"./assets/products/enhanced_syrups-002.jpg"},{"s":"SYRUPS-003","n":"Foodrite Blueberry Fruit Crush (1kg)","b":"Foodrite","p":"1kg","c":"Mojito Syrups & Fruit Crushes","i":"./assets/products/enhanced_syrups-003.jpg"},{"s":"SYRUPS-004","n":"Foodrite Butterscotch Fruit Crush (1kg)","b":"Foodrite","p":"1kg","c":"Mojito Syrups & Fruit Crushes","i":"./assets/products/enhanced_syrups-004.jpg"},{"s":"SYRUPS-005","n":"Foodrite Strawberry Fruit Crush (1kg)","b":"Foodrite","p":"1kg","c":"Mojito Syrups & Fruit Crushes","i":"./assets/products/enhanced_syrups-005.jpg"},{"s":"SYRUPS-006","n":"MANAMA Lime & Mint Mojito Syrup (1 L)","b":"MANAMA","p":"1 Bottle","c":"Mojito Syrups & Fruit Crushes","i":"./images/products/mojito_lime_mint.jpg"},{"s":"SYRUPS-007","n":"MANAMA Blueberry Syrup (1L)","b":"MANAMA","p":"1L","c":"Mojito Syrups & Fruit Crushes","i":"./assets/products/manama_bar_syrups_shelf.jpg"},{"s":"SYRUPS-008","n":"MANAMA Chilli Guava Syrup (1L)","b":"MANAMA","p":"1L","c":"Mojito Syrups & Fruit Crushes","i":"./assets/products/manama_bar_syrups_shelf.jpg"},{"s":"SYRUPS-009","n":"MANAMA Green Apple Syrup (1L)","b":"MANAMA","p":"1L","c":"Mojito Syrups & Fruit Crushes","i":"./assets/products/manama_bar_syrups_shelf.jpg"},{"s":"SYRUPS-010","n":"MANAMA Orange Syrup (1L)","b":"MANAMA","p":"1L","c":"Mojito Syrups & Fruit Crushes","i":"./assets/products/manama_bar_syrups_shelf.jpg"},{"s":"SYRUPS-011","n":"MANAMA Spicy Mango Syrup (1L)","b":"MANAMA","p":"1L","c":"Mojito Syrups & Fruit Crushes","i":"./assets/products/manama_bar_syrups_shelf.jpg"},{"s":"SYRUPS-012","n":"Mr Foodrite Thick Chocolate Dressing (1kg)","b":"Foodrite","p":"1kg","c":"Mojito Syrups & Fruit Crushes","i":"./assets/enhanced_insta_photos/04_Sauces_Condiments/foodrite_thick_chocolate_dressing_bottle.jpg"},{"s":"SYRUPS-013","n":"Del Monte Rich Chocolate Syrup (1kg)","b":"Del Monte","p":"1kg Squeeze Bottle","c":"Mojito Syrups & Fruit Crushes","i":"./assets/enhanced_insta_photos/04_Sauces_Condiments/foodrite_thick_chocolate_dressing_bottle.jpg"},{"s":"SYRUPS-014","n":"Foodcraft Commercial Chocolate Syrup (1kg)","b":"Foodcraft","p":"1kg Bottle","c":"Mojito Syrups & Fruit Crushes","i":"./assets/enhanced_insta_photos/04_Sauces_Condiments/foodrite_thick_chocolate_dressing_bottle.jpg"},{"s":"SPICES-001","n":"CHILLY POWDER (1 KG)","b":"Pure Spices","p":"1 KG","c":"Spices, Seasonings & Breading","i":"./images/products/chilli_powder.jpg"},{"s":"SPICES-002","n":"CHILLY POWDER NO 1 PICKLE (1 KG)","b":"Pure Spices","p":"1 KG","c":"Spices, Seasonings & Breading","i":"./assets/products/enhanced_spices-002.jpg"},{"s":"SPICES-003","n":"CORIANDER POWDER (1 KG)","b":"Pure Spices","p":"1 KG","c":"Spices, Seasonings & Breading","i":"./assets/products/enhanced_spices-003.jpg"},{"s":"SPICES-004","n":"Chilli flakes  (1 kg)","b":"BHARAT","p":"1 kg","c":"Spices, Seasonings & Breading","i":"./assets/products/chilli_flakes.jpg"},{"s":"SPICES-005","n":"OREGANO (1/2kg)","b":"VKL","p":"1/2kg","c":"Spices, Seasonings & Breading","i":"./assets/products/big_bell_oregano_back.jpg"},{"s":"SPICES-006","n":"TURMERIC POWDER (1 KG)","b":"Pure Spices","p":"1 KG","c":"Spices, Seasonings & Breading","i":"./images/products/turmeric_powder.jpg"},{"s":"SPICES-007","n":"VKL CRISPY CAJUN BREADING MIX (1kg)","b":"VKL","p":"1kg","c":"Spices, Seasonings & Breading","i":"./assets/enhanced_insta_photos/05_Bakery_Breading/vkl_crispy_cajun_breading_mix_pack.jpg"},{"s":"SPICES-008","n":"VKL Extra Hot & Spicy Marinade (1 KG)","b":"VKL","p":"1 KG","c":"Spices, Seasonings & Breading","i":"./assets/products/chefs_art_hot_spicy_marinade.jpg"},{"s":"SPICES-009","n":"VKL PERI PERI POWDER (250g)","b":"Pure Spices","p":"250g","c":"Spices, Seasonings & Breading","i":"./assets/products/vkl_peri_peri_sprinkler_hd.jpg"},{"s":"PACKAGING-001","n":"Burger Box 4x4 Printed (100 Nos)","b":"Packaging Solutions","p":"100 Nos","c":"Food Packaging & Disposables","i":"./images/rais_authentic_burger_boxes_clamshells.jpg"},{"s":"PACKAGING-002","n":"Burger Box 5x5 Printed (100 Nos)","b":"Packaging Solutions","p":"100 Nos","c":"Food Packaging & Disposables","i":"./images/rais_authentic_burger_boxes_clamshells.jpg"},{"s":"PACKAGING-003","n":"Fried Chicken Buckets (34 Pcs)","b":"Packaging Solutions","p":"34 Pieces","c":"Food Packaging & Disposables","i":"./images/rais_authentic_fried_chicken_buckets.jpg"},{"s":"PACKAGING-004","n":"Butter paper (1 KG)","b":"Packaging Solutions","p":"1 KG","c":"Food Packaging & Disposables","i":"./assets/products/butter_paper_pack_hd.jpg"},{"s":"PACKAGING-005","n":"Chicken Delivery Box 4.5x8 (100 Nos)","b":"Packaging Solutions","p":"100 Nos","c":"Food Packaging & Disposables","i":"./images/rais_authentic_burger_boxes_clamshells.jpg"},{"s":"PACKAGING-006","n":"KFC BUCKET (34 Pieces)","b":"Packaging Solutions","p":"34 Pieces","c":"Food Packaging & Disposables","i":"./images/rais_authentic_fried_chicken_buckets.jpg"},{"s":"PACKAGING-007","n":"Mayonnaise Portion Cups 35ml (1 Packet)","b":"Packaging Solutions","p":"1 Packet","c":"Food Packaging & Disposables","i":"./assets/products/mayo_portion_cups.jpg"},{"s":"PACKAGING-008","n":"Pizza Delivery Box 8x8 Printed Laminated (100 Nos)","b":"Packaging Solutions","p":"1.2kg","c":"Food Packaging & Disposables","i":"./images/rais_authentic_pizza_delivery_boxes.jpg"},{"s":"PACKAGING-009","n":"PIZZA BOX 9*9 PLAIN Laminated (100 Nos)","b":"Packaging Solutions","p":"100 Nos","c":"Food Packaging & Disposables","i":"./images/products/kraft_pizza_box.jpg"},{"s":"PACKAGING-010","n":"PLAIN PIZZA BOX 10*10 LAMINATED (100 Nos)","b":"Packaging Solutions","p":"100 Nos","c":"Food Packaging & Disposables","i":"./images/products/kraft_pizza_box.jpg"},{"s":"PACKAGING-011","n":"Tissue papers (1 KG)","b":"Packaging Solutions","p":"1 KG","c":"Food Packaging & Disposables","i":"./assets/products/tissue_papers_pack_hd.jpg"},{"s":"PACKAGING-012","n":"pizza box colour 8*8 laminated (100 Nos)","b":"Packaging Solutions","p":"100 Nos","c":"Food Packaging & Disposables","i":"./images/rais_authentic_pizza_delivery_boxes.jpg"}];
+      var ROUTES = ['Rayachoty (Hub 516269)', 'Chinnamandem', 'Kalakada', 'Mahal', 'Galiveedu', 'Rajampeta', 'Sundupalli', 'Kadiri'];
+      var lang = 'en';
+      var copy = {
+        en: {
+          badge: 'ALL-IN-1 SMART HUB',
+          title: 'RAIS Agencies — Rayachoty',
+          sub: 'One-tap access to WhatsApp ordering, Google Maps & 5-Star Reviews, Full Website, 96-SKU Catalogue, Instagram, YouTube & Facebook.',
+          wa: 'Order & Ask Rates on WhatsApp',
+          gmb: 'Rate Us 5 Stars on Google Maps',
+          cat: 'Browse 96-SKU Wholesale Catalogue',
+          aiT: '⚡ Smart Product & Delivery Finder',
+          aiS: 'Type any item, brand, or town name (e.g. Mozzarella, Fries, Momos, Pizza Box, Kadiri):'
+        },
+        te: {
+          badge: '1-QR స్మార్ట్ హబ్',
+          title: 'రైస్ ఏజెన్సీస్ — రాయచోటి',
+          sub: 'WhatsApp ఆర్డర్, గూగుల్ మ్యాప్స్ & 5-స్టార్ రివ్యూ, వెబ్‌సైట్, 96 ప్రొడక్ట్స్, Instagram, YouTube & Facebook అన్నీ ఒకే క్లిక్‌లో.',
+          wa: 'WhatsApp లో ఆర్డర్ & రేట్లు అడగండి',
+          gmb: 'Google Maps లో 5 స్టార్ రివ్యూ ఇవ్వండి',
+          cat: '96 ప్రొడక్ట్ హోల్‌సేల్ కేటలాగ్ చూడు',
+          aiT: '⚡ స్మార్ట్ ప్రొడక్ట్ & డెలివరీ ఫైండర్',
+          aiS: 'ప్రొడక్ట్ పేరు, బ్రాండ్ లేదా పట్టణం (ఉదా: Mozzarella, Fries, Kadiri) టైప్ చేయండి:'
+        }
+      };
+
+      function applyLang(next) {
+        lang = next;
+        document.getElementById('btnEn').className = 'lang-btn' + (lang === 'en' ? ' active' : '');
+        document.getElementById('btnTe').className = 'lang-btn' + (lang === 'te' ? ' active' : '');
+        var c = copy[lang];
+        document.getElementById('badgeText').textContent = c.badge;
+        document.getElementById('hubTitle').textContent = c.title;
+        document.getElementById('hubSub').textContent = c.sub;
+        document.getElementById('lblWa').textContent = c.wa;
+        document.getElementById('lblGmb').textContent = c.gmb;
+        document.getElementById('lblCat').textContent = c.cat;
+        document.getElementById('aiTitle').textContent = c.aiT;
+        document.getElementById('aiSub').textContent = c.aiS;
+        renderSearch();
+      }
+      document.getElementById('btnEn').addEventListener('click', function () { applyLang('en'); });
+      document.getElementById('btnTe').addEventListener('click', function () { applyLang('te'); });
+
+      var input = document.getElementById('qInput');
+      var resBox = document.getElementById('results');
+
+      function renderSearch() {
+        var q = (input.value || '').trim().toLowerCase();
+        resBox.innerHTML = '';
+        if (!q) return;
+
+        var asksRoute = q.indexOf('delivery') >= 0 || q.indexOf('route') >= 0 || q.indexOf('address') >= 0 || ROUTES.some(function (r) { return q.indexOf(r.split(' ')[0].toLowerCase()) >= 0; });
+        if (asksRoute) {
+          var rc = document.createElement('div');
+          rc.className = 'route-card';
+          rc.innerHTML = (lang === 'te'
+            ? '<strong>రోజువారీ డెలివరీ రూట్లు:</strong> '
+            : '<strong>Depot &amp; Active Daily Routes:</strong> Beside Indel Money Bank, Sundupalli Rd, Rayachoty – 516269<br/>') +
+            ROUTES.join(' • ');
+          resBox.appendChild(rc);
+        }
+
+        var toks = q.split(/[\s,]+/).filter(function (t) { return t.length >= 2; });
+        var hits = PRODUCTS.map(function (item) {
+          var text = (item.n + ' ' + item.b + ' ' + item.c + ' ' + item.p + ' ' + item.s).toLowerCase();
+          var sc = text.indexOf(q) >= 0 ? 10 : 0;
+          toks.forEach(function (t) { if (text.indexOf(t) >= 0) sc += 3; });
+          return { item: item, sc: sc };
+        }).filter(function (x) { return x.sc > 0; }).sort(function (a, b) { return b.sc - a.sc; }).slice(0, 5);
+
+        hits.forEach(function (h) {
+          var it = h.item;
+          var card = document.createElement('div');
+          card.className = 'sku-card';
+          var waHref = 'https://wa.me/919347453135?text=' + encodeURIComponent('Hi RAIS Agencies, please share today\'s rate for ' + it.n + ' (' + it.p + ').');
+          card.innerHTML =
+            '<img src="' + it.i + '" alt="" loading="lazy" />' +
+            '<div class="sku-info"><div class="sku-brand">' + it.b + ' • ' + it.p + '</div><div class="sku-name">' + it.n + '</div></div>' +
+            '<a class="wa-ask" href="' + waHref + '" target="_blank" rel="noopener">WhatsApp</a>';
+          card.querySelector('a').addEventListener('click', function () { track('WHATSAPP_CLICK', '/connect.html', it.s, it.n); });
+          resBox.appendChild(card);
+        });
+
+        if (!hits.length && !asksRoute) {
+          var waDirect = 'https://wa.me/919347453135?text=' + encodeURIComponent('Hi RAIS Agencies, I am looking for: ' + input.value);
+          resBox.innerHTML = '<div class="route-card">Ask directly on WhatsApp (+91 93474 53135) for <strong>' +
+            input.value.replace(/</g, '&lt;') + '</strong>: <a href="' + waDirect + '" target="_blank" rel="noopener" style="color:#25d366;font-weight:800;">Open WhatsApp →</a></div>';
+        }
+      }
+
+      input.addEventListener('input', renderSearch);
+      document.querySelectorAll('.qchip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          input.value = btn.getAttribute('data-q') || '';
+          renderSearch();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
