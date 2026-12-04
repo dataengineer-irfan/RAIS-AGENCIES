@@ -1,9 +1,11 @@
 name: Keep Render Backend Alive
 
 on:
-  # Scheduled cron disabled in favor of 9 AM - 10 PM IST cron-job.org keep-alive (keeps Render within 750 free hrs/mo)
-  # schedule:
-  #   - cron: '*/8 * * * *'
+  # Morning pre-warm window (02:00-02:59 UTC = 7:30-8:29 AM IST) with 120s timeout
+  # so Render's ~48s overnight cold boot completes BEFORE cron-job.org (#8976426, 30s limit) starts.
+  # Hits /api/health ONLY (zero DB queries) to preserve Neon Free Tier compute hours.
+  schedule:
+    - cron: '*/10 2 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -14,21 +16,16 @@ jobs:
   keep-alive:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Render Backend Root
+      - name: Wake Render Backend (/api/health, up to 120s cold boot)
         run: |
-          echo "Pinging Render backend root at $(date -u)..."
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -m 45 https://rais-growth-backend-vdmt.onrender.com/ || echo "000")
-          echo "Render Root HTTP Status: $HTTP_STATUS"
-
-      - name: Ping Google Status Endpoint
-        run: |
-          echo "Pinging Google Status endpoint..."
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -m 45 https://rais-growth-backend-vdmt.onrender.com/api/v1/google/status || echo "000")
-          echo "Google Status HTTP: $HTTP_STATUS"
-
-      - name: Ping Google Performance Endpoint
-        run: |
-          echo "Pinging Google Performance telemetry endpoint..."
-          HTTP_STATUS=$(curl -s -o /dev/null -w "%{http_code}" -m 45 https://rais-growth-backend-vdmt.onrender.com/api/v1/google/performance || echo "000")
-          echo "Performance Telemetry HTTP: $HTTP_STATUS"
-          echo "Keep-alive ping completed successfully. Render backend is warm and active."
+          for attempt in 1 2 3; do
+            echo "Attempt $attempt pinging Render /api/health at $(date -u)..."
+            HTTP_STATUS=$(curl -sS -o /dev/null -w "%{http_code}" -m 120 https://rais-growth-backend-vdmt.onrender.com/api/health || echo "000")
+            echo "Render /api/health HTTP Status: $HTTP_STATUS"
+            if [ "$HTTP_STATUS" = "200" ]; then
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "Render backend did not return 200 after 3 attempts"
+          exit 1
