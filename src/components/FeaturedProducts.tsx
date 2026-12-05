@@ -58,6 +58,10 @@ export function getBrandBadge(brand: string, name: string): { label: string; bg:
   if (combined.includes('foodcraft')) return { label: 'FC', bg: '#d97706', text: '#ffffff' };
   if (combined.includes('spic')) return { label: 'SP', bg: '#c026d3', text: '#ffffff' };
   if (combined.includes('golden crown')) return { label: 'GC', bg: '#ca8a04', text: '#ffffff' };
+  if (combined.includes("chef's art") || combined.includes('chefs art')) return { label: 'CA', bg: '#b91c1c', text: '#fef08a' };
+  if (combined.includes('varuna')) return { label: 'VR', bg: '#ca8a04', text: '#ffffff' };
+  if (combined.includes('madhusudan')) return { label: 'MD', bg: '#1d4ed8', text: '#ffffff' };
+  if (combined.includes('frutin')) return { label: 'FT', bg: '#dc2626', text: '#ffffff' };
   return { label: 'R', bg: '#0e7490', text: '#ffffff' };
 }
 
@@ -112,7 +116,7 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
   const [viewMode, setViewMode] = useState<'panels' | 'packshots'>('panels');
 
   const popularBrands = useMemo(() => {
-    return ['Triken', 'ITC Master Chef', 'Milky Mist', 'Del Monte', 'Amul', 'McCain', 'Foodrite', 'Godrej', 'VKL', 'Nutrich', 'Signature', 'MANAMA'];
+    return ['Triken', 'ITC Master Chef', 'Milky Mist', 'Del Monte', 'Amul', "Chef's Art", 'Varuna', 'Madhusudan', 'McCain', 'Foodrite', 'Godrej', 'VKL', 'Signature', 'MANAMA'];
   }, []);
 
   const filteredProducts = useMemo(() => {
@@ -124,9 +128,11 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
         !q ||
         item.name.toLowerCase().includes(q) ||
         item.brand.toLowerCase().includes(q) ||
+        item.pack.toLowerCase().includes(q) ||
         item.sku.toLowerCase().includes(q) ||
         item.categoryName.toLowerCase().includes(q) ||
-        (item.description && item.description.toLowerCase().includes(q));
+        (item.description && item.description.toLowerCase().includes(q)) ||
+        (item.keywords && item.keywords.some((k) => k.toLowerCase().includes(q)));
       return matchesCategory && matchesBrand && matchesSearch;
     });
   }, [selectedCategory, selectedBrand, searchQuery]);

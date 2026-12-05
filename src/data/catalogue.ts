@@ -12,6 +12,7 @@ export interface ProductItem {
   image: string;
   isFeatured?: boolean;
   description: string;
+  keywords?: string[];
 }
 
 export interface CategoryItem {
@@ -28,7 +29,7 @@ const RAW_CATEGORIES: CategoryItem[] = [
   {
     code: 'CHICKEN',
     name: 'Chicken & Non-Veg Snacks',
-    description: 'Wholesale chicken momos, nuggets, tenders, patties, popcorn & spring rolls',
+    description: 'Wholesale chicken momos (Triken 500g / 25 pcs), ITC Master Chef nuggets & breast strips, Nutrich burger patties, popcorn chicken & spring rolls',
     itemCount: 6,
     accent: 'from-amber-500/20 to-orange-500/20',
     iconName: 'Flame',
@@ -37,7 +38,7 @@ const RAW_CATEGORIES: CategoryItem[] = [
   {
     code: 'VEG',
     name: 'Veg Snacks & Fries',
-    description: 'Crispy French fries (6mm/9mm), aloo tikki, paneer pops, momos, McCain smiles & cheesy triangles',
+    description: 'Amul & Hup Hup crispy French fries (6mm shoestring / 9mm 2.5kg), Chill Fill aloo tikki, Godrej Yummiez paneer pops, Triken veg momos, McCain Smiles & cheesy triangles',
     itemCount: 14,
     accent: 'from-emerald-500/20 to-teal-500/20',
     iconName: 'Leaf',
@@ -46,8 +47,8 @@ const RAW_CATEGORIES: CategoryItem[] = [
   {
     code: 'DAIRY',
     name: 'Dairy Essentials & Sweet Corn',
-    description: 'Commercial mozzarella cheese (1kg/2kg), paneer cubes, butter, fresh cream & American sweet corn',
-    itemCount: 9,
+    description: 'Milky Mist diced mozzarella pizza cheese (1kg & 2kg bulk), Malai & Varuna soft paneer, Madhusudan & Amul fresh cream, Nutrilite butter, cheese slices, Chill Fill cheese shotz & IQF sweet corn',
+    itemCount: 11,
     accent: 'from-yellow-500/20 to-amber-500/20',
     iconName: 'Milk',
     image: '/images/ref-assets/cat_cheese_ice.png'
@@ -55,7 +56,7 @@ const RAW_CATEGORIES: CategoryItem[] = [
   {
     code: 'BAKERY',
     name: 'Bakery, Buns & Pizza Bases',
-    description: 'Fresh commercial burger buns, pizza bases (8" & 9"), and signature 8.5" & 10" tortillas',
+    description: 'Fresh commercial burger buns, par-baked double-proofed pizza bases (8" & 9"), and Fresh2Go / Signature 8.5" & 10" tortilla wraps',
     itemCount: 5,
     accent: 'from-amber-600/20 to-yellow-600/20',
     iconName: 'Wheat',
@@ -64,8 +65,8 @@ const RAW_CATEGORIES: CategoryItem[] = [
   {
     code: 'SAUCES',
     name: 'Gourmet Sauces & Mayonnaise',
-    description: 'Del Monte & Foodrite mayos, ketchup cans (5kg), pizza pasta sauces, tandoori spreads & condiments',
-    itemCount: 27,
+    description: 'Del Monte & Foodrite veg mayonnaise (1kg & 8g sachets), ketchup pouches & 5kg cans, Habit & Del Monte sliced jalapenos, baby corn & mushrooms, Meal Time 5kg soya & chilli sauces, Golden Crown & Chef\'s Art panko crumbs',
+    itemCount: 28,
     accent: 'from-red-500/20 to-rose-500/20',
     iconName: 'Droplets',
     image: '/images/ref-assets/cat_sauces_ice.png'
@@ -73,7 +74,7 @@ const RAW_CATEGORIES: CategoryItem[] = [
   {
     code: 'SYRUPS',
     name: 'Mojito Syrups & Fruit Crushes',
-    description: 'MANAMA bar syrups (Blue Curacao, Chilli Guava, Green Apple) & Foodrite dessert fruit crushes',
+    description: 'MANAMA mojito bar syrups (Blue Curacao, Lime Mint, Chilli Guava, Green Apple), Del Monte Foodcraft & Foodrite chocolate syrups & dessert fruit crushes',
     itemCount: 14,
     accent: 'from-cyan-500/20 to-blue-500/20',
     iconName: 'Wine',
@@ -82,8 +83,8 @@ const RAW_CATEGORIES: CategoryItem[] = [
   {
     code: 'SPICES',
     name: 'Spices, Seasonings & Breading',
-    description: 'VKL crispy Cajun breading, extra hot marinades, peri-peri powder, chilli flakes, oregano & pure spices',
-    itemCount: 9,
+    description: 'Chef\'s Art hot chilli flakes (150 sachets), crispy Cajun breading mix, extra hot marinade, Frutin\'s oregano & chilli sachets, peri-peri sprinkler & pure spices',
+    itemCount: 10,
     accent: 'from-orange-500/20 to-red-500/20',
     iconName: 'Sparkles',
     image: '/images/ref-assets/cat_spices_ice.png'
@@ -91,7 +92,7 @@ const RAW_CATEGORIES: CategoryItem[] = [
   {
     code: 'PACKAGING',
     name: 'Food Packaging & Disposables',
-    description: 'Printed burger & pizza boxes, chicken buckets, butter paper, mayo portion cups & tissue rolls',
+    description: 'Corrugated laminated pizza boxes (8x8, 9x9, 10x10), printed burger & pastry boxes (4x4, 5x5), fried chicken buckets, 40 GSM OGR butter paper, 35ml mayo cups & tissues',
     itemCount: 12,
     accent: 'from-indigo-500/20 to-blue-500/20',
     iconName: 'Package',
@@ -111,12 +112,13 @@ const RAW_PRODUCTS: ProductItem[] = [
     categoryName: 'Chicken & Non-Veg Snacks',
     name: "TRIKEN CHICKEN MOMOS (1 Packet)",
     brand: 'TRIKEN',
-    pack: '1 Packet',
+    pack: "500g (25 Pieces)",
     hsn: '02071400',
     price: 180.0,
-    image: '/assets/enhanced_insta_photos/01_Frozen_Chicken/triken_chicken_momos_pack_details.jpg',
+    image: '/assets/products/triken_chicken_momos_pack.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from TRIKEN. Pack size: 1 Packet. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Authentic TRIKEN Chef's frozen chicken momos (500g / 25 pieces pack, -18°C cold chain). Ready to steam, pan-fry, air-fry, or deep-fry with zero preservatives for cafes and fast food kitchens across Rayachoty & Annamayya District.",
+    keywords: ["triken momos", "frozen chicken momos", "25 pieces", "500g momos", "steamed momos", "fried momos", "chicken dumplings", "non-veg momos", "near me"]
   },
   {
     sku: 'CHICKEN-002',
@@ -129,20 +131,22 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 340.0,
     image: '/assets/enhanced_insta_photos/01_Frozen_Chicken/itc_crunchy_chicken_nuggets_highres.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Master Chef. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "ITC Master Chef Crunchy Frozen Chicken Nuggets (1 KG commercial pack, approx. 55 pieces). Golden crispy coating with quick 3-minute fryer turnaround for QSRs, burger joints & cafes across Rayachoty.",
+    keywords: ["crunchy chicken nuggets", "55 pieces", "frozen chicken bites", "QSR chicken snacks", "ITC Master Chef", "crispy nuggets"]
   },
   {
     sku: 'CHICKEN-003',
     categoryCode: 'CHICKEN',
     categoryName: 'Chicken & Non-Veg Snacks',
-    name: "Crispy Chicken Breast Fingers (1.1 KG)",
-    brand: 'RAIS Master',
-    pack: '1.1 KG',
+    name: "ITC Master Chef Chicken Breast Strips (1.1 KG)",
+    brand: 'ITC Master Chef',
+    pack: "1.1 KG (Approx. 26 Pcs)",
     hsn: '02071400',
     price: 430.0,
-    image: '/assets/enhanced_insta_photos/01_Frozen_Chicken/itc_chicken_breast_strips_1kg.jpg',
-    isFeatured: false,
-    description: 'Verified commercial wholesale supply from RAIS Master. Pack size: 1.1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    image: '/assets/products/itc_chicken_breast_strips.jpg',
+    isFeatured: true,
+    description: "ITC Master Chef easy-cook marinated Chicken Breast Strips (approx. 26 pieces, 1.1 KG pack). Juicy breaded chicken tenders & zinger-style strips for wraps, burgers & buckets across Rayachoty.",
+    keywords: ["chicken strips", "chicken tenders", "chicken breast fingers", "26 pieces", "zinger strips", "KFC style strips", "ITC Master Chef"]
   },
   {
     sku: 'CHICKEN-004',
@@ -155,7 +159,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 325.0,
     image: '/assets/products/chicken_patty.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Nutrich. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Nutrich crispy Frozen Chicken Burger Patty (1 KG commercial pack). Herb-seasoned golden fried chicken patty sized for 4-inch sesame burger buns and cafe menus across Rayachoty & Annamayya District.",
+    keywords: ["chicken patty", "chicken burger tikki", "frozen burger patty", "crispy chicken patty", "QSR burger", "Nutrich"]
   },
   {
     sku: 'CHICKEN-005',
@@ -168,7 +173,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 350.0,
     image: '/assets/enhanced_insta_photos/01_Frozen_Chicken/itc_chicken_popcorn_pack_highres.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Nutrich. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Nutrich crispy Frozen Chicken Popcorn Balls (1 KG commercial pack). Bite-sized crunchy popcorn chicken for buckets, loaded fries & pizza toppings across Rayachoty.",
+    keywords: ["chicken popcorn", "popcorn chicken", "crispy chicken bites", "bucket chicken", "Nutrich"]
   },
   {
     sku: 'CHICKEN-006',
@@ -181,7 +187,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 180.0,
     image: '/assets/enhanced_insta_photos/01_Frozen_Chicken/itc_chicken_spring_roll_pack.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from RAIS Master. Pack size: 500g. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Crispy Frozen Chicken Spring Rolls (500g commercial pack). Thin crunchy wrapper with spiced chicken filling for restaurant starters, platters & cafe rolls across Rayachoty.",
+    keywords: ["chicken spring rolls", "frozen spring rolls", "cigar rolls", "crispy chicken starter"]
   },
   {
     sku: 'VEG-001',
@@ -194,20 +201,22 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 285.0,
     image: '/assets/enhanced_insta_photos/02_Veg_Snacks/amul_french_fries_9mm.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from AMUL. Pack size: 2.5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Amul Happy Treats 9mm Regular Cut Commercial French Fries (2.5 KG bulk pack). Crisp golden outer crunch & fluffy potato interior for cafes, fast food centers & cloud kitchens across Rayachoty.",
+    keywords: ["Amul french fries", "Amul Happy Treats", "9mm regular cut fries", "2.5kg french fries", "potato finger chips", "frozen fries wholesale", "near me"]
   },
   {
     sku: 'VEG-002',
     categoryCode: 'VEG',
     categoryName: 'Veg Snacks & Fries',
-    name: "Aloo Tikki (1.5 KG)",
+    name: "Chill Fill Aloo Tikki (1.5 KG)",
     brand: 'Chill Fill',
     pack: '1.5 KG',
     hsn: '20041000',
     price: 245.0,
-    image: '/assets/enhanced_insta_photos/02_Veg_Snacks/chill_fill_aloo_tikki_1_5kg.jpg',
+    image: '/assets/products/chill_fill_aloo_tikki_1_5kg.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Chill Fill. Pack size: 1.5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Chill Fill Frozen Aloo Tikki Burger Patties (1.5 KG commercial pack). Cook without thawing, zero added preservatives — crisp golden potato patties for burgers, wraps & chaat counters in Rayachoty.",
+    keywords: ["Chill Fill aloo tikki", "1.5kg aloo tikki", "veg burger patty", "potato burger tikki", "frozen burger tikki", "cook without thawing"]
   },
   {
     sku: 'VEG-003',
@@ -220,7 +229,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 320.0,
     image: '/images/products/itc_crispy_cheese_fills.webp',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Godrej. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Godrej Yummiez Cheesy Pizza Fingers (1 KG commercial pack). Crispy golden sticks filled with spiced mozzarella pizza filling — fast fryer turnaround for cafes & party platters in Rayachoty.",
+    keywords: ["Godrej Yummiez", "pizza fingers", "cheese sticks", "cheesy pizza fingers", "frozen veg starter"]
   },
   {
     sku: 'VEG-004',
@@ -233,7 +243,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 510.0,
     image: '/images/products/paneer_pops.png',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Godrej. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Godrej Yummiez Crispy Paneer Pops (1 KG commercial pack). Spiced cottage cheese cubes coated in crunchy breadcrumbs for vegetarian cafe menus & wraps across Rayachoty.",
+    keywords: ["Godrej Yummiez", "paneer pops", "crispy paneer bites", "paneer nuggets", "veg starter"]
   },
   {
     sku: 'VEG-005',
@@ -246,7 +257,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 360.0,
     image: '/images/products/itc_cheese_jalapeno_nuggets.webp',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Godrej. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Godrej Yummiez Tandoori Paneer Nuggets (1 KG commercial pack). Smoky tandoori-seasoned paneer bites for platters, burgers & starter combos in Rayachoty.",
+    keywords: ["Godrej Yummiez", "tandoori paneer", "paneer nuggets", "frozen paneer snack"]
   },
   {
     sku: 'VEG-006',
@@ -259,7 +271,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 280.0,
     image: '/assets/enhanced_insta_photos/02_Veg_Snacks/hup_hup_french_fries_6mm.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Hup Hup / Amul. Pack size: 2.5kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Hup Hup 6mm Shoestring Crispy French Fries (2.5 KG commercial pack). Thin-cut 6mm fast-fry potato fries for maximum portions per kg and long heat retention for Rayachoty QSR kitchens.",
+    keywords: ["6mm shoestring fries", "thin cut french fries", "2.5kg french fries", "Hup Hup fries", "potato finger chips", "bulk french fries"]
   },
   {
     sku: 'VEG-007',
@@ -272,7 +285,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 165.0,
     image: '/images/products/veg_momos.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from TRIKEN. Pack size: 1 Packet (approx. 25 pcs). Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "TRIKEN Frozen Veg Momos (500g / 25 pieces pack). Delicate thin wrapper stuffed with fresh spiced vegetables, ready to steam or deep-fry across Rayachoty & Annamayya District.",
+    keywords: ["triken veg momos", "frozen veg momos", "25 pieces", "500g veg momos", "steamed vegetable dumplings"]
   },
   {
     sku: 'VEG-008',
@@ -285,7 +299,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 350.0,
     image: '/images/products/itc_cheesy_corn_triangles.webp',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from ITC Master Chef. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "ITC Master Chef Cheesy Corn Triangles (1 KG commercial pack). Crunchy golden triangle bites bursting with sweet corn and melted cheese for cafe combos in Rayachoty.",
+    keywords: ["cheesy corn triangles", "ITC Master Chef", "corn cheese nuggets", "frozen veg snack"]
   },
   {
     sku: 'VEG-009',
@@ -298,7 +313,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 220.0,
     image: '/images/products/itc_veg_burger_patty.webp',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from ITC / Chilli Fill. Pack size: 1.2kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "ITC Master Chef Crispy Veg Burger Patty (1.2 KG commercial pack). Crunchy herb vegetable burger patty crafted for commercial QSR burgers and sandwiches across Rayachoty.",
+    keywords: ["veg burger patty", "ITC veg patty", "1.2kg burger tikki", "crispy vegetable patty"]
   },
   {
     sku: 'VEG-010',
@@ -311,7 +327,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 530.0,
     image: '/assets/products/itc_spicy_paneer_patty_hd.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from ITC Master Chef. Pack size: 1.02 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "ITC Master Chef Crunchy Spicy Paneer Burger Patty (1.02 KG commercial pack). Real cottage cheese slab coated in seasoned crisp crumbs for gourmet cafe burgers in Rayachoty.",
+    keywords: ["paneer burger patty", "spicy paneer patty", "ITC Master Chef", "frozen burger patty"]
   },
   {
     sku: 'VEG-011',
@@ -324,20 +341,22 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 340.0,
     image: '/images/products/mccain_french_fries.png',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from MC cain. Pack size: 1.5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "McCain Masala French Fries (1.5 KG commercial pack). Zesty pre-seasoned crispy fries ready straight from freezer to fryer across Rayachoty.",
+    keywords: ["McCain masala fries", "seasoned french fries", "spicy potato fries", "1.5kg fries"]
   },
   {
     sku: 'VEG-012',
     categoryCode: 'VEG',
     categoryName: 'Veg Snacks & Fries',
-    name: "McCain Smiles Potato Shapes (1.5 KG)",
+    name: "McCain Smiles Crispy Happy Potatoes (1 KG / 1.5 KG)",
     brand: 'McCain',
     pack: '1.5 KG',
     hsn: '20041000',
     price: 370.0,
-    image: '/assets/enhanced_insta_photos/02_Veg_Snacks/mccain_smiles_crispy_happy_potatoes_1kg.jpg',
+    image: '/assets/products/mccain_smiles_1kg.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from MC cain. Pack size: 1.5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "McCain Our Menu Signatures Smiles Crispy Happy Potatoes (fry or bake, no added preservatives). Popular crispy mashed-potato smiles for kids combos & cafe sides in Rayachoty.",
+    keywords: ["McCain Smiles", "smiley potatoes", "happy potatoes", "kids fries snack", "frozen potato smiles"]
   },
   {
     sku: 'VEG-013',
@@ -350,7 +369,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 180.0,
     image: '/assets/products/enhanced_veg-013.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from RAIS Master. Pack size: 500g. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Crispy Frozen Veg Spring Rolls (500g pack). Crunchy golden appetizer rolls filled with spiced cabbage, carrot & noodles for cafes and catering trays across Rayachoty.",
+    keywords: ["veg spring rolls", "frozen cigar rolls", "vegetable spring roll", "500g starter"]
   },
   {
     sku: 'VEG-014',
@@ -363,7 +383,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 260.0,
     image: '/assets/products/enhanced_veg-014.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from RAIS Master. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Crispy Frozen Veggie Balls (1 KG pack). Versatile Manchurian-ready & starter vegetable balls with quick frying convenience for Indo-Chinese & fast food outlets in Rayachoty.",
+    keywords: ["veg manchurian balls", "veggie balls", "frozen veg balls", "1kg"]
   },
   {
     sku: 'DAIRY-001',
@@ -376,7 +397,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: undefined,
     image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/madhusudan_fresh_cream_carton_fruit_bowl.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Amul. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Amul UHT Fresh Dairy Cream (1 Litre pack, 25% milk fat). Smooth velvety cooking & whipping cream for butter chicken, paneer makhani, white sauce pasta, chocolate ganache & desserts across Rayachoty.",
+    keywords: ["Amul fresh cream", "1L cream", "cooking cream", "whipping cream", "makhani cream", "pasta cream"]
   },
   {
     sku: 'DAIRY-002',
@@ -389,7 +411,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 120.0,
     image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/nutrilite_professional_butter_boxes.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Nutrilite. Pack size: 500g. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Nutrilite Commercial Table Butter / Fat Spread (500g brick). Ideal for pav bhaji, bun maska, grilled sandwiches, garlic bread & bakery browning across Rayachoty.",
+    keywords: ["Nutrilite butter", "500g butter", "pav bhaji butter", "bun maska spread", "sandwich butter"]
   },
   {
     sku: 'DAIRY-003',
@@ -402,59 +425,64 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 450.0,
     image: '/assets/products/milky_mist_cheese_slices_hd.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Milky Mist. Pack size: 765g. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Milky Mist Processed Burger Cheese Slices (765g pack, individually wrapped). Rich creamy melt engineered for smash burgers, jumbo grilled sandwiches & wraps across Rayachoty.",
+    keywords: ["Milky Mist cheese slice", "burger cheese slices", "765g cheese slices", "51 slices", "sandwich cheese"]
   },
   {
     sku: 'DAIRY-004',
     categoryCode: 'DAIRY',
     categoryName: 'Dairy Essentials & Sweet Corn',
-    name: "Milky Mist Mozzarella Diced (1 KG)",
+    name: "Milky Mist Diced Mozzarella Pizza Cheese (1 KG)",
     brand: 'Milky Mist',
     pack: '1 KG',
     hsn: '04061000',
     price: 460.0,
     image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/milky_mist_mozzarella_diced_packs.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Milky Mist. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Milky Mist IQF Diced Mozzarella Pizza Cheese (1 KG commercial pouch, medium fat cow milk). Free-flowing diced cubes for zero clumping, elastic stretch & golden melt on pizzas, pasta bakes & garlic bread in Rayachoty.",
+    keywords: ["milky mist diced mozzarella", "diced cheese 1kg", "mozzarella cheese diced 1kg", "pizza cheese 1kg", "shredded mozzarella", "near me"]
   },
   {
     sku: 'DAIRY-005',
     categoryCode: 'DAIRY',
     categoryName: 'Dairy Essentials & Sweet Corn',
-    name: "Milky Mist Mozzarella Diced (2 KG)",
+    name: "Milky Mist Diced Mozzarella Pizza Cheese (2 KG)",
     brand: 'Milky Mist',
     pack: '2KG',
     hsn: '04061000',
     price: 910.0,
-    image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/milky_mist_mozzarella_2kg_pack_studio.jpg',
-    isFeatured: false,
-    description: 'Verified commercial wholesale supply from Milky Mist. Pack size: 2KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    image: '/assets/products/milky_mist_mozzarella_2kg_freezer.jpg',
+    isFeatured: true,
+    description: "Milky Mist IQF Diced Mozzarella Cheese (2 KG commercial bulk pouch, medium fat cow milk). Stored strictly at -18°C in our Rayachoty depot for instant high-stretch pizza melting, zero clumping & direct pizzeria carton dispatch.",
+    keywords: ["milky mist cheese diced 2kg", "milky mist cheese diced 2kg near me", "milky mist diced mozzarella 2kg", "2kg pizza cheese", "2kg mozzarella", "bulk mozzarella cheese", "medium fat diced mozzarella"]
   },
   {
     sku: 'DAIRY-006',
     categoryCode: 'DAIRY',
     categoryName: 'Dairy Essentials & Sweet Corn',
-    name: "MILKY MIST PANEER CUBES (1kg)",
+    name: "Milky Mist Malai Paneer Cubes (1 KG)",
     brand: 'Milky Mist',
     pack: '1kg',
     hsn: '04061000',
     price: 465.0,
-    image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/milky_mist_malai_paneer_cubes_1kg.jpg',
-    isFeatured: false,
-    description: 'Verified commercial wholesale supply from Milky Mist. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    image: '/assets/products/milky_mist_malai_paneer_cubes.jpg',
+    isFeatured: true,
+    description: "Milky Mist Frozen Malai Paneer Cubes (1 KG commercial pouch). Soft, uniform pure-milk cottage cheese cubes for paneer tikka, tandoori pizza toppings, kadai paneer & curries across Rayachoty.",
+    keywords: ["Milky Mist paneer", "malai paneer cubes", "1kg paneer cubes", "frozen paneer", "cottage cheese cubes"]
   },
   {
     sku: 'DAIRY-007',
     categoryCode: 'DAIRY',
     categoryName: 'Dairy Essentials & Sweet Corn',
-    name: "Potato Cheese Shots (1 KG)",
+    name: "Chill Fill Potato Cheese Shotz (1 KG)",
     brand: 'Chill Fill',
     pack: '1 KG',
     hsn: '04061000',
     price: 420.0,
-    image: '/assets/enhanced_insta_photos/02_Veg_Snacks/chill_fill_potato_cheese_shotz_1kg.jpg',
-    isFeatured: false,
-    description: 'Verified commercial wholesale supply from Chill Fill. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    image: '/assets/products/chill_fill_potato_cheese_shotz_1kg.jpg',
+    isFeatured: true,
+    description: "Chill Fill Potato Cheese Shotz (1 KG commercial pack, 0% trans fat, fry or bake). Golden crispy potato-crust nuggets stuffed with molten cheese — top cafe & QSR bestseller in Rayachoty.",
+    keywords: ["potato cheese shots", "potato cheese shotz", "Chill Fill", "1kg cheese shots", "cheese balls", "molten cheese bites"]
   },
   {
     sku: 'DAIRY-008',
@@ -467,7 +495,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 100.0,
     image: '/assets/enhanced_insta_photos/02_Veg_Snacks/american_sweet_corn_1kg.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Fresh Agro. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "IQF Frozen American Sweet Corn Kernels (1 KG bulk pack). Bright, juicy tender corn kernels for sweet corn pizza toppings, masala butter corn cups, fried rice & sandwiches in Rayachoty.",
+    keywords: ["American sweet corn", "frozen sweet corn", "IQF corn kernels", "1kg sweet corn", "pizza corn topping"]
   },
   {
     sku: 'DAIRY-009',
@@ -480,7 +509,34 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 210.0,
     image: '/assets/enhanced_insta_photos/03_Dairy_Cheese/madhusudan_fresh_cream_carton_fruit_bowl.jpg',
     isFeatured: true,
-    description: 'Rich culinary dairy fresh cream from Sudarshan for butter chicken gravies, restaurant paneer curries, white sauce pasta, and cafe desserts. Fresh cream sudarshan dairy cream.'
+    description: "Sudarshan Culinary Dairy Fresh Cream (1L pouch). Thick uniform cream texture ideal for restaurant butter chicken gravies, dal makhani, white sauce pasta & cafe desserts in Rayachoty.",
+    keywords: ["Sudarshan fresh cream", "1L cooking cream", "restaurant makhani cream", "pasta sauce cream"]
+  },
+  {
+    sku: 'DAIRY-010',
+    categoryCode: 'DAIRY',
+    categoryName: 'Dairy Essentials & Sweet Corn',
+    name: "Varuna Soft Medium Fat Paneer (Bulk Pack)",
+    brand: 'Varuna',
+    pack: 'Bulk Pack (20 Servings)',
+    hsn: '04061000',
+    image: '/assets/products/varuna_paneer_soft.jpg',
+    isFeatured: true,
+    description: "Varuna Soft Medium Fat Commercial Paneer (Vintage Agro Foods — 20 servings pack). Smooth, soft-cut cottage cheese ideal for restaurant paneer tikka, kadai paneer, curries & catering across Rayachoty & Annamayya District.",
+    keywords: ["Varuna paneer", "soft paneer", "medium fat paneer", "cottage cheese", "restaurant paneer", "hotel paneer Rayachoty"]
+  },
+  {
+    sku: 'DAIRY-011',
+    categoryCode: 'DAIRY',
+    categoryName: 'Dairy Essentials & Sweet Corn',
+    name: "Madhusudan Fresh Cream (1L)",
+    brand: 'Madhusudan',
+    pack: '1L Tetra Pack',
+    hsn: '04029110',
+    image: '/assets/products/madhusudan_fresh_cream_studio.jpg',
+    isFeatured: true,
+    description: "Madhusudan Fresh Dairy Cream Made From Fresh Milk (1L Tetra Pack, 25% milk fat). Velvety culinary cream for butter chicken, paneer gravies, fruit cream bowls, cold coffees, milkshakes & cakes across Rayachoty.",
+    keywords: ["Madhusudan fresh cream", "fresh cream 1L", "25% milk fat cream", "fruit cream", "makhani cream", "cafe dessert cream"]
   },
   {
     sku: 'BAKERY-001',
@@ -493,7 +549,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 10.0,
     image: '/assets/products/burger_buns.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Bake Fresh. Pack size: 1 Pc. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Fresh Commercial Bakery Soft Burger Buns for crispy chicken, veg & paneer burgers across Rayachoty cafes and burger joints.",
+    keywords: ["burger bun", "sesame burger bun", "soft bun", "slider bun", "cafe bakery"]
   },
   {
     sku: 'BAKERY-002',
@@ -506,7 +563,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 35.0,
     image: '/images/products/pizza_base.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Bake Fresh. Pack size: 1 Packet. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Fresh Par-Baked 8-Inch Commercial Pizza Base Crusts for pizzerias, cafes, bakeries & cloud kitchens across Rayachoty.",
+    keywords: ["8 inch pizza base", "pizza crust", "par-baked pizza bread", "medium pizza base"]
   },
   {
     sku: 'BAKERY-003',
@@ -519,46 +577,50 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 100.0,
     image: '/images/products/pizza_base.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Bake Fresh. Pack size: 5 Pcs. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Fresh Double-Proofed 9-Inch Commercial Pizza Base Crusts (5 pcs pack) for crispy hand-tossed style cafe pizzas across Rayachoty.",
+    keywords: ["9 inch pizza base", "5 pcs pizza base", "par-baked pizza crust", "large pizza base"]
   },
   {
     sku: 'BAKERY-004',
     categoryCode: 'BAKERY',
     categoryName: 'Bakery, Buns & Pizza Bases',
-    name: "SIGNATURE TORTILLAH 10 INCHES",
+    name: "Signature 10\" Tortilla Wraps (Jumbo Pack)",
     brand: 'Signature',
     pack: 'Commercial Pack',
     hsn: '19059090',
     price: 105.0,
     image: '/assets/enhanced_insta_photos/05_Bakery_Breading/signature_tortilla_wraps_stack.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Signature. Pack size: Commercial Pack. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Signature 10-Inch Commercial Soft Tortilla Wraps — flexible, tear-resistant flatbread sheets for jumbo shawarmas, Mexican burritos, chicken rolls & kathi wraps across Rayachoty.",
+    keywords: ["10 inch tortilla", "tortilla wraps", "tortillah", "shawarma wrap", "burrito roti", "frankie sheet"]
   },
   {
     sku: 'BAKERY-005',
     categoryCode: 'BAKERY',
     categoryName: 'Bakery, Buns & Pizza Bases',
-    name: "SIGNATURE TORTILLAH 8.5 INCHES",
+    name: "Fresh2Go / Signature 8.5\" Tortilla Wraps (10 Pcs / 480g)",
     brand: 'Signature',
-    pack: 'Commercial Pack',
+    pack: "10 Pieces (480g)",
     hsn: '19059090',
     price: 85.0,
-    image: '/assets/enhanced_insta_photos/05_Bakery_Breading/fresh2go_tortilla_wrap_8_5_inch.jpg',
+    image: '/assets/products/fresh2go_tortilla_wrap_8_5.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Signature. Pack size: Commercial Pack. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Fresh2Go (Signature Foods) 8.5-Inch Soft Tortilla Wraps (10 pieces / 480g commercial pack). Easy-fold golden tortilla sheets for paneer wraps, chicken tikka rolls, tacos & quesadillas in Rayachoty.",
+    keywords: ["Fresh2Go tortilla wrap", "8.5 inch tortilla", "tortilla wraps", "tortillah", "10 pieces 480g", "shawarma wrap", "kathi roll sheet"]
   },
   {
     sku: 'SAUCES-001',
     categoryCode: 'SAUCES',
     categoryName: 'Gourmet Sauces & Mayonnaise',
-    name: "Burger Dressing / Sauce (1kg)",
+    name: "Foodrite Burger Dressing & Mayo Sauce (1 KG)",
     brand: 'Foodrite',
     pack: '1kg',
     hsn: '21039090',
     price: undefined,
     image: '/images/products/foodrite_mayonnaise.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Foodrite creamy Burger Dressing & Sandwich Spread (1 KG spout pouch). Tangy spiced mayonnaise blend crafted for gourmet cafe burgers, subs & sliders across Rayachoty.",
+    keywords: ["burger dressing", "burger sauce", "Foodrite mayo", "1kg sandwich spread", "thousand island dressing"]
   },
   {
     sku: 'SAUCES-002',
@@ -569,9 +631,10 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '800g Tin',
     hsn: '20058000',
     price: 165.0,
-    image: '/assets/enhanced_insta_photos/06_Canned_Syrups/habit_canned_mushrooms_babycorn_jalapenos.jpg',
+    image: '/assets/products/habit_mushrooms_babycorn_jalapenos.jpg',
     isFeatured: true,
-    description: 'Crisp tender whole baby corn in brine from Habit. Essential for Chinese wok dishes, pizza toppings, fried rice, manchurian, and cafe stir-fry. Habit baby cor.'
+    description: 'Crisp tender whole baby corn in brine from Habit. Essential for Chinese wok dishes, pizza toppings, fried rice, manchurian, and cafe stir-fry. Habit baby cor.',
+    keywords: ["Habit baby corn", "canned whole baby corn", "800g tin", "brine baby corn", "Chinese stir fry"]
   },
   {
     sku: 'SAUCES-003',
@@ -582,9 +645,10 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '800g Tin',
     hsn: '20031000',
     price: 185.0,
-    image: '/assets/enhanced_insta_photos/06_Canned_Syrups/habit_canned_mushrooms_babycorn_jalapenos.jpg',
+    image: '/assets/products/habit_mushrooms_babycorn_jalapenos.jpg',
     isFeatured: true,
-    description: 'Premium whole button mushrooms in brine from Habit. Ready-to-slice topping for commercial pizzerias, pastas, burger stuffing, and continental gravies. Habit button musroom.'
+    description: 'Premium whole button mushrooms in brine from Habit. Ready-to-slice topping for commercial pizzerias, pastas, burger stuffing, and continental gravies. Habit button musroom.',
+    keywords: ["Habit button mushroom", "canned mushrooms", "800g tin", "pizza mushroom topping", "pasta mushroom"]
   },
   {
     sku: 'SAUCES-004',
@@ -603,27 +667,29 @@ const RAW_PRODUCTS: ProductItem[] = [
     sku: 'SAUCES-005',
     categoryCode: 'SAUCES',
     categoryName: 'Gourmet Sauces & Mayonnaise',
-    name: "DELMONT TANDOORI MAYO (1kg)",
+    name: "Del Monte Tandoori Mayo (1 KG)",
     brand: 'Del Monte',
     pack: '1kg',
     hsn: '21039090',
     price: 315.0,
     image: '/assets/products/delmonte_tandoori_mayo_hd.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Del Monte smoky commercial Tandoori Mayonnaise (1 KG spout pouch). Rich roasted-spice mayo dip for momos, paneer tikka pizzas, rolls & grilled sandwiches across Rayachoty.",
+    keywords: ["Del Monte tandoori mayo", "DELMONT tandoori", "smoky mayo", "momo tandoori dip", "tikka mayo"]
   },
   {
     sku: 'SAUCES-006',
     categoryCode: 'SAUCES',
     categoryName: 'Gourmet Sauces & Mayonnaise',
-    name: "DELMONT TOMATO KETCHUP 1.1kg",
+    name: "Del Monte Tomato Ketchup (1.1 KG Spout Pack)",
     brand: 'Del Monte',
-    pack: 'Commercial Pack',
+    pack: "1.1 KG Spout Pouch",
     hsn: '21039090',
     price: 120.0,
     image: '/assets/products/delmonte_ketchup_bottle.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Del Monte. Pack size: Commercial Pack. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Del Monte rich tangy Tomato Ketchup (1.1 KG commercial refill pouch). Thick high-yield hotel tomato sauce ideal for squeeze bottle refills & fast food counters in Rayachoty.",
+    keywords: ["Del Monte ketchup", "DELMONT ketchup", "1.1kg ketchup pouch", "tomato sauce", "commercial ketchup"]
   },
   {
     sku: 'SAUCES-007',
@@ -636,7 +702,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 195.0,
     image: '/assets/products/delmonte_creamy_cheese.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Del Monte velvety Creamy Cheese Sauce (1 KG pouch). Ready-to-pour melted cheddar-style cheese blend for loaded fries, nachos, burgers & mac and cheese in Rayachoty.",
+    keywords: ["Del Monte cheese sauce", "liquid cheese sauce", "loaded fries cheese", "nacho cheese dip", "1kg"]
   },
   {
     sku: 'SAUCES-008',
@@ -649,7 +716,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 75.2,
     image: '/assets/products/ketchup_sachets_hd.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Del Monte. Pack size: 8g Pkt Dispenser. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Del Monte single-serve Tomato Ketchup 8g Sachets (commercial dispenser box). Hygienic takeaway tomato ketchup pouches for pizza delivery, burger boxes & cloud kitchens in Rayachoty.",
+    keywords: ["ketchup sachets", "8g ketchup packet", "Del Monte sachets", "takeaway ketchup pouch"]
   },
   {
     sku: 'SAUCES-009',
@@ -662,59 +730,64 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 170.0,
     image: '/assets/products/delmonte_pizza_pasta_hd.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Del Monte Pizza & Pasta Sauce (1 KG commercial pouch). Authentic Italian herb & vine-ripened tomato base ready to spread straight onto pizza crusts or toss into pastas in Rayachoty.",
+    keywords: ["Del Monte pizza pasta sauce", "pizza sauce 1kg", "red pasta sauce", "Italian herb spread"]
   },
   {
     sku: 'SAUCES-010',
     categoryCode: 'SAUCES',
     categoryName: 'Gourmet Sauces & Mayonnaise',
-    name: "Del Monte Sliced Jalapenos (3kg)",
-    brand: 'Del Monte',
-    pack: '3kg Tin',
+    name: "Habit & Del Monte Sliced Jalapenos (Bulk Tin)",
+    brand: 'Habit / Del Monte',
+    pack: "Bulk Commercial Tin",
     hsn: '20059900',
     price: 420.0,
-    image: '/assets/enhanced_insta_photos/06_Canned_Syrups/habit_canned_mushrooms_babycorn_jalapenos.jpg',
+    image: '/assets/products/habit_mushrooms_babycorn_jalapenos.jpg',
     isFeatured: true,
-    description: 'Spicy tangy sliced pickled jalapeños from Del Monte for commercial pizza kitchens, loaded nachos, submarine sandwiches, and cafe burgers. Jalapeno sliced.'
+    description: "Habit & Del Monte crisp pickled Sliced Green Jalapenos in bulk commercial tin. Tangy spicy pepper rings essential for pizzas, loaded nachos, subs & burgers across Rayachoty.",
+    keywords: ["Habit jalapenos", "Del Monte jalapenos", "sliced jalapenos tin", "pickled green jalapenos", "pizza jalapeno topping", "nachos"]
   },
   {
     sku: 'SAUCES-011',
     categoryCode: 'SAUCES',
     categoryName: 'Gourmet Sauces & Mayonnaise',
-    name: "Delmonte Barbique sauce (1kg)",
+    name: "Del Monte Barbeque Sauce (1 KG)",
     brand: 'Del Monte',
     pack: '1kg',
     hsn: '21039090',
     price: 230.0,
     image: '/assets/products/delmonte_barbeque_sauce_hd.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Del Monte smoky sweet Commercial Barbeque Sauce (1 KG pouch). Glossy BBQ glaze for grilled wings, BBQ paneer pizza, smoky burgers & wraps in Rayachoty.",
+    keywords: ["Del Monte BBQ sauce", "barbeque sauce", "barbique sauce", "smoky barbecue glaze", "1kg"]
   },
   {
     sku: 'SAUCES-012',
     categoryCode: 'SAUCES',
     categoryName: 'Gourmet Sauces & Mayonnaise',
-    name: "Del Monte Classic Mayonnaise (1 KG)",
+    name: "Del Monte Eggless Classic Mayonnaise Premium (1 KG)",
     brand: 'Del Monte',
     pack: '1 KG',
     hsn: '21039090',
     price: 195.0,
-    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/delmonte_eggless_mayonnaise_premium_pouch.jpg',
+    image: '/assets/products/delmonte_eggless_mayo_1kg.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Del Monte Premium Eggless Veg Classic Mayonnaise (1 KG pouch). Thick, creamy heat-stable mayonnaise for burgers, coleslaw, sandwiches & chilled momo dips in Rayachoty.",
+    keywords: ["Del Monte eggless mayonnaise", "classic veg mayo", "1kg mayonnaise", "sandwich mayo", "momos white mayo"]
   },
   {
     sku: 'SAUCES-013',
     categoryCode: 'SAUCES',
     categoryName: 'Gourmet Sauces & Mayonnaise',
-    name: "FOODRITE MAYONNAISE (8g Packet)",
+    name: "Mrs. Foodrite Veg Mayonnaise Sachets (8g Takeaway Pack)",
     brand: 'Foodrite',
     pack: '8g Packet',
     hsn: '21039090',
     price: 190.0,
-    image: '/assets/products/foodrite_mayo_sachets_pack_hd.jpg',
+    image: '/assets/products/foodrite_veg_mayo_sachets_8g.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 8g Packet. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Mrs. Foodrite 8g Single-Serve Veg Mayonnaise Sachets (bulk dispenser pack, MRP ₹2.00 pouch). Hygienic leak-proof takeaway mayo sachets for momos, burgers & shawarmas in Rayachoty.",
+    keywords: ["Foodrite mayo sachet", "8g mayonnaise packet", "single serve mayo", "veg mayo sachet", "takeaway dip"]
   },
   {
     sku: 'SAUCES-014',
@@ -727,7 +800,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 120.0,
     image: '/assets/products/enhanced_sauces-014.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Foodrite Eggless Commercial Salad Mayonnaise (1 KG pack). Economical smooth white dressing for fast food rolls, sandwiches, burgers & street food counters in Rayachoty.",
+    keywords: ["Foodrite salad mayo", "1kg mayonnaise", "eggless burger mayo", "cheap commercial mayo"]
   },
   {
     sku: 'SAUCES-015',
@@ -740,7 +814,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 65.0,
     image: '/assets/products/foodrite_tomato_ketchup_hd.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Foodrite Commercial Tomato Ketchup (1 KG pack). High-value tangy ketchup pouch tailored for fast food carts, snacks & sandwich outlets in Rayachoty.",
+    keywords: ["Foodrite tomato ketchup", "1kg tomato sauce", "fast food ketchup"]
   },
   {
     sku: 'SAUCES-016',
@@ -753,7 +828,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 280.0,
     image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Foodrite / Meal Time Green Chilli Sauce (5 KG bulk commercial can). Spicy green pepper sauce built for high-volume Indo-Chinese noodles, fried rice & manchurian kitchens in Rayachoty.",
+    keywords: ["green chilli sauce 5kg", "Foodrite chilli sauce", "5 litre chinese sauce"]
   },
   {
     sku: 'SAUCES-017',
@@ -766,7 +842,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 360.0,
     image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 5kg Can. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Foodrite Commercial Tomato Ketchup (5 KG bulk can / jar). High-economy canteen & hotel tomato ketchup supply across Rayachoty & Annamayya District.",
+    keywords: ["5kg tomato ketchup can", "bulk hotel tomato sauce", "Foodrite ketchup 5kg"]
   },
   {
     sku: 'SAUCES-018',
@@ -779,7 +856,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 70.0,
     image: '/assets/products/ketchup_sachets_hd.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Mayank Gold. Pack size: 9g Packet. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Mayank Gold single-serve Tomato Ketchup (9g takeaway sachet dispenser). Compact cost-saving tomato sauce sachets for pizza boxes & snack parcels in Rayachoty.",
+    keywords: ["Mayank Gold ketchup", "9g ketchup sachet", "takeaway tomato sauce packet"]
   },
   {
     sku: 'SAUCES-019',
@@ -792,7 +870,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 198.0,
     image: '/assets/products/enhanced_sauces-019.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Del Monte. Pack size: 1.1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Del Monte Culinary Schezwan Sauce (1.1 KG commercial pouch). Fiery red chilli garlic Schezwan stir-fry sauce for momos, fried rice, crispy chicken & hakka noodles in Rayachoty.",
+    keywords: ["Del Monte schezwan sauce", "schezwan chutney", "momo red sauce", "chilli garlic sauce 1.1kg"]
   },
   {
     sku: 'SAUCES-020',
@@ -805,7 +884,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 260.0,
     image: '/assets/products/spics_sauce_5kg_hd.jpg',
     isFeatured: true,
-    description: "Extra pungent bulk commercial hot chilli sauce from Spic's for Indo-Chinese wok cooking, fast food noodles, and dipping counters. Spics chilli sause."
+    description: "Extra pungent bulk commercial hot chilli sauce from Spic's for Indo-Chinese wok cooking, fast food noodles, and dipping counters. Spics chilli sause.",
+    keywords: ["Spics hot chilli sauce", "5kg red chilli sauce", "Chinese sauce jar"]
   },
   {
     sku: 'SAUCES-021',
@@ -818,7 +898,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 240.0,
     image: '/assets/products/delmonte_spicy_pizza_pasta_hd.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Commercial Food Service. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Commercial Spiced Pizza & Pasta Sauce (1 KG pouch). Savoury tomato herb spread engineered for quick pizza base assembly & penne arrabbiata in Rayachoty.",
+    keywords: ["spicy pizza sauce", "1kg pasta sauce", "pizzeria sauce"]
   },
   {
     sku: 'SAUCES-022',
@@ -831,7 +912,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 260.0,
     image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Commercial Food Service. Pack size: 5 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Commercial Bulk Tomato Sauce (5 KG hotel can). Economical restaurant tomato condiment jar for snack centers and catering kitchens across Rayachoty.",
+    keywords: ["tomato sauce 5kg can", "bulk ketchup jar", "hotel tomato sauce"]
   },
   {
     sku: 'SAUCES-023',
@@ -844,20 +926,22 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 28.0,
     image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/bulk_5l_chilli_sauces_vinegar_cans.jpg',
     isFeatured: true,
-    description: 'High purity commercial synthetic white vinegar for Chinese fast food marinations, noodles, manchurian gravies, and pickling. White vinegar veniger.'
+    description: 'High purity commercial synthetic white vinegar for Chinese fast food marinations, noodles, manchurian gravies, and pickling. White vinegar veniger.',
+    keywords: ["white vinegar 1L", "synthetic vinegar", "Chinese cooking vinegar", "chilli vinegar"]
   },
   {
     sku: 'SAUCES-024',
     categoryCode: 'SAUCES',
     categoryName: 'Gourmet Sauces & Mayonnaise',
-    name: "Golden Crown Panko Bread Crumbs (1kg)",
+    name: "Golden Crown Japanese Style Panko Bread Crumbs (1 KG)",
     brand: 'Golden Crown',
     pack: '1kg Pouch',
     hsn: '19059090',
     price: 180.0,
-    image: '/assets/products/golden_crown_panko_breadcrumbs.jpg',
+    image: '/assets/products/golden_crown_panko_clean.jpg',
     isFeatured: false,
-    description: 'Crispy Japanese style panko bread crumbs from Golden Crown for fried chicken nuggets, paneer strips, and crunchy cutlets.'
+    description: "Golden Crown Original Japanese Style Panko Bread Crumbs (1 KG pack). Light flaky white bread crumbs crafted from freshly baked bread for ultra-crispy fried chicken, paneer cutlets & nuggets in Rayachoty.",
+    keywords: ["Golden Crown panko", "panko bread crumbs", "Japanese breadcrumbs 1kg", "crispy cutlet coating"]
   },
   {
     sku: 'SAUCES-025',
@@ -868,9 +952,10 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5kg Can / 1kg Bottle',
     hsn: '21031000',
     price: 85.0,
-    image: '/assets/products/meal_time_dark_soya_5kg.jpg',
+    image: '/assets/products/meal_time_5kg_sauces_trio.jpg',
     isFeatured: true,
-    description: 'Rich dark color and savory umami profile from Meal Time for authentic Indo-Chinese fried rice, noodles, and manchurian gravy. Meal time dark soya sause.'
+    description: 'Rich dark color and savory umami profile from Meal Time for authentic Indo-Chinese fried rice, noodles, and manchurian gravy. Meal time dark soya sause.',
+    keywords: ["Meal Time dark soya sauce", "5kg soya sauce can", "1kg soy sauce", "Chinese fried rice soya"]
   },
   {
     sku: 'SAUCES-026',
@@ -881,9 +966,10 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5kg Can / 1kg Bottle',
     hsn: '21039090',
     price: 75.0,
-    image: '/assets/products/red_sauce_can_5kg_side.jpg',
+    image: '/assets/products/meal_time_5kg_sauces_trio.jpg',
     isFeatured: true,
-    description: 'Sharp tangy and spicy red chilli condiment from Meal Time for street fast food counters, momo dips, wraps, and rolls. Meal time red chilli sause.'
+    description: 'Sharp tangy and spicy red chilli condiment from Meal Time for street fast food counters, momo dips, wraps, and rolls. Meal time red chilli sause.',
+    keywords: ["Meal Time red chilli sauce", "5kg chilli sauce can", "1kg bottle", "Indo Chinese sauce"]
   },
   {
     sku: 'SAUCES-027',
@@ -894,9 +980,23 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '5kg Can / 1kg Bottle',
     hsn: '21039090',
     price: 75.0,
-    image: '/assets/products/meal_time_green_chilli_5kg.jpg',
+    image: '/assets/products/meal_time_5kg_sauces_trio.jpg',
     isFeatured: true,
-    description: 'Zesty green pepper sauce from Meal Time for Indo-Chinese cooking, chaat counters, and snack seasoning. Meal time green chilli sause.'
+    description: 'Zesty green pepper sauce from Meal Time for Indo-Chinese cooking, chaat counters, and snack seasoning. Meal time green chilli sause.',
+    keywords: ["Meal Time green chilli sauce", "5kg green chilli can", "1kg bottle", "noodle chilli sauce"]
+  },
+  {
+    sku: 'SAUCES-028',
+    categoryCode: 'SAUCES',
+    categoryName: 'Gourmet Sauces & Mayonnaise',
+    name: "Chef's Art Japanese Style Panko Bread Crumbs (1 KG)",
+    brand: "Chef's Art",
+    pack: '1 KG Pouch',
+    hsn: '19059090',
+    image: '/assets/products/chefs_art_panko_breadcrumbs.jpg',
+    isFeatured: true,
+    description: "Chef's Art Japanese Style Panko Bread Crumbs (1 KG commercial pouch — Designed for Chefs). Crisp golden airy flakes engineered for crunchy fried chicken, zinger burgers, fish/paneer cutlets & cafe appetizers in Rayachoty.",
+    keywords: ["Chefs Art panko", "panko bread crumbs", "Japanese style bread crumbs", "crispy fried chicken coating", "1kg panko"]
   },
   {
     sku: 'SYRUPS-001',
@@ -909,7 +1009,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 290.0,
     image: '/images/products/mojito_blue_curacao.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1 Bottle. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1 Bottle. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.',
+    keywords: ["Manama Blue Curacao", "mojito bar syrup", "blue lagoon mocktail", "cafe cooler syrup"]
   },
   {
     sku: 'SYRUPS-002',
@@ -922,7 +1023,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: undefined,
     image: '/assets/products/enhanced_syrups-002.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Foodrite Blackcurrant Dessert & Shake Fruit Crush (1 KG bottle). Rich berry flavour for thick milkshakes, lassis, mocktails & ice cream sundaes in Rayachoty.",
+    keywords: ["blackcurrant crush", "Foodrite fruit crush", "milkshake syrup", "1kg"]
   },
   {
     sku: 'SYRUPS-003',
@@ -935,7 +1037,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: undefined,
     image: '/assets/products/enhanced_syrups-003.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Foodrite Blueberry Dessert & Shake Fruit Crush (1 KG bottle). Tangy sweet blueberry concentrate for cafe coolers, mojitos, smoothies & cheesecake toppings in Rayachoty.",
+    keywords: ["blueberry crush", "Foodrite fruit crush", "smoothie syrup", "1kg"]
   },
   {
     sku: 'SYRUPS-004',
@@ -948,7 +1051,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: undefined,
     image: '/assets/products/enhanced_syrups-004.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Foodrite Butterscotch Dessert & Shake Fruit Crush (1 KG bottle). Caramel-nut butterscotch topping for ice creams, thick shakes & bakery cakes in Rayachoty.",
+    keywords: ["butterscotch crush", "Foodrite caramel crush", "ice cream topping", "1kg"]
   },
   {
     sku: 'SYRUPS-005',
@@ -961,7 +1065,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: undefined,
     image: '/assets/products/enhanced_syrups-005.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Foodrite Strawberry Dessert & Shake Fruit Crush (1 KG bottle). Classic strawberry crush for thickshakes, faloodas, mojitos & fruit creams across Rayachoty.",
+    keywords: ["strawberry crush", "Foodrite fruit crush", "falooda syrup", "milkshake"]
   },
   {
     sku: 'SYRUPS-006',
@@ -974,7 +1079,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 290.0,
     image: '/images/products/mojito_lime_mint.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1 Bottle. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1 Bottle. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.',
+    keywords: ["Manama Lime Mint", "virgin mojito syrup", "mint mojito cooler", "1L bar syrup"]
   },
   {
     sku: 'SYRUPS-007',
@@ -987,7 +1093,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: undefined,
     image: '/assets/products/manama_bar_syrups_shelf.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.',
+    keywords: ["Manama Blueberry syrup", "mocktail syrup", "cafe soda syrup", "1L"]
   },
   {
     sku: 'SYRUPS-008',
@@ -1000,7 +1107,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: undefined,
     image: '/assets/products/manama_bar_syrups_shelf.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.',
+    keywords: ["Manama Chilli Guava", "spicy guava mojito", "bar syrup", "1L"]
   },
   {
     sku: 'SYRUPS-009',
@@ -1013,7 +1121,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: undefined,
     image: '/assets/products/manama_bar_syrups_shelf.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.',
+    keywords: ["Manama Green Apple", "apple mojito syrup", "cooler syrup", "1L"]
   },
   {
     sku: 'SYRUPS-010',
@@ -1026,7 +1135,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: undefined,
     image: '/assets/products/manama_bar_syrups_shelf.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.',
+    keywords: ["Manama Orange syrup", "citrus bar syrup", "mocktail syrup", "1L"]
   },
   {
     sku: 'SYRUPS-011',
@@ -1039,46 +1149,50 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: undefined,
     image: '/assets/products/manama_bar_syrups_shelf.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: 'Verified commercial wholesale supply from MANAMA. Pack size: 1L. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.',
+    keywords: ["Manama Spicy Mango", "mango mojito syrup", "bar syrup", "1L"]
   },
   {
     sku: 'SYRUPS-012',
     categoryCode: 'SYRUPS',
     categoryName: 'Mojito Syrups & Fruit Crushes',
-    name: "Mr Foodrite Thick Chocolate Dressing (1kg)",
+    name: "Mrs. Foodrite Thick Chocolate Dressing (1 KG)",
     brand: 'Foodrite',
     pack: '1kg',
     hsn: '21069099',
     price: 215.0,
-    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/foodrite_thick_chocolate_dressing_bottle.jpg',
+    image: '/assets/products/foodrite_thick_chocolate_bottle.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Foodrite. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Mrs. Foodrite Thick Chocolate Dressing (1 KG squeeze bottle). Glossy rich cocoa topping for thick shakes, waffle drizzles, pancakes, sundaes & dessert parlours in Rayachoty.",
+    keywords: ["Foodrite chocolate dressing", "thick chocolate sauce", "chocolate syrup 1kg", "waffle topping"]
   },
   {
     sku: 'SYRUPS-013',
     categoryCode: 'SYRUPS',
     categoryName: 'Mojito Syrups & Fruit Crushes',
-    name: "Del Monte Rich Chocolate Syrup (1kg)",
+    name: "Del Monte Foodcraft Chocolate Syrup (1 KG)",
     brand: 'Del Monte',
     pack: '1kg Squeeze Bottle',
     hsn: '21069099',
     price: 240.0,
-    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/foodrite_thick_chocolate_dressing_bottle.jpg',
+    image: '/assets/products/delmonte_foodcraft_chocolate_syrup.jpg',
     isFeatured: true,
-    description: 'Smooth decadent rich chocolate syrup from Del Monte for cafe cold coffees, thick milkshakes, sundae ice creams, and waffle toppings. Chocolate syrup delmonte.'
+    description: "Del Monte Quality Foodcraft Rich Chocolate Syrup (1 KG squeeze bottle). Smooth velvety cocoa syrup engineered for cafe cold coffees, thick chocolate shakes, sundae ice creams & brownies in Rayachoty.",
+    keywords: ["Del Monte chocolate syrup", "Foodcraft chocolate syrup", "cold coffee syrup", "chocolate milkshake sauce", "1kg"]
   },
   {
     sku: 'SYRUPS-014',
     categoryCode: 'SYRUPS',
     categoryName: 'Mojito Syrups & Fruit Crushes',
-    name: "Foodcraft Commercial Chocolate Syrup (1kg)",
+    name: "Foodcraft Commercial Chocolate Syrup (1 KG)",
     brand: 'Foodcraft',
     pack: '1kg Bottle',
     hsn: '21069099',
     price: 195.0,
-    image: '/assets/enhanced_insta_photos/04_Sauces_Condiments/foodrite_thick_chocolate_dressing_bottle.jpg',
+    image: '/assets/products/delmonte_foodcraft_chocolate_syrup.jpg',
     isFeatured: true,
-    description: 'High-yield commercial chocolate syrup from Foodcraft for juice centers, bakery cake drizzles, and thick shake preparation. Chocolate syrup foodcraft.'
+    description: 'High-yield commercial chocolate syrup from Foodcraft for juice centers, bakery cake drizzles, and thick shake preparation. Chocolate syrup foodcraft.',
+    keywords: ["Foodcraft chocolate syrup", "Del Monte Foodcraft", "cafe chocolate bottle", "1kg"]
   },
   {
     sku: 'SPICES-001',
@@ -1091,7 +1205,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 350.0,
     image: '/images/products/chilli_powder.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Pure Spices. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Pure ground Red Chilly Powder (1 KG commercial pack). Bright natural colour and balanced pungency for commercial kitchen curries, fryums & marinades across Rayachoty.",
+    keywords: ["chilly powder", "red chilli powder 1kg", "mirchi powder", "bulk kitchen spices"]
   },
   {
     sku: 'SPICES-002',
@@ -1104,7 +1219,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 380.0,
     image: '/assets/products/enhanced_spices-002.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Pure Spices. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Premium No.1 Pickle Grade Red Chilly Powder (1 KG pack). Extra-vibrant deep red spice powder tailored for restaurant gravies, tandoori marinades & commercial pickling in Rayachoty.",
+    keywords: ["pickle chilli powder", "No 1 chilly powder", "tandoori red chilli", "1kg"]
   },
   {
     sku: 'SPICES-003',
@@ -1117,33 +1233,36 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 260.0,
     image: '/assets/products/enhanced_spices-003.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Pure Spices. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Pure Aroma Ground Coriander (Dhaniya) Powder (1 KG commercial pack). Freshly milled aromatic base spice for hotel curries, gravies & masala blends in Rayachoty.",
+    keywords: ["coriander powder", "dhaniya powder 1kg", "commercial masala powder"]
   },
   {
     sku: 'SPICES-004',
     categoryCode: 'SPICES',
     categoryName: 'Spices, Seasonings & Breading',
-    name: "Chilli flakes  (1 kg)",
+    name: "Crushed Red Chilli Flakes (1 KG & Sachets)",
     brand: 'BHARAT',
     pack: '1 kg',
     hsn: '09109929',
     price: 350.0,
     image: '/assets/products/chilli_flakes.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from BHARAT. Pack size: 1 kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Crushed Hot Red Chilli Flakes (1 KG bulk pack & Frutin's / Chef's Art single-serve takeaway sachets). Crisp spicy pizza, pasta, garlic bread & fries seasoning across Rayachoty.",
+    keywords: ["chilli flakes", "red chilli flakes 1kg", "pizza chilli flakes", "Frutins hot chilli flakes", "takeaway sachets"]
   },
   {
     sku: 'SPICES-005',
     categoryCode: 'SPICES',
     categoryName: 'Spices, Seasonings & Breading',
-    name: "OREGANO (1/2kg)",
-    brand: 'VKL',
+    name: "Pizza Oregano Spice Mix & Sprinklers (1/2 KG & Bulk)",
+    brand: 'Chef\'s Art / VKL',
     pack: '1/2kg',
     hsn: '09109929',
     price: 310.0,
     image: '/assets/products/big_bell_oregano_back.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from VKL. Pack size: 1/2kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Commercial Pizza Oregano Spice Mix, Italian Herbs & Chef's Art Oregano / Chilli Garlic Sprinklers (500g / bulk pouches & Frutin's sachets) for pizzerias & garlic bread in Rayachoty.",
+    keywords: ["oregano seasoning", "pizza oregano", "Chef's Art oregano spice sprinkler", "Chilli Garlic sprinkler", "Frutins oregano mix", "Italian seasoning"]
   },
   {
     sku: 'SPICES-006',
@@ -1156,46 +1275,63 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 200.0,
     image: '/images/products/turmeric_powder.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Pure Spices. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Pure vibrant Haldi / Turmeric Powder (1 KG commercial pack). High-curcumin commercial grade turmeric for restaurants, caterers & kitchen marinations across Rayachoty.",
+    keywords: ["turmeric powder", "haldi powder 1kg", "bulk commercial spices"]
   },
   {
     sku: 'SPICES-007',
     categoryCode: 'SPICES',
     categoryName: 'Spices, Seasonings & Breading',
-    name: "VKL CRISPY CAJUN BREADING MIX (1kg)",
-    brand: 'VKL',
+    name: "Chef's Art / VKL Crispy Cajun Breading Mix (1 KG)",
+    brand: 'Chef\'s Art',
     pack: '1kg',
     hsn: '09109929',
     price: 315.0,
-    image: '/assets/enhanced_insta_photos/05_Bakery_Breading/vkl_crispy_cajun_breading_mix_pack.jpg',
+    image: '/assets/products/chefs_art_cajun_breading_mix.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from VKL. Pack size: 1kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Chef's Art Crispy Cajun Breading Mix (1 KG commercial pouch — Trusted since 1935, designed for chefs). Long-lasting crunchy fried chicken, zinger & wings coating mix across Rayachoty.",
+    keywords: ["Chefs Art cajun breading", "VKL crispy cajun mix", "fried chicken flour coating", "broasted chicken breading", "KFC style breading"]
   },
   {
     sku: 'SPICES-008',
     categoryCode: 'SPICES',
     categoryName: 'Spices, Seasonings & Breading',
-    name: "VKL Extra Hot & Spicy Marinade (1 KG)",
-    brand: 'VKL',
+    name: "Chef's Art / VKL Extra Hot & Spicy Marinade (1 KG)",
+    brand: 'Chef\'s Art',
     pack: '1 KG',
     hsn: '09109929',
     price: 370.0,
     image: '/assets/products/chefs_art_hot_spicy_marinade.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from VKL. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Chef's Art Extra Hot & Spicy Wet/Dry Chicken Marinade (1 KG pouch). Deep fiery seasoning rub for fried chicken wings, lollipops & crispy chicken strips across Rayachoty.",
+    keywords: ["hot spicy marinade", "chicken wing marinade", "Chefs Art marinade", "VKL marinade", "1kg"]
   },
   {
     sku: 'SPICES-009',
     categoryCode: 'SPICES',
     categoryName: 'Spices, Seasonings & Breading',
-    name: "VKL PERI PERI POWDER (250g)",
-    brand: 'Pure Spices',
+    name: "Chef's Art / VKL Peri Peri Seasoning Sprinkler",
+    brand: 'Chef\'s Art',
     pack: '250g',
     hsn: '09109929',
     price: 150.0,
     image: '/assets/products/vkl_peri_peri_sprinkler_hd.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Pure Spices. Pack size: 250g. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Zesty Peri-Peri / Piri-Piri Commercial Seasoning Sprinkler Powder (250g & bulk Chef's Art sprinkler pouch) for crispy French fries, potato wedges, popcorn chicken & wraps in Rayachoty.",
+    keywords: ["peri peri powder", "piri piri sprinkler", "Chefs Art piri piri", "french fries masala", "VKL peri peri"]
+  },
+  {
+    sku: 'SPICES-010',
+    categoryCode: 'SPICES',
+    categoryName: 'Spices, Seasonings & Breading',
+    name: "Chef's Art Hot Chilli Flakes (150 Sachets Box)",
+    brand: "Chef's Art",
+    pack: '150 Sachets Box (0.6g each)',
+    hsn: '09109929',
+    image: '/assets/products/chefs_art_hot_chilli_flakes_150_sachets.jpg',
+    isFeatured: true,
+    description: "Chef's Art Hot Chilli Flakes Single-Serve Sachets (150 x 0.6g Box — Trusted since 1935). Mess-free portioned pizza, garlic bread & fast-food takeaway sachets stocked fresh at RAIS Agencies, Rayachoty.",
+    keywords: ["Chefs Art hot chilli flakes", "150 sachets box", "chilli flakes sachets", "pizza seasoning packets", "takeaway chilli flakes", "0.6g sachet"]
   },
   {
     sku: 'PACKAGING-001',
@@ -1206,9 +1342,10 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '100 Nos',
     hsn: '48192020',
     price: 350.0,
-    image: '/images/rais_authentic_burger_boxes_clamshells.jpg',
+    image: '/assets/products/burger_pastry_boxes_trio.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 100 Nos. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Printed Food-Grade Clamshell Burger & Pastry Box (4x4 inch, 100 Nos pack). Grease-resistant fold-lock takeaway cartons ideal for single burgers, puffs & pastries across Rayachoty.",
+    keywords: ["4x4 burger box", "pastry box", "clamshell box", "takeaway burger packaging", "100 nos"]
   },
   {
     sku: 'PACKAGING-002',
@@ -1219,9 +1356,10 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '100 Nos',
     hsn: '48192020',
     price: 400.0,
-    image: '/images/rais_authentic_burger_boxes_clamshells.jpg',
+    image: '/assets/products/burger_pastry_boxes_trio.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 100 Nos. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Printed Jumbo Clamshell Burger & Cake Box (5x5 inch, 100 Nos pack). Sturdy lock-tab cartons built for double patty burgers, mini cakes & bakery takeaways across Rayachoty.",
+    keywords: ["5x5 burger box", "cake pastry box", "jumbo burger box", "100 nos"]
   },
   {
     sku: 'PACKAGING-003',
@@ -1232,22 +1370,24 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '34 Pieces',
     hsn: '48192020',
     price: 545.0,
-    image: '/images/rais_authentic_fried_chicken_buckets.jpg',
+    image: '/assets/products/fried_chicken_buckets_trio.jpg',
     isFeatured: true,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 34 Pieces. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Printed Commercial Fried Chicken Buckets with Lids (34 Pieces bundle). Heavy-duty greaseproof paper tubs built for crispy fried chicken, hot wings & popcorn buckets across Rayachoty.",
+    keywords: ["fried chicken bucket", "chicken bucket 34 pcs", "broasted bucket", "paper food tub", "KFC bucket"]
   },
   {
     sku: 'PACKAGING-004',
     categoryCode: 'PACKAGING',
     categoryName: 'Food Packaging & Disposables',
-    name: "Butter paper (1 KG)",
+    name: "40 GSM OGR Butter Paper Wrapping Sheets (1 KG)",
     brand: 'Packaging Solutions',
     pack: '1 KG',
     hsn: '48192020',
     price: 120.0,
     image: '/assets/products/butter_paper_pack_hd.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Food-Grade 40 GSM Oil & Grease Resistant (OGR) Butter Paper Sheets (1 KG bulk pack). Non-stick hygienic wrapping paper for shawarmas, burgers, kathi rolls, parathas & fries baskets in Rayachoty.",
+    keywords: ["OGR butter paper", "40 GSM butter paper", "greaseproof food wrap paper", "shawarma wrapping paper", "burger wrapper", "1kg"]
   },
   {
     sku: 'PACKAGING-005',
@@ -1258,9 +1398,10 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '100 Nos',
     hsn: '48192020',
     price: 540.0,
-    image: '/images/rais_authentic_burger_boxes_clamshells.jpg',
+    image: '/assets/products/burger_pastry_boxes_trio.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 100 Nos. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Commercial Fried Chicken Strips & Snack Delivery Box (4.5x8 inch, 100 Nos pack). Ventilated takeaway food carton for strips, momos, nuggets & wraps across Rayachoty.",
+    keywords: ["chicken delivery box", "4.5x8 snack box", "strips takeaway carton", "100 nos"]
   },
   {
     sku: 'PACKAGING-006',
@@ -1271,9 +1412,10 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '34 Pieces',
     hsn: '48192020',
     price: 540.0,
-    image: '/images/rais_authentic_fried_chicken_buckets.jpg',
+    image: '/assets/products/fried_chicken_buckets_trio.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 34 Pieces. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "KFC-Style Heavy-Duty Printed Chicken Buckets (34 Pieces pack). Premium takeaway tubs preserving crispy crust texture for family chicken combos across Rayachoty.",
+    keywords: ["KFC style bucket", "fried chicken bucket 34 pcs", "party chicken tub"]
   },
   {
     sku: 'PACKAGING-007',
@@ -1286,7 +1428,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 50.0,
     image: '/assets/products/mayo_portion_cups.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 1 Packet. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Clear Food-Grade 35ml Mayonnaise & Dip Portion Cups with Hinged Lids (1 Packet). Leak-proof chutney & mayo cups for momos, fries & burger parcel orders in Rayachoty.",
+    keywords: ["35ml mayo cup", "sauce portion cup", "chutney cup with lid", "takeaway dip container"]
   },
   {
     sku: 'PACKAGING-008',
@@ -1297,9 +1440,10 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '1.2kg',
     hsn: '48192020',
     price: 620.0,
-    image: '/images/rais_authentic_pizza_delivery_boxes.jpg',
+    image: '/assets/products/pizza_boxes_8x8_printed_plain.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 1.2kg. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "3-Ply Corrugated Printed Laminated 8x8 Pizza Delivery Box (100 Nos bundle). Breathable corrugated flute keeps medium 8-inch pizzas piping hot and crispy without steaming across Rayachoty.",
+    keywords: ["corrugated pizza boxes", "8x8 pizza box", "8 inch pizza carton", "laminated printed pizza box", "100 nos", "near me"]
   },
   {
     sku: 'PACKAGING-009',
@@ -1312,7 +1456,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 600.0,
     image: '/images/products/kraft_pizza_box.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 100 Nos. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "3-Ply Corrugated Plain Laminated 9x9 Pizza Delivery Box (100 Nos bundle). Heavy-load crush-resistant cartons sized for 9-inch commercial pizzas across Rayachoty.",
+    keywords: ["9x9 pizza box", "corrugated pizza boxes", "plain laminated pizza box", "9 inch carton", "100 nos"]
   },
   {
     sku: 'PACKAGING-010',
@@ -1325,7 +1470,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 800.0,
     image: '/images/products/kraft_pizza_box.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 100 Nos. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "3-Ply Corrugated Plain Laminated 10x10 Large Pizza Box (100 Nos bundle). Rigid crush-resistant large takeaway boxes for 10-inch family pizzas across Rayachoty.",
+    keywords: ["10x10 pizza box", "corrugated pizza boxes", "large pizza carton", "10 inch laminated box", "100 nos"]
   },
   {
     sku: 'PACKAGING-011',
@@ -1338,7 +1484,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 17.0,
     image: '/assets/products/tissue_papers_pack_hd.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 1 KG. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Soft Absorbent Commercial Paper Napkins / Tissue Papers (1 KG bulk pack). Cost-effective QSR table & parcel tissues for restaurants, bakeries & fast food vans in Rayachoty.",
+    keywords: ["tissue papers 1kg", "paper napkins", "restaurant tissues", "takeaway napkin"]
   },
   {
     sku: 'PACKAGING-012',
@@ -1349,9 +1496,10 @@ const RAW_PRODUCTS: ProductItem[] = [
     pack: '100 Nos',
     hsn: '48192020',
     price: 700.0,
-    image: '/images/rais_authentic_pizza_delivery_boxes.jpg',
+    image: '/assets/products/pizza_boxes_8x8_printed_plain.jpg',
     isFeatured: false,
-    description: 'Verified commercial wholesale supply from Packaging Solutions. Pack size: 100 Nos. Guaranteed cold-chain & delivery across Rayachoty & Annamayya District.'
+    description: "Vibrant Colour Laminated Corrugated 8x8 Pizza Delivery Box (100 Nos bundle). Moisture-resistant gloss top keeps 8-inch takeaway pizzas crisp from oven to doorstep in Rayachoty.",
+    keywords: ["colour laminated pizza box", "8x8 pizza box", "corrugated pizza boxes", "printed pizza carton"]
   },
 ];
 
@@ -1370,11 +1518,14 @@ export function getProductsByCategory(categoryCode: string): ProductItem[] {
 export function searchProducts(query: string): ProductItem[] {
   const q = query.toLowerCase().trim();
   if (!q) return PRODUCTS;
-  return PRODUCTS.filter(p => 
+  return PRODUCTS.filter(p =>
     p.name.toLowerCase().includes(q) ||
     p.brand.toLowerCase().includes(q) ||
+    p.pack.toLowerCase().includes(q) ||
     p.categoryName.toLowerCase().includes(q) ||
-    p.sku.toLowerCase().includes(q)
+    p.sku.toLowerCase().includes(q) ||
+    p.description.toLowerCase().includes(q) ||
+    (p.keywords && p.keywords.some(k => k.toLowerCase().includes(q)))
   );
 }
 
@@ -1431,6 +1582,10 @@ export const BUSINESS_INFO = {
     'Signature',
     'Foodrite',
     'Mayank Gold',
+    "Chef's Art",
+    "Frutin's",
+    'Varuna',
+    'Madhusudan',
     'VKL',
     'Bake Fresh',
     'MANAMA',

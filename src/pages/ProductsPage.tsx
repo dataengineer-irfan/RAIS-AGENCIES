@@ -41,7 +41,11 @@ const BRAND_BADGES: Record<string, { bg: string; text: string; label: string }> 
   'Sudarshan': { bg: '#581c87', text: '#e9d5ff', label: 'SD' },
   'Foodcraft': { bg: '#c2410c', text: '#fed7aa', label: 'FC' },
   "Spic's": { bg: '#86198f', text: '#f5d0fe', label: 'SP' },
-  'Golden Crown': { bg: '#854d0e', text: '#fef08a', label: 'GC' }
+  'Golden Crown': { bg: '#854d0e', text: '#fef08a', label: 'GC' },
+  "Chef's Art": { bg: '#b91c1c', text: '#fef08a', label: 'CA' },
+  'Varuna': { bg: '#ca8a04', text: '#ffffff', label: 'VR' },
+  'Madhusudan': { bg: '#1d4ed8', text: '#e0f2fe', label: 'MD' },
+  'Habit / Del Monte': { bg: '#065f46', text: '#a7f3d0', label: 'HB' }
 };
 
 export const ProductsPage: React.FC<ProductsPageProps> = ({
@@ -66,7 +70,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
   const popularBrands = useMemo(() => {
     return [
-      'ITC Master Chef', 'Milky Mist', 'Del Monte', 'Amul', 'Triken', 
+      'ITC Master Chef', 'Milky Mist', 'Del Monte', 'Amul', 'Triken',
+      "Chef's Art", 'Varuna', 'Madhusudan', 'Chill Fill',
       'Habit', 'Meal Time', 'Sudarshan', 'Foodcraft', "Spic's", 'Golden Crown',
       'Foodrite', 'MANAMA', 'VKL', 'Bake Fresh', 'Signature'
     ];
@@ -81,9 +86,11 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
         !q ||
         item.name.toLowerCase().includes(q) ||
         item.brand.toLowerCase().includes(q) ||
+        item.pack.toLowerCase().includes(q) ||
         item.sku.toLowerCase().includes(q) ||
         item.categoryName.toLowerCase().includes(q) ||
-        (item.description && item.description.toLowerCase().includes(q));
+        (item.description && item.description.toLowerCase().includes(q)) ||
+        (item.keywords && item.keywords.some((k) => k.toLowerCase().includes(q)));
       return matchCat && matchBrand && matchSearch;
     }).sort((a, b) => {
       if (sortBy === 'name-desc') return b.name.localeCompare(a.name);
