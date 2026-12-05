@@ -537,9 +537,9 @@ export const YouTubeStudioView: React.FC = () => {
                 Under <strong>APIs & Services ➔ Credentials</strong>, verify your OAuth 2.0 Web Client contains this exact Authorized redirect URI:
               </p>
               <div className="bg-slate-900 border border-slate-800 p-2 rounded text-[11px] text-slate-300 break-all font-mono flex items-center justify-between gap-1">
-                <span>https://rais-growth-backend-vdmt.onrender.com/api/v1/google/callback</span>
+                <span>https://rais-growth-backend-us.onrender.com/api/v1/google/callback</span>
                 <button
-                  onClick={() => copyToClipboard('https://rais-growth-backend-vdmt.onrender.com/api/v1/google/callback', 'redirect')}
+                  onClick={() => copyToClipboard('https://rais-growth-backend-us.onrender.com/api/v1/google/callback', 'redirect')}
                   className="p-1 hover:text-white"
                   title="Copy URI"
                 >

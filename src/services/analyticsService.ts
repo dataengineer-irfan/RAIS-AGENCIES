@@ -35,7 +35,7 @@ export interface ReelPerformanceRecord {
 
 const API_HOST =
   (import.meta as any).env?.VITE_GROWTH_ENGINE_API_URL ||
-  'https://rais-growth-backend-vdmt.onrender.com';
+  'https://rais-growth-backend-us.onrender.com';
 const ANALYTICS_TRACK_URL = `${API_HOST.replace(/\/$/, '')}/api/v1/analytics/track`;
 
 const STORAGE_KEYS = {
