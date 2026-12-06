@@ -15,6 +15,15 @@ async function authFetch(url: string, init: RequestInit = {}): Promise<Response>
   return res;
 }
 
+async function parseJson<T>(res: Response, fallbackMsg: string): Promise<T> {
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const detail = (data as any)?.detail;
+    throw new Error(typeof detail === 'string' && detail ? detail : `HTTP ${res.status}: ${fallbackMsg}`);
+  }
+  return data as T;
+}
+
 export interface BusinessProfile {
   id: number;
   business_name: string;
@@ -41,10 +50,15 @@ export interface CatalogSKU {
   brand: string;
   category: string;
   pack_size: string;
+  hsn_code?: string | null;
   in_stock: boolean;
   is_commercial_focus: boolean;
   description?: string;
   verification_status: string;
+  source?: string;
+  selling_price?: number | null;
+  price_unit?: string | null;
+  stock_quantity?: number | null;
 }
 
 export interface ServiceArea {
@@ -251,6 +265,7 @@ export interface AutomationSettings {
   auto_generate_drafts: boolean;
   require_explicit_campaign_approval: boolean;
   require_explicit_review_approval: boolean;
+  ga4_property_id?: string | null;
 }
 
 export interface AuditLogItem {
@@ -260,6 +275,7 @@ export interface AuditLogItem {
   resource_type: string;
   resource_id?: string;
   details?: string;
+  ip_address?: string;
   timestamp: string;
 }
 
@@ -289,7 +305,7 @@ export const COMMERCIAL_TARGET_KEYWORDS: KeywordTarget[] = [
 export const api = {
   getProfile: async (): Promise<BusinessProfile> => {
     const res = await authFetch(`${BASE_URL}/business-info/profile`);
-    return res.json();
+    return parseJson<BusinessProfile>(res, 'Failed to fetch business profile');
   },
   updateProfile: async (data: Partial<BusinessProfile>): Promise<BusinessProfile> => {
     const res = await authFetch(`${BASE_URL}/business-info/profile`, {
@@ -297,11 +313,19 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-    return res.json();
+    return parseJson<BusinessProfile>(res, 'Failed to update business profile');
   },
   listSkus: async (): Promise<CatalogSKU[]> => {
     const res = await authFetch(`${BASE_URL}/business-info/skus`);
-    return res.json();
+    return parseJson<CatalogSKU[]>(res, 'Failed to fetch product catalog');
+  },
+  addSku: async (data: Partial<CatalogSKU>): Promise<CatalogSKU> => {
+    const res = await authFetch(`${BASE_URL}/business-info/skus`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return parseJson<CatalogSKU>(res, 'Failed to create catalog SKU');
   },
   updateSku: async (id: number, data: Partial<CatalogSKU>): Promise<CatalogSKU> => {
     const res = await authFetch(`${BASE_URL}/business-info/skus/${id}`, {
@@ -309,27 +333,63 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-    return res.json();
+    return parseJson<CatalogSKU>(res, 'Failed to update catalog SKU');
+  },
+  deleteSku: async (id: number): Promise<void> => {
+    const res = await authFetch(`${BASE_URL}/business-info/skus/${id}`, { method: 'DELETE' });
+    await parseJson(res, 'Failed to delete catalog SKU');
   },
   listServiceAreas: async (): Promise<ServiceArea[]> => {
     const res = await authFetch(`${BASE_URL}/business-info/service-areas`);
-    return res.json();
+    return parseJson<ServiceArea[]>(res, 'Failed to fetch service areas');
+  },
+  addServiceArea: async (data: { area_name: string; is_primary?: boolean; delivery_frequency?: string; notes?: string }): Promise<ServiceArea> => {
+    const res = await authFetch(`${BASE_URL}/business-info/service-areas`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return parseJson<ServiceArea>(res, 'Failed to add service area');
+  },
+  deleteServiceArea: async (areaId: number): Promise<void> => {
+    const res = await authFetch(`${BASE_URL}/business-info/service-areas/${areaId}`, { method: 'DELETE' });
+    await parseJson(res, 'Failed to delete service area');
   },
   listCampaigns: async (): Promise<Campaign[]> => {
     const res = await authFetch(`${BASE_URL}/campaigns`);
-    return res.json();
+    return parseJson<Campaign[]>(res, 'Failed to fetch campaigns');
   },
   approveCampaign: async (id: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/campaigns/${id}/approve`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to approve campaign');
+  },
+  createCampaignPost: async (campaignId: number, data: Partial<CampaignPost>): Promise<CampaignPost> => {
+    const res = await authFetch(`${BASE_URL}/campaigns/${campaignId}/posts`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return parseJson<CampaignPost>(res, 'Failed to create campaign post');
+  },
+  updateCampaignPost: async (postId: number, data: Partial<CampaignPost>): Promise<CampaignPost> => {
+    const res = await authFetch(`${BASE_URL}/campaigns/posts/${postId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return parseJson<CampaignPost>(res, 'Failed to update campaign post');
+  },
+  deleteCampaignPost: async (postId: number): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/campaigns/posts/${postId}`, { method: 'DELETE' });
+    return parseJson(res, 'Failed to delete campaign post');
   },
   generatePost: async (theme: string, target_sku?: string, language_mode: string = 'bilingual'): Promise<any> => {
-    const res = await authFetch(`${BASE_URL}/campaigns/generate-post?theme=${encodeURIComponent(theme)}&target_sku=${target_sku || ''}&language_mode=${language_mode}`, { method: 'POST' });
-    return res.json();
+    const res = await authFetch(`${BASE_URL}/campaigns/generate-post?theme=${encodeURIComponent(theme)}&target_sku=${encodeURIComponent(target_sku || '')}&language_mode=${encodeURIComponent(language_mode)}`, { method: 'POST' });
+    return parseJson(res, 'Failed to generate post');
   },
   triggerPublishCycle: async (): Promise<PublishCycleResult> => {
     const res = await authFetch(`${BASE_URL}/campaigns/trigger-publish-cycle`, { method: 'POST' });
-    return res.json();
+    return parseJson<PublishCycleResult>(res, 'Failed to execute publishing cycle');
   },
   listReviews: async (): Promise<Review[]> => {
     const res = await authFetch(`${BASE_URL}/reviews`);
@@ -402,14 +462,21 @@ export const api = {
       message: 'Backend service is unreachable. Cannot verify Google Business Profile connection.'
     };
   },
-  getGoogleAuthorizeUrl: async (includeYoutube: boolean = false): Promise<{ authorization_url: string; state: string }> => {
-    const query = includeYoutube ? '?include_youtube=true' : '';
+  getGoogleAuthorizeUrl: async (includeYoutube: boolean = false, includeAnalytics: boolean = false): Promise<{ authorization_url: string; state: string }> => {
+    const qs = new URLSearchParams();
+    if (includeYoutube) qs.set('include_youtube', 'true');
+    if (includeAnalytics) qs.set('include_analytics', 'true');
+    const query = qs.toString() ? `?${qs.toString()}` : '';
     const res = await authFetch(`${BASE_URL}/google/authorize${query}`);
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.detail || `HTTP ${res.status}: Failed to get Google authorization URL`);
-    }
-    return res.json();
+    return parseJson<{ authorization_url: string; state: string }>(res, 'Failed to get Google authorization URL');
+  },
+  disconnectGoogle: async (): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/google/disconnect`, { method: 'DELETE' });
+    return parseJson(res, 'Failed to disconnect Google OAuth');
+  },
+  listGoogleLocations: async (): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/google/locations`);
+    return parseJson(res, 'Failed to discover Google locations');
   },
   getGooglePerformance: async (forceState?: string): Promise<any> => {
     try {
@@ -445,30 +512,24 @@ export const api = {
     }
   },
   listKeywords: async (): Promise<KeywordTarget[]> => {
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 2500);
-      const res = await authFetch(`${BASE_URL}/seo/keywords`, { signal: controller.signal });
-      clearTimeout(timeoutId);
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data) && data.length >= 18) {
-          return data;
-        } else if (Array.isArray(data) && data.length > 0) {
-          const existing = new Set(data.map((k: any) => (k.keyword || '').toLowerCase()));
-          const missing = COMMERCIAL_TARGET_KEYWORDS.filter(k => !existing.has(k.keyword.toLowerCase()));
-          return [...data, ...missing].sort((a, b) => b.relevance_score - a.relevance_score);
-        }
-      }
-    } catch {}
-    return COMMERCIAL_TARGET_KEYWORDS;
+    const res = await authFetch(`${BASE_URL}/seo/keywords`);
+    return parseJson<KeywordTarget[]>(res, 'Failed to load SEO keywords');
+  },
+  createKeyword: async (payload: { keyword: string; intent?: string; relevance_score?: number; language?: string }): Promise<KeywordTarget> => {
+    const res = await authFetch(`${BASE_URL}/seo/keywords`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return parseJson<KeywordTarget>(res, 'Failed to add keyword');
+  },
+  deleteKeyword: async (kwId: number): Promise<void> => {
+    const res = await authFetch(`${BASE_URL}/seo/keywords/${kwId}`, { method: 'DELETE' });
+    await parseJson(res, 'Failed to delete keyword');
   },
   listCompetitors: async (): Promise<Competitor[]> => {
-    try {
-      const res = await authFetch(`${BASE_URL}/seo/competitors`);
-      if (res.ok) return await res.json();
-    } catch {}
-    return [];
+    const res = await authFetch(`${BASE_URL}/seo/competitors`);
+    return parseJson<Competitor[]>(res, 'Failed to load competitors');
   },
   createCompetitor: async (payload: {
     competitor_name: string;
@@ -484,41 +545,27 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.detail || `HTTP ${res.status}: Failed to save competitor`);
-    }
-    return res.json();
+    return parseJson<Competitor>(res, 'Failed to save competitor');
+  },
+  updateCompetitor: async (id: number, payload: Partial<Competitor>): Promise<Competitor> => {
+    const res = await authFetch(`${BASE_URL}/seo/competitors/${id}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return parseJson<Competitor>(res, 'Failed to update competitor');
   },
   deleteCompetitor: async (id: number): Promise<void> => {
     const res = await authFetch(`${BASE_URL}/seo/competitors/${id}`, { method: 'DELETE' });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}: Failed to delete competitor`);
-    }
+    await parseJson(res, 'Failed to delete competitor');
   },
   getSeoAudit: async (): Promise<any> => {
-    try {
-      const res = await authFetch(`${BASE_URL}/seo/audit`);
-      if (res.ok) return await res.json();
-    } catch {}
-    return {
-      status: 'BACKEND_OFFLINE',
-      completeness_score: null,
-      audit_items: []
-    };
+    const res = await authFetch(`${BASE_URL}/seo/audit`);
+    return parseJson(res, 'Failed to load SEO audit');
   },
   listLeads: async (): Promise<B2BLead[]> => {
-    try {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 3000);
-      const res = await authFetch(`${BASE_URL}/leads`, { signal: controller.signal });
-      clearTimeout(timeoutId);
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data)) return data;
-      }
-    } catch {}
-    return [];
+    const res = await authFetch(`${BASE_URL}/leads`);
+    return parseJson<B2BLead[]>(res, 'Failed to load leads');
   },
   createLead: async (data: Partial<B2BLead>): Promise<B2BLead> => {
     const res = await fetch(`${BASE_URL}/leads`, {
@@ -526,7 +573,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-    return res.json();
+    return parseJson<B2BLead>(res, 'Failed to record lead');
   },
   updateLead: async (id: number, data: Partial<B2BLead>): Promise<B2BLead> => {
     const res = await authFetch(`${BASE_URL}/leads/${id}`, {
@@ -534,19 +581,53 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(data)
     });
-    return res.json();
+    return parseJson<B2BLead>(res, 'Failed to update lead');
+  },
+  deleteLead: async (id: number): Promise<void> => {
+    const res = await authFetch(`${BASE_URL}/leads/${id}`, { method: 'DELETE' });
+    await parseJson(res, 'Failed to delete lead');
+  },
+  triggerLeadReviewRequest: async (leadId: number): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/leads/${leadId}/trigger-review-request`, { method: 'POST' });
+    return parseJson(res, 'Failed to build lead review request');
   },
   getAutomationSettings: async (): Promise<AutomationSettings> => {
     const res = await authFetch(`${BASE_URL}/automation/settings`);
-    return res.json();
+    return parseJson<AutomationSettings>(res, 'Failed to load safety settings');
+  },
+  updateAutomationSettings: async (data: Partial<AutomationSettings>): Promise<AutomationSettings> => {
+    const res = await authFetch(`${BASE_URL}/automation/settings`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return parseJson<AutomationSettings>(res, 'Failed to save safety settings');
   },
   toggleKillSwitch: async (active: boolean): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/automation/kill-switch?active=${active}`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to toggle kill switch');
   },
-  getAuditLogs: async (): Promise<AuditLogItem[]> => {
-    const res = await authFetch(`${BASE_URL}/automation/audit-logs`);
-    return res.json();
+  getAuditLogs: async (params?: { limit?: number; offset?: number; action?: string; resource_type?: string }): Promise<AuditLogItem[]> => {
+    const qs = new URLSearchParams();
+    if (params?.limit) qs.set('limit', String(params.limit));
+    if (params?.offset) qs.set('offset', String(params.offset));
+    if (params?.action) qs.set('action', params.action);
+    if (params?.resource_type) qs.set('resource_type', params.resource_type);
+    const query = qs.toString() ? `?${qs.toString()}` : '';
+    const res = await authFetch(`${BASE_URL}/automation/audit-logs${query}`);
+    return parseJson<AuditLogItem[]>(res, 'Failed to load audit logs');
+  },
+  getAILogs: async (limit: number = 50): Promise<any[]> => {
+    const res = await authFetch(`${BASE_URL}/automation/ai-logs?limit=${limit}`);
+    return parseJson<any[]>(res, 'Failed to load AI generation logs');
+  },
+  getIntegrationLogs: async (limit: number = 60): Promise<any[]> => {
+    const res = await authFetch(`${BASE_URL}/automation/integration-logs?limit=${limit}`);
+    return parseJson<any[]>(res, 'Failed to load integration logs');
+  },
+  getWorkerStatus: async (): Promise<any[]> => {
+    const res = await authFetch(`${BASE_URL}/automation/worker-status`);
+    return parseJson<any[]>(res, 'Failed to load worker status');
   },
   generateReviewRequest: async (payload: {
     customer_name: string;
@@ -560,19 +641,31 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    return res.json();
+    return parseJson(res, 'Failed to generate review request');
   },
   getReviewTemplates: async (): Promise<any[]> => {
     const res = await authFetch(`${BASE_URL}/reviews/request-templates`);
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load review templates');
   },
   getGoogleQnA: async (): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/seo/qna`);
-    return res.json();
+    return parseJson(res, 'Failed to load FAQ entries');
   },
   seedGoogleQnA: async (): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/seo/qna/seed`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to seed FAQ entries');
+  },
+  createGoogleQnA: async (payload: { question: string; answer: string; category?: string; target_keywords?: string[] }): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/seo/qna`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return parseJson(res, 'Failed to save FAQ entry');
+  },
+  deleteGoogleQnA: async (id: number): Promise<void> => {
+    const res = await authFetch(`${BASE_URL}/seo/qna/${id}`, { method: 'DELETE' });
+    await parseJson(res, 'Failed to delete FAQ entry');
   },
   publishPostNow: async (postId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/campaigns/posts/${postId}/publish-now`, { method: 'POST' });
@@ -775,10 +868,18 @@ export const api = {
     }
     return data;
   },
+  fetchDriveVideoBlobUrl: async (driveFileId: string): Promise<string> => {
+    const res = await authFetch(`${BASE_URL}/youtube/download-drive/${encodeURIComponent(driveFileId)}`);
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.detail || `HTTP ${res.status}: Failed to stream Drive video`);
+    }
+    const blob = await res.blob();
+    return URL.createObjectURL(blob);
+  },
   listMediaAssets: async (): Promise<any[]> => {
     const res = await authFetch(`${BASE_URL}/media`);
-    if (!res.ok) return [];
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load media library');
   },
   createMediaAsset: async (payload: {
     title: string;
@@ -786,44 +887,44 @@ export const api = {
     file_path: string;
     category: string;
     caption?: string;
+    tags?: string;
+    sku?: string;
   }): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/media`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) {
-      throw new Error(data.detail || `HTTP ${res.status}: Failed to save media asset`);
-    }
-    return data;
+    return parseJson(res, 'Failed to save media asset');
+  },
+  updateMediaAsset: async (assetId: number, payload: { title?: string; category?: string; caption?: string; tags?: string; sku?: string }): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/media/${assetId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return parseJson(res, 'Failed to update media asset');
   },
   deleteMediaAsset: async (assetId: number): Promise<void> => {
     const res = await authFetch(`${BASE_URL}/media/${assetId}`, { method: 'DELETE' });
-    if (!res.ok) {
-      throw new Error(`HTTP ${res.status}: Failed to delete media asset`);
-    }
+    await parseJson(res, 'Failed to delete media asset');
   },
   getAnalyticsSummary: async (days: number = 30): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/analytics/summary?days=${days}`);
-    if (!res.ok) return null;
-    return res.json();
+    return parseJson(res, 'Failed to load analytics summary');
   },
   getSocialAnalytics: async (): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/analytics/social`);
-    if (!res.ok) return null;
-    return res.json();
+    return parseJson(res, 'Failed to load live social analytics');
   },
   // ==================== Central Automation & Workflows ====================
   getWorkflowTriggersMeta: async (): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows/meta/triggers`);
-    if (!res.ok) return { triggers: [], actions: [] };
-    return res.json();
+    return parseJson(res, 'Failed to load workflow metadata');
   },
   listWorkflows: async (): Promise<any[]> => {
     const res = await authFetch(`${BASE_URL}/workflows`);
-    if (!res.ok) return [];
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load workflows');
   },
   createWorkflow: async (payload: any): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows`, {
@@ -831,9 +932,15 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || 'Failed to create workflow');
-    return data;
+    return parseJson(res, 'Failed to create workflow');
+  },
+  updateWorkflow: async (workflowId: number, payload: any): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/workflows/${workflowId}`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    return parseJson(res, 'Failed to update workflow');
   },
   runWorkflow: async (workflowId: number, payload: any = {}): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows/${workflowId}/run`, {
@@ -841,44 +948,39 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ payload })
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || 'Failed to run workflow');
-    return data;
+    return parseJson(res, 'Failed to run workflow');
   },
   pauseWorkflow: async (workflowId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows/${workflowId}/pause`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to pause workflow');
   },
   resumeWorkflow: async (workflowId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows/${workflowId}/resume`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to resume workflow');
   },
   deleteWorkflow: async (workflowId: number): Promise<void> => {
-    await authFetch(`${BASE_URL}/workflows/${workflowId}`, { method: 'DELETE' });
+    const res = await authFetch(`${BASE_URL}/workflows/${workflowId}`, { method: 'DELETE' });
+    await parseJson(res, 'Failed to delete workflow');
   },
   listExecutions: async (limit: number = 50): Promise<any[]> => {
     const res = await authFetch(`${BASE_URL}/workflows/executions?limit=${limit}`);
-    if (!res.ok) return [];
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load workflow executions');
   },
   getExecutionDetail: async (executionId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows/executions/${executionId}`);
-    return res.json();
+    return parseJson(res, 'Failed to load execution detail');
   },
   retryExecution: async (executionId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows/executions/${executionId}/retry`, { method: 'POST' });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || 'Retry failed');
-    return data;
+    return parseJson(res, 'Retry failed');
   },
   cancelExecution: async (executionId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows/executions/${executionId}/cancel`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to cancel execution');
   },
   listApprovals: async (status: string = 'PENDING'): Promise<any[]> => {
     const res = await authFetch(`${BASE_URL}/workflows/approvals?status=${encodeURIComponent(status)}`);
-    if (!res.ok) return [];
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load workflow approvals');
   },
   approveWorkflowStep: async (approvalId: number, notes?: string): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows/approvals/${approvalId}/approve`, {
@@ -886,7 +988,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ notes })
     });
-    return res.json();
+    return parseJson(res, 'Failed to approve step');
   },
   rejectWorkflowStep: async (approvalId: number, notes?: string): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows/approvals/${approvalId}/reject`, {
@@ -894,17 +996,16 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ notes })
     });
-    return res.json();
+    return parseJson(res, 'Failed to reject step');
   },
   // ==================== Persistent Reels Video Studio ====================
   listReels: async (status: string = 'ALL'): Promise<any[]> => {
     const res = await authFetch(`${BASE_URL}/reels?status=${encodeURIComponent(status)}`);
-    if (!res.ok) return [];
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load reels');
   },
   syncReelsFromDrive: async (): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/reels/sync-from-drive-queue`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to sync reels from Drive queue');
   },
   createReel: async (payload: any): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/reels`, {
@@ -912,9 +1013,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || 'Failed to create reel');
-    return data;
+    return parseJson(res, 'Failed to create reel');
   },
   updateReel: async (reelId: number, payload: any): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/reels/${reelId}`, {
@@ -922,28 +1021,24 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || 'Failed to update reel');
-    return data;
+    return parseJson(res, 'Failed to update reel');
   },
   approveReel: async (reelId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/reels/${reelId}/approve`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to approve reel');
   },
   publishReel: async (reelId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/reels/${reelId}/publish`, { method: 'POST' });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || 'Reel publish failed');
-    return data;
+    return parseJson(res, 'Reel publish failed');
   },
   deleteReel: async (reelId: number): Promise<void> => {
-    await authFetch(`${BASE_URL}/reels/${reelId}`, { method: 'DELETE' });
+    const res = await authFetch(`${BASE_URL}/reels/${reelId}`, { method: 'DELETE' });
+    await parseJson(res, 'Failed to delete reel');
   },
   // ==================== Lead Discovery (Google Places) ====================
   listDiscoveries: async (): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/discovery`);
-    if (!res.ok) return { api_configured: false, results: [] };
-    return res.json();
+    return parseJson(res, 'Failed to load discovered businesses');
   },
   searchGooglePlaces: async (category: string, location: string): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/discovery/search`, {
@@ -951,13 +1046,11 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ category, location })
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || 'Places search failed');
-    return data;
+    return parseJson(res, 'Places search failed');
   },
   convertDiscoveryToCrm: async (discoveryId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/discovery/${discoveryId}/convert-to-crm`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to convert business to CRM lead');
   },
   // ==================== Enhanced CRM & Enquiries ====================
   listCrmLeads: async (params?: { segment?: string; status?: string; q?: string }): Promise<any[]> => {
@@ -966,13 +1059,11 @@ export const api = {
     if (params?.status) qs.set('status', params.status);
     if (params?.q) qs.set('q', params.q);
     const res = await authFetch(`${BASE_URL}/crm/leads?${qs.toString()}`);
-    if (!res.ok) return [];
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load CRM leads');
   },
   listLeadInteractions: async (leadId: number): Promise<any[]> => {
     const res = await authFetch(`${BASE_URL}/crm/leads/${leadId}/interactions`);
-    if (!res.ok) return [];
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load lead interactions');
   },
   addLeadInteraction: async (leadId: number, summary: string, channel: string = 'CRM'): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/crm/leads/${leadId}/interactions`, {
@@ -980,12 +1071,11 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ summary, channel, direction: 'OUTBOUND' })
     });
-    return res.json();
+    return parseJson(res, 'Failed to save interaction');
   },
   listEnquiries: async (): Promise<any[]> => {
     const res = await authFetch(`${BASE_URL}/crm/enquiries`);
-    if (!res.ok) return [];
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load customer enquiries');
   },
   createEnquiry: async (payload: any): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/crm/enquiries`, {
@@ -993,17 +1083,19 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    return res.json();
+    return parseJson(res, 'Failed to create enquiry');
   },
   buildQuotation: async (enquiryId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/crm/enquiries/${enquiryId}/quotation`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to prepare quotation');
   },
   // ==================== WhatsApp Cloud API ====================
   getWhatsAppStatus: async (): Promise<any> => {
-    const res = await authFetch(`${BASE_URL}/whatsapp/status`);
-    if (!res.ok) return { connected: false, status: 'NOT_CONNECTED' };
-    return res.json();
+    try {
+      const res = await authFetch(`${BASE_URL}/whatsapp/status`);
+      if (res.ok) return await res.json();
+    } catch {}
+    return { connected: false, status: 'NOT_CONNECTED', message: 'Backend unreachable' };
   },
   connectWhatsApp: async (payload: { phone_number_id: string; access_token: string; waba_id?: string; verify_token?: string }): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/whatsapp/connect`, {
@@ -1011,27 +1103,23 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || 'WhatsApp connection failed');
-    return data;
+    return parseJson(res, 'WhatsApp connection failed');
   },
   listWhatsAppTemplates: async (): Promise<any[]> => {
     const res = await authFetch(`${BASE_URL}/whatsapp/templates`);
-    if (!res.ok) return [];
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load WhatsApp templates');
   },
   listWhatsAppMessages: async (): Promise<any[]> => {
     const res = await authFetch(`${BASE_URL}/whatsapp/messages`);
-    if (!res.ok) return [];
-    return res.json();
+    return parseJson<any[]>(res, 'Failed to load WhatsApp messages');
   },
-  sendWhatsAppMessage: async (payload: { phone: string; body: string; lead_id?: number; template_name?: string }): Promise<any> => {
+  sendWhatsAppMessage: async (payload: { phone: string; body: string; lead_id?: number; template_name?: string; template_params?: string[] }): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/whatsapp/send`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    return res.json();
+    return parseJson(res, 'Failed to dispatch WhatsApp message');
   },
   // ==================== AI Assistant & Content Factory ====================
   askBusinessIntelligence: async (question: string): Promise<any> => {
@@ -1040,7 +1128,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question })
     });
-    return res.json();
+    return parseJson(res, 'AI assistant request failed');
   },
   generateContentFactory: async (payload: { channel: string; theme: string; target_sku?: string; language: string; variations?: number }): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/ai/content-factory`, {
@@ -1048,38 +1136,32 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     });
-    return res.json();
+    return parseJson(res, 'Content generation failed');
   },
   // ==================== Integrations & SEO ====================
-  getIntegrationsHealth: async (): Promise<any> => {
-    const res = await authFetch(`${BASE_URL}/integrations/health`);
-    if (!res.ok) return { integrations: [] };
-    return res.json();
+  getIntegrationsHealth: async (liveProbe: boolean = false): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/integrations/health?live_probe=${liveProbe}`);
+    return parseJson(res, 'Failed to check integrations health');
   },
   getSearchConsoleData: async (): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/seo/search-console`);
-    if (!res.ok) return { status: 'NOT_CONNECTED', rows: [] };
-    return res.json();
+    return parseJson(res, 'Failed to load Search Console data');
   },
   checkCompetitorSite: async (compId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/seo/competitors/${compId}/check`, { method: 'POST' });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.detail || 'Competitor check failed');
-    return data;
+    return parseJson(res, 'Competitor check failed');
   },
   getGa4Analytics: async (days: number = 30): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/analytics/ga4?days=${days}`);
-    if (!res.ok) return { status: 'API_ERROR', metrics: null };
-    return res.json();
+    return parseJson(res, 'Failed to load GA4 metrics');
   },
   getReviewTrends: async (): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/reviews/trends`);
-    if (!res.ok) return null;
-    return res.json();
+    return parseJson(res, 'Failed to load review trends');
   },
   confirmEnquiry: async (enquiryId: number): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/crm/enquiries/${enquiryId}/confirm`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Failed to confirm enquiry');
   },
   bulkImportLeads: async (items: any[]): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/crm/leads/bulk-import`, {
@@ -1087,7 +1169,7 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(items)
     });
-    return res.json();
+    return parseJson(res, 'Bulk import failed');
   },
   downloadLeadsCsv: async (): Promise<string> => {
     const res = await authFetch(`${BASE_URL}/crm/leads/export.csv`);
@@ -1100,11 +1182,31 @@ export const api = {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ phone, assigned_owner, notes })
     });
-    return res.json();
+    return parseJson(res, 'Human handover failed');
+  },
+  listMetaWebhookEvents: async (limit: number = 50): Promise<any[]> => {
+    const res = await authFetch(`${BASE_URL}/meta/webhook-events?limit=${limit}`);
+    return parseJson<any[]>(res, 'Failed to load Instagram/Meta inbox events');
+  },
+  replyMetaWebhookEvent: async (eventId: number, reply_text: string): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/meta/webhook-events/${eventId}/reply`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ reply_text })
+    });
+    return parseJson(res, 'Failed to dispatch Meta reply');
+  },
+  listInactiveBuyers: async (days: number = 14): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/crm/inactive-buyers?days=${days}`);
+    return parseJson(res, 'Failed to check inactive buyers');
+  },
+  triggerInactiveBuyerAlerts: async (days: number = 14): Promise<any> => {
+    const res = await authFetch(`${BASE_URL}/crm/check-inactive-buyers?days=${days}`, { method: 'POST' });
+    return parseJson(res, 'Failed to trigger re-order workflows');
   },
   triggerSchedulerTick: async (): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/workflows/scheduler/tick`, { method: 'POST' });
-    return res.json();
+    return parseJson(res, 'Scheduler tick failed');
   }
 };
 

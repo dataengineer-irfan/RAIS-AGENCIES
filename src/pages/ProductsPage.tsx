@@ -1,9 +1,10 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { PRODUCTS, CATEGORIES, ProductItem } from '../data/catalogue';
 import { Search, Plus, Minus, FileDown, LayoutGrid, List, Info, Sparkles, Snowflake, ArrowRight, QrCode, Copy, Check, ExternalLink, X } from 'lucide-react';
 import { ProductSpecModal } from '../components/ProductSpecModal';
 import { assetUrl } from '../utils/assetUrl';
 import { AnalyticsService } from '../services/analyticsService';
+import { api } from '../services/api';
 
 interface ProductsPageProps {
   onAddToQuote: (product: ProductItem) => void;
@@ -62,6 +63,19 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const [specProduct, setSpecProduct] = useState<ProductItem | null>(null);
   const [showQrModal, setShowQrModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [liveStockMap, setLiveStockMap] = useState<Record<string, boolean>>({});
+
+  useEffect(() => {
+    api.listSkus()
+      .then((skus) => {
+        const map: Record<string, boolean> = {};
+        for (const s of skus) {
+          if (s.sku) map[s.sku] = Boolean(s.in_stock);
+        }
+        setLiveStockMap(map);
+      })
+      .catch(() => {});
+  }, []);
 
   const brands = useMemo(() => {
     const bSet = new Set(PRODUCTS.map((p) => p.brand));
@@ -376,9 +390,16 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                     </div>
 
                     {/* Storage Tag */}
-                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-400/30 text-[10px] font-bold text-cyan-300 backdrop-blur-md">
-                      <Snowflake className="w-2.5 h-2.5" />
-                      <span>-18°C</span>
+                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                      {liveStockMap[product.sku] === false && (
+                        <span className="px-2 py-0.5 rounded-full bg-amber-950/90 border border-amber-400/50 text-[10px] font-bold text-amber-300 backdrop-blur-md">
+                          Confirm Stock
+                        </span>
+                      )}
+                      <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-400/30 text-[10px] font-bold text-cyan-300 backdrop-blur-md">
+                        <Snowflake className="w-2.5 h-2.5" />
+                        <span>-18°C</span>
+                      </div>
                     </div>
                   </div>
 

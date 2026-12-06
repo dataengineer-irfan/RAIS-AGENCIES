@@ -159,6 +159,9 @@ export class AuthService {
       if (!res.ok) {
         return { success: false, message: data?.detail || `HTTP ${res.status}: Failed to update passkey.` };
       }
+      if (data?.access_token) {
+        localStorage.setItem(TOKEN_STORAGE_KEY, data.access_token);
+      }
       return { success: true, message: data?.message || 'Admin passkey updated in cloud database.' };
     } catch (err: any) {
       return { success: false, message: err?.message || 'Backend unreachable.' };

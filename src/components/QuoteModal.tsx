@@ -51,9 +51,16 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
 
   const totalUnits = itemsInQuote.reduce((acc, curr) => acc + curr.qty, 0);
 
-  const captureLeadInCRM = (_channel: 'whatsapp_direct' | 'website_quote') => {
+  const captureLeadInCRM = (channel: 'whatsapp_direct' | 'website_quote') => {
     try {
       const leadProducts = itemsInQuote.map(i => `${i.product.name} (${i.product.brand}) x ${i.qty}`).join('; ');
+      const structuredItems = itemsInQuote.map(i => ({
+        sku: i.product.sku,
+        name: i.product.name,
+        brand: i.product.brand,
+        pack: i.product.pack,
+        qty: i.qty
+      }));
       const buyerPhone = phone.trim();
       const buyerBiz = businessName.trim() || 'Direct Storefront Buyer';
       const buyerLoc = deliveryArea.trim() || 'Rayachoty (516269)';
@@ -66,8 +73,11 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
           business_type: 'Hotel / Restaurant',
           location: buyerLoc,
           product_interest: leadProducts || 'Wholesale Catalogue Order',
+          notes: notes.trim() || undefined,
+          items: structuredItems,
+          channel: channel === 'whatsapp_direct' ? 'WHATSAPP' : 'WEBSITE',
           status: 'NEW'
-        }).catch(() => {});
+        } as any).catch(() => {});
       }
     } catch (e) {
       console.warn('Lead capture notice:', e);

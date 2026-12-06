@@ -1,391 +1,414 @@
-import React, { useState, useEffect } from 'react';
-import { 
-  BarChart3, TrendingUp, Phone, Navigation, Globe, 
-  Search, Eye, RefreshCw, Calendar, AlertCircle, CheckCircle2, ShieldAlert,
-  ExternalLink
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Activity,
+  BarChart3,
+  Check,
+  ExternalLink,
+  Eye,
+  Globe,
+  Navigation,
+  Phone,
+  RefreshCw,
+  Save,
+  TrendingUp,
+  Video,
 } from 'lucide-react';
 import { api } from '../../services/api';
-
-type TelemetryState = 'NOT_CONNECTED' | 'CONNECTED_BUT_NO_DATA' | 'LIVE_DATA_AVAILABLE' | 'API_ERROR' | 'API_ACCESS_NOT_APPROVED';
+import { NoticeBanner, StatusBadge } from './uiShared';
 
 export const AnalyticsView: React.FC = () => {
-  const [data, setData] = useState<any>(null);
+  const [days, setDays] = useState<number>(30);
   const [loading, setLoading] = useState<boolean>(true);
+  const [summary, setSummary] = useState<any>(null);
+  const [social, setSocial] = useState<any>(null);
+  const [gbpPerf, setGbpPerf] = useState<any>(null);
+  const [ga4, setGa4] = useState<any>(null);
+  const [ga4PropertyId, setGa4PropertyId] = useState<string>('');
+  const [savingGa4, setSavingGa4] = useState<boolean>(false);
+  const [notice, setNotice] = useState<{ text: string; tone?: 'success' | 'error' | 'info' } | null>(null);
 
-  useEffect(() => {
-    loadPerformance();
-  }, []);
-
-  const loadPerformance = async () => {
+  const loadAll = async (windowDays: number = days) => {
+    setLoading(true);
     try {
-      setLoading(true);
-      const [perfRes] = await Promise.allSettled([
-        api.getGooglePerformance()
+      const [sumRes, socRes, gbpRes, ga4Res, stgRes] = await Promise.allSettled([
+        api.getAnalyticsSummary(windowDays),
+        api.getSocialAnalytics(),
+        api.getGooglePerformance(),
+        api.getGa4Analytics(windowDays),
+        api.getAutomationSettings(),
       ]);
-
-      let res = perfRes.status === 'fulfilled' ? perfRes.value : null;
-
-      // Pure authenticity: strictly NO fake or mock fallback metrics
-      if (!res || !res.metrics || res.status === 'NOT_CONNECTED') {
-        res = {
-          status: 'NOT_CONNECTED',
-          is_live: false,
-          is_simulated: false,
-          source: 'Google Business Profile API (Pending OAuth Connection)',
-          date_range: 'Past 30 Days',
-          metrics: null,
-          search_keywords_top: [],
-          notice: 'Google Cloud OAuth credentials not authorized. Telemetry metrics remain unavailable (—) until connected. Zero mock data is presented as genuine.',
-          actionable_instruction: 'Connect your Google Cloud OAuth credentials to stream real Google Maps performance.'
-        };
+      if (sumRes.status === 'fulfilled') setSummary(sumRes.value);
+      if (socRes.status === 'fulfilled') setSocial(socRes.value);
+      if (gbpRes.status === 'fulfilled') setGbpPerf(gbpRes.value);
+      if (ga4Res.status === 'fulfilled') setGa4(ga4Res.value);
+      if (stgRes.status === 'fulfilled' && stgRes.value?.ga4_property_id) {
+        setGa4PropertyId(stgRes.value.ga4_property_id);
       }
-
-      setData(res);
-    } catch (err: any) {
-      console.error('Failed to load performance metrics', err);
-      setData({
-        status: 'NOT_CONNECTED',
-        metrics: null,
-        error_message: err.message || 'Google Business Profile API not connected.'
-      });
     } finally {
       setLoading(false);
     }
   };
 
-  // Determine explicit telemetry state (Strict 4-state authenticity model + restricted API access state)
-  const isInitialLoading = loading && !data;
-  const currentState: TelemetryState = 
-    data?.status === 'LIVE_DATA_AVAILABLE' ? 'LIVE_DATA_AVAILABLE' :
-    data?.status === 'CONNECTED_BUT_NO_DATA' ? 'CONNECTED_BUT_NO_DATA' :
-    data?.status === 'API_ACCESS_NOT_APPROVED' ? 'API_ACCESS_NOT_APPROVED' :
-    data?.status === 'API_ERROR' ? 'API_ERROR' :
-    'NOT_CONNECTED';
+  useEffect(() => {
+    loadAll(days);
+  }, [days]);
 
-  const metrics = data?.metrics;
-
-  // Total views calculated ONLY if metrics exist, otherwise null
-  const totalViews: number | null = metrics ? (
-    (metrics.search_impressions_mobile || 0) + 
-    (metrics.search_impressions_desktop || 0) + 
-    (metrics.maps_impressions_mobile || 0) + 
-    (metrics.maps_impressions_desktop || 0)
-  ) : null;
-
-  // Strict metric formatter: Unavailable states render '—', genuine zero renders '0'
-  const formatMetric = (val: number | null | undefined, unit: string = ''): string => {
-    if (isInitialLoading || currentState === 'NOT_CONNECTED' || currentState === 'API_ERROR' || currentState === 'API_ACCESS_NOT_APPROVED' || val === null || val === undefined) {
-      return '—';
+  const handleSaveGa4 = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSavingGa4(true);
+    try {
+      await api.updateAutomationSettings({ ga4_property_id: ga4PropertyId.trim() });
+      const freshGa4 = await api.getGa4Analytics(days);
+      setGa4(freshGa4);
+      setNotice({ text: 'Saved GA4 Property ID to backend configuration.', tone: 'success' });
+    } catch (err: any) {
+      setNotice({ text: err?.message || 'Failed to save GA4 Property ID', tone: 'error' });
+    } finally {
+      setSavingGa4(false);
     }
-    return `${val.toLocaleString()}${unit ? ' ' + unit : ''}`;
   };
+
+  // Acquisition source percentages covering ALL sources so sum is 100%
+  const sourceEntries = useMemo(() => {
+    const entries = Object.entries(summary?.sources || {}).map(([name, count]) => ({
+      name,
+      count: Number(count) || 0,
+    }));
+    const total = entries.reduce((acc, s) => acc + s.count, 0) || 1;
+    return entries
+      .sort((a, b) => b.count - a.count)
+      .map((s) => ({
+        ...s,
+        pct: Math.round((s.count / total) * 1000) / 10,
+      }));
+  }, [summary]);
+
+  const dailySeries: Array<{ date: string; events: number }> = summary?.daily_series || [];
+  const maxDaily = Math.max(1, ...dailySeries.map((d) => d.events));
+
+  const gbpMetrics = gbpPerf?.metrics || null;
+  const totalGbpViews = gbpMetrics
+    ? (gbpMetrics.search_impressions_mobile || 0) +
+      (gbpMetrics.search_impressions_desktop || 0) +
+      (gbpMetrics.maps_impressions_mobile || 0) +
+      (gbpMetrics.maps_impressions_desktop || 0)
+    : null;
 
   return (
     <div className="space-y-6">
-      {/* Top Banner with Explicit Data Provenance */}
+      {/* Header */}
       <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+          <h1 className="text-xl font-bold text-white flex items-center gap-2">
             <BarChart3 className="w-5 h-5 text-amber-400" />
-            <h1 className="text-xl font-bold text-white">Google Business Profile Performance Telemetry</h1>
-            
-            {/* Status Badge */}
-            {isInitialLoading && (
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 flex items-center gap-1">
-                <RefreshCw className="w-3 h-3 animate-spin" />
-                <span>SYNCING TELEMETRY</span>
-              </span>
-            )}
-            {!isInitialLoading && currentState === 'NOT_CONNECTED' && (
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1">
-                <AlertCircle className="w-3 h-3" />
-                <span>NOT CONNECTED</span>
-              </span>
-            )}
-            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && (
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" />
-                <span>CONNECTED (ZERO INTERACTIONS)</span>
-              </span>
-            )}
-            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && (
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                <CheckCircle2 className="w-3 h-3" />
-                <span>LIVE AUTHENTICATED DATA</span>
-              </span>
-            )}
-            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && (
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 flex items-center gap-1">
-                <ShieldAlert className="w-3 h-3 text-amber-400" />
-                <span>API ACCESS PENDING GOOGLE APPROVAL</span>
-              </span>
-            )}
-            {!isInitialLoading && currentState === 'API_ERROR' && (
-              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/30 flex items-center gap-1">
-                <ShieldAlert className="w-3 h-3" />
-                <span>API ERROR</span>
-              </span>
-            )}
-          </div>
-
-          <p className="text-xs text-slate-400 max-w-2xl leading-relaxed">
-            {isInitialLoading && (
-              <span>Syncing live Google Maps & Search performance telemetry from Google Business Profile API...</span>
-            )}
-            {!isInitialLoading && currentState === 'NOT_CONNECTED' && (
-              <span>Google Cloud OAuth credentials not authorized. Telemetry metrics remain unavailable (<span className="font-mono text-slate-300">—</span>) until connected. No mock data is presented as genuine.</span>
-            )}
-            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && (
-              <span>Authenticated Google Business Profile API connection active. Google reports zero customer interactions during this reporting window.</span>
-            )}
-            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && (
-              <span>Verified performance telemetry powered directly by official Google Business Profile Performance API.</span>
-            )}
-            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && (
-              <span className="text-amber-300">Google Business Profile API access is restricted and awaiting Google approval (~14 business days). See docs/GOOGLE_BUSINESS_PROFILE_API_ACCESS_APPLICATION.md. Telemetry counters remain unavailable (<span className="font-mono text-slate-300">—</span>).</span>
-            )}
-            {!isInitialLoading && currentState === 'API_ERROR' && (
-              <span className="text-rose-300">API Error: {data?.error_message || 'Failed to retrieve telemetry from Google API. Check network and OAuth permissions.'}</span>
-            )}
+            <span>Unified Analytics (Storefront, GA4, Social &amp; Google Maps)</span>
+          </h1>
+          <p className="text-xs text-slate-400 mt-1">
+            Real PostgreSQL visitor events, per-video YouTube/IG/FB API statistics, GA4 Data API v1beta, and Google Maps telemetry.
           </p>
-
-          <div className="mt-2 text-[11px] text-slate-500 flex items-center gap-2">
-            <span>Provenance: <strong className="text-slate-400">{data?.source || (isInitialLoading ? 'Syncing...' : 'Unconnected')}</strong></span>
-            <span>•</span>
-            <span>Reporting: <strong className="text-slate-400">{data?.date_range || 'Past 30 Days'}</strong></span>
-          </div>
         </div>
 
-        <div className="flex items-center gap-3">
-          <div className="px-3 py-1.5 bg-[#070b14] border border-slate-800 rounded-lg text-xs flex items-center gap-1.5 text-slate-300">
-            <Calendar className="w-3.5 h-3.5 text-amber-400" />
-            <span>Past 30 Days</span>
-          </div>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          {[7, 30, 90].map((d) => (
+            <button
+              key={d}
+              onClick={() => setDays(d)}
+              className={`px-3 py-1.5 rounded-lg font-bold ${
+                days === d ? 'bg-amber-500 text-slate-950' : 'bg-[#070b14] text-slate-300 border border-slate-700'
+              }`}
+            >
+              {d}d
+            </button>
+          ))}
           <button
-            onClick={loadPerformance}
+            onClick={() => loadAll(days)}
             disabled={loading}
-            className="px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors"
+            className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold flex items-center gap-1"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-amber-400' : 'text-slate-400'}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-amber-400' : ''}`} />
             <span>Refresh</span>
           </button>
         </div>
       </div>
 
-      {/* Main KPI Row — Strict Unavailable vs Zero Rendering */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* KPI 1: Search & Map Views */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-medium">Total Search & Map Views</span>
-            <Eye className="w-4 h-4 text-amber-400" />
-          </div>
-          <div className="text-2xl font-black text-white">{formatMetric(totalViews)}</div>
-          <div className="text-[11px] text-slate-500 mt-2">
-            {isInitialLoading && 'Syncing Google Maps telemetry...'}
-            {!isInitialLoading && currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
-            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
-            {!isInitialLoading && currentState === 'API_ERROR' && 'Unavailable (API Error)'}
-            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && '0 views reported by Google'}
-            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && 'Verified views across Search & Maps'}
-          </div>
-        </div>
+      <NoticeBanner notice={notice} onDismiss={() => setNotice(null)} />
 
-        {/* KPI 2: Phone Calls */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-medium">Phone Calls to 9347453135</span>
-            <Phone className="w-4 h-4 text-emerald-400" />
-          </div>
-          <div className="text-2xl font-black text-white">{formatMetric(metrics?.call_clicks, 'Calls')}</div>
-          <div className="text-[11px] text-slate-500 mt-2">
-            {isInitialLoading && 'Syncing Google Maps telemetry...'}
-            {!isInitialLoading && currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
-            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
-            {!isInitialLoading && currentState === 'API_ERROR' && 'Unavailable (API Error)'}
-            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && '0 call clicks reported by Google'}
-            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && 'Customer call clicks from profile'}
-          </div>
+      {/* Storefront Neon Telemetry KPIs */}
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3 text-xs">
+        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-4">
+          <div className="text-slate-400">Unique Visitors ({days}d)</div>
+          <div className="text-2xl font-black text-white mt-1">{summary?.unique_visitors ?? 0}</div>
         </div>
-
-        {/* KPI 3: Direction Requests */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-medium">Store Direction Requests</span>
-            <Navigation className="w-4 h-4 text-cyan-400" />
-          </div>
-          <div className="text-2xl font-black text-white">{formatMetric(metrics?.direction_requests, 'Visits')}</div>
-          <div className="text-[11px] text-slate-500 mt-2">
-            {isInitialLoading && 'Syncing Google Maps telemetry...'}
-            {!isInitialLoading && currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
-            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
-            {!isInitialLoading && currentState === 'API_ERROR' && 'Unavailable (API Error)'}
-            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && '0 directions requested from Google Maps'}
-            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && 'Customer navigation requests to hub'}
-          </div>
+        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-4">
+          <div className="text-slate-400">Page Views</div>
+          <div className="text-2xl font-black text-cyan-300 mt-1">{summary?.page_views ?? 0}</div>
         </div>
-
-        {/* KPI 4: Catalog & Web Clicks */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5">
-          <div className="flex items-center justify-between text-slate-400 mb-2">
-            <span className="text-xs font-medium">Catalog & Web Clicks</span>
-            <Globe className="w-4 h-4 text-purple-400" />
-          </div>
-          <div className="text-2xl font-black text-white">{formatMetric(metrics?.website_clicks, 'Clicks')}</div>
-          <div className="text-[11px] text-slate-500 mt-2">
-            {isInitialLoading && 'Syncing Google Maps telemetry...'}
-            {!isInitialLoading && currentState === 'NOT_CONNECTED' && 'Unavailable (OAuth Not Connected)'}
-            {!isInitialLoading && currentState === 'API_ACCESS_NOT_APPROVED' && 'Unavailable (API Pending Google Approval)'}
-            {!isInitialLoading && currentState === 'API_ERROR' && 'Unavailable (API Error)'}
-            {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && '0 web clicks reported by Google'}
-            {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && 'Clicks to dataengineer-irfan.github.io'}
-          </div>
+        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-4">
+          <div className="text-slate-400">Catalogue Opens</div>
+          <div className="text-2xl font-black text-amber-400 mt-1">{summary?.catalogue_opens ?? 0}</div>
+        </div>
+        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-4">
+          <div className="text-slate-400">WhatsApp Clicks</div>
+          <div className="text-2xl font-black text-emerald-400 mt-1">{summary?.whatsapp_clicks ?? 0}</div>
+        </div>
+        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-4">
+          <div className="text-slate-400">Quote Cart Adds</div>
+          <div className="text-2xl font-black text-purple-300 mt-1">{summary?.quote_adds ?? 0}</div>
         </div>
       </div>
 
-      {/* Breakdown Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Search breakdown */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 space-y-4">
-          <h2 className="text-sm font-bold text-white flex items-center gap-2">
-            <Search className="w-4 h-4 text-amber-400" />
-            <span>Top Search Terms Driving Profile Views</span>
-          </h2>
+      {/* Daily Trend SVG + Acquisition Channels */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-7 bg-[#0f172a] border border-slate-800 rounded-xl p-5 space-y-3 text-xs">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-amber-400" /> Daily Storefront Event Activity ({days}d)
+            </h2>
+            <span className="font-mono text-slate-400">{summary?.total_events ?? 0} total events</span>
+          </div>
 
-          <div className="space-y-3">
-            {currentState === 'LIVE_DATA_AVAILABLE' && data?.search_keywords_top && data.search_keywords_top.length > 0 ? (
-              data.search_keywords_top.map((item: any, idx: number) => {
-                const max = data.search_keywords_top[0]?.impressions || 100;
-                const pct = Math.round((item.impressions / max) * 100);
-                return (
-                  <div key={idx} className="space-y-1">
-                    <div className="flex justify-between text-xs">
-                      <span className="font-semibold text-white">{item.term}</span>
-                      <span className="font-mono text-amber-400">{item.impressions} queries</span>
-                    </div>
-                    <div className="w-full bg-[#070b14] rounded-full h-2 overflow-hidden border border-slate-800">
-                      <div 
-                        className="bg-gradient-to-r from-amber-600 to-amber-400 h-2 rounded-full"
-                        style={{ width: `${pct}%` }}
-                      ></div>
-                    </div>
+          {dailySeries.length === 0 ? (
+            <div className="py-12 text-center text-slate-500">
+              No storefront visitor telemetry events recorded in this window yet.
+            </div>
+          ) : (
+            <div className="bg-[#070b14] border border-slate-800 rounded-xl p-4">
+              <svg viewBox={`0 0 ${Math.max(dailySeries.length * 28, 280)} 110`} className="w-full h-36 overflow-visible">
+                {dailySeries.map((pt, idx) => {
+                  const barH = Math.max(4, Math.round((pt.events / maxDaily) * 80));
+                  const x = idx * 28 + 6;
+                  const y = 90 - barH;
+                  return (
+                    <g key={pt.date}>
+                      <rect x={x} y={y} width={18} height={barH} rx={3} fill="#f59e0b" opacity={0.85} />
+                      <title>{`${pt.date}: ${pt.events} events`}</title>
+                    </g>
+                  );
+                })}
+              </svg>
+              <div className="flex justify-between text-[10px] font-mono text-slate-500 mt-1">
+                <span>{dailySeries[0]?.date}</span>
+                <span>{dailySeries[dailySeries.length - 1]?.date}</span>
+              </div>
+            </div>
+          )}
+
+          {/* Top Products */}
+          {summary?.top_products?.length > 0 && (
+            <div className="pt-2 space-y-1.5">
+              <div className="font-semibold text-slate-300">Top Viewed / Quoted Products</div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {summary.top_products.map((p: any, idx: number) => (
+                  <div key={idx} className="flex items-center justify-between px-3 py-1.5 rounded bg-[#070b14] border border-slate-800">
+                    <span className="text-slate-200 truncate">{p.name}</span>
+                    <span className="font-mono text-amber-300 font-bold ml-2">{p.count}</span>
                   </div>
-                );
-              })
-            ) : (
-              <div className="p-4 bg-[#070b14] border border-slate-800/80 rounded-lg text-xs text-slate-500">
-                {isInitialLoading && 'Syncing search query telemetry from Google...'}
-                {!isInitialLoading && currentState === 'NOT_CONNECTED' && 'Search query telemetry unavailable. Connect Google Business Profile API to view keywords.'}
-                {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && 'Zero search query records reported by Google for this 30-day reporting window.'}
-                {!isInitialLoading && currentState === 'API_ERROR' && 'Search query telemetry unavailable due to API error.'}
+                ))}
               </div>
-            )}
-          </div>
+            </div>
+          )}
         </div>
 
-        {/* Device & Platform Breakdown */}
-        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 space-y-4">
+        <div className="lg:col-span-5 bg-[#0f172a] border border-slate-800 rounded-xl p-5 space-y-4 text-xs">
           <h2 className="text-sm font-bold text-white flex items-center gap-2">
-            <TrendingUp className="w-4 h-4 text-amber-400" />
-            <span>Platform & Channel Distribution</span>
+            <Activity className="w-4 h-4 text-cyan-400" /> Acquisition Sources (100% Share)
           </h2>
+          {sourceEntries.length === 0 ? (
+            <div className="py-10 text-center text-slate-500">No source attribution data recorded yet.</div>
+          ) : (
+            <div className="space-y-2.5 max-h-64 overflow-y-auto pr-1">
+              {sourceEntries.map((src) => (
+                <div key={src.name} className="space-y-1">
+                  <div className="flex justify-between">
+                    <span className="text-slate-200 font-medium truncate">{src.name}</span>
+                    <span className="font-mono text-amber-300">
+                      {src.count} ({src.pct}%)
+                    </span>
+                  </div>
+                  <div className="w-full h-1.5 bg-[#070b14] rounded-full overflow-hidden">
+                    <div className="h-full bg-cyan-400 rounded-full" style={{ width: `${Math.min(100, src.pct)}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
-          <div className="space-y-4">
-            <div className="p-3 bg-[#070b14] border border-slate-800 rounded-lg space-y-2.5 text-xs">
-              <div className="flex justify-between items-center text-slate-300">
-                <span>Google Maps (Mobile Devices):</span>
-                <span className="font-mono font-bold text-white">{formatMetric(metrics?.maps_impressions_mobile)}</span>
-              </div>
-              <div className="flex justify-between items-center text-slate-300">
-                <span>Google Search (Mobile Devices):</span>
-                <span className="font-mono font-bold text-white">{formatMetric(metrics?.search_impressions_mobile)}</span>
-              </div>
-              <div className="flex justify-between items-center text-slate-300">
-                <span>Google Search (Desktop):</span>
-                <span className="font-mono font-bold text-white">{formatMetric(metrics?.search_impressions_desktop)}</span>
-              </div>
-              <div className="flex justify-between items-center text-slate-300">
-                <span>Google Maps (Desktop):</span>
-                <span className="font-mono font-bold text-white">{formatMetric(metrics?.maps_impressions_desktop)}</span>
+          {/* Recent Events Feed */}
+          {summary?.recent_events?.length > 0 && (
+            <div className="pt-2 border-t border-slate-800 space-y-1.5">
+              <div className="font-semibold text-slate-400">Latest Storefront Events</div>
+              <div className="max-h-36 overflow-y-auto space-y-1">
+                {summary.recent_events.slice(0, 8).map((ev: any) => (
+                  <div key={ev.id} className="flex items-center justify-between text-[11px] bg-[#070b14] px-2.5 py-1 rounded">
+                    <span className="font-mono text-cyan-300">{ev.event_type}</span>
+                    <span className="text-slate-400 truncate mx-2">{ev.product_name || ev.path}</span>
+                    <span className="text-slate-500 font-mono text-[10px]">
+                      {ev.created_at ? new Date(ev.created_at).toLocaleTimeString('en-IN') : ''}
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
-
-            <div className="p-3 bg-slate-900 border border-slate-800 rounded-lg text-xs text-slate-400 leading-relaxed">
-              {isInitialLoading && (
-                <span><strong>Status:</strong> Syncing live platform distribution telemetry from Google Business Profile...</span>
-              )}
-              {!isInitialLoading && currentState === 'NOT_CONNECTED' && (
-                <span><strong>Status:</strong> Not connected to Google API. Device breakdown counters will record customer platform origin once Google OAuth is configured.</span>
-              )}
-              {!isInitialLoading && currentState === 'CONNECTED_BUT_NO_DATA' && (
-                <span><strong>Status:</strong> Connected. Google API reports zero platform interactions during this reporting window.</span>
-              )}
-              {!isInitialLoading && currentState === 'LIVE_DATA_AVAILABLE' && (
-                <span><strong>Live Telemetry:</strong> Customer platform impressions verified from official Google Performance API.</span>
-              )}
-              {currentState === 'API_ERROR' && (
-                <span className="text-rose-300"><strong>Status:</strong> API connection failure. Telemetry counters disabled.</span>
-              )}
-            </div>
-          </div>
+          )}
         </div>
       </div>
 
-      {/* Actionable Setup Card when Not Connected */}
-      {currentState === 'NOT_CONNECTED' && (
-        <div className="bg-[#0f172a] border border-amber-500/30 rounded-xl p-6 space-y-4">
-          <div className="flex items-center gap-2">
-            <ShieldAlert className="w-5 h-5 text-amber-400" />
-            <h2 className="text-base font-bold text-white">How to Stream Genuine Google Maps Telemetry for RAIS Agencies</h2>
+      {/* Social Video Telemetry (YT + IG + FB) */}
+      <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 space-y-4 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="text-sm font-bold text-white flex items-center gap-2">
+            <Video className="w-4 h-4 text-red-400" /> Live Social Video Performance (YouTube, Instagram Reels &amp; Facebook)
+          </h2>
+          {social?.summary && (
+            <div className="flex flex-wrap gap-2 font-mono text-[11px]">
+              <span className="px-2 py-0.5 rounded bg-[#070b14] border border-slate-800 text-red-300">YT Views: {social.summary.youtube_views}</span>
+              <span className="px-2 py-0.5 rounded bg-[#070b14] border border-slate-800 text-pink-300">IG Likes: {social.summary.instagram_likes}</span>
+              <span className="px-2 py-0.5 rounded bg-[#070b14] border border-slate-800 text-blue-300">FB Views: {social.summary.facebook_views}</span>
+            </div>
+          )}
+        </div>
+
+        {!social?.videos?.length ? (
+          <div className="py-8 text-center text-slate-500">
+            No published YouTube Shorts, Instagram Reels, or Facebook Videos yet.
           </div>
-          <p className="text-xs text-slate-300 leading-relaxed">
-            All telemetry metrics above strictly display <span className="font-mono text-amber-400 font-bold">—</span> because we adhere to a zero mock data guarantee. To stream genuine metrics directly from Google Maps into this dashboard:
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
-            <div className="p-3.5 bg-[#070b14] border border-slate-800 rounded-lg space-y-1.5">
-              <div className="flex items-center gap-2 text-amber-400 text-xs font-bold">
-                <span className="w-5 h-5 rounded-full bg-amber-500/20 flex items-center justify-center font-mono">1</span>
-                <span>Enable Google API</span>
-              </div>
-              <p className="text-[11px] text-slate-400">
-                In Google Cloud Console (project <strong className="text-slate-300">RAIS Growth Engine</strong>), search for and enable <strong className="text-slate-300">Google Business Profile Performance API</strong>.
-              </p>
-            </div>
-            <div className="p-3.5 bg-[#070b14] border border-slate-800 rounded-lg space-y-1.5">
-              <div className="flex items-center gap-2 text-amber-400 text-xs font-bold">
-                <span className="w-5 h-5 rounded-full bg-amber-500/20 flex items-center justify-center font-mono">2</span>
-                <span>Connect Google Account</span>
-              </div>
-              <p className="text-[11px] text-slate-400">
-                Authorize the Google Account that manages the listing <code className="text-amber-300">locations/17901714523973178723</code> in your Growth Engine Admin settings.
-              </p>
-            </div>
-            <div className="p-3.5 bg-[#070b14] border border-slate-800 rounded-lg space-y-1.5">
-              <div className="flex items-center gap-2 text-emerald-400 text-xs font-bold">
-                <span className="w-5 h-5 rounded-full bg-emerald-500/20 flex items-center justify-center font-mono">3</span>
-                <span>Live Data Sync</span>
-              </div>
-              <p className="text-[11px] text-slate-400">
-                Google will automatically sync real search queries, direction requests, and phone calls to 9347453135 with daily refreshes.
-              </p>
-            </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead className="bg-[#070b14] text-slate-400 border-b border-slate-800">
+                <tr>
+                  <th className="py-2 px-3">Video Title</th>
+                  <th className="py-2 px-3">YouTube</th>
+                  <th className="py-2 px-3">Instagram</th>
+                  <th className="py-2 px-3">Facebook</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-800">
+                {social.videos.map((v: any) => (
+                  <tr key={v.id}>
+                    <td className="py-2.5 px-3 font-semibold text-white">
+                      {v.video_title}
+                      <div className="text-[10px] text-slate-400">{v.product_name}</div>
+                    </td>
+                    <td className="py-2.5 px-3 font-mono text-slate-300">
+                      {v.youtube ? `${v.youtube.views} views · ${v.youtube.likes} likes` : v.youtube_url ? 'Published' : '—'}
+                      {v.youtube_url && (
+                        <a href={v.youtube_url} target="_blank" rel="noreferrer" className="ml-1.5 inline text-cyan-400">
+                          <ExternalLink className="w-3 h-3 inline" />
+                        </a>
+                      )}
+                    </td>
+                    <td className="py-2.5 px-3 font-mono text-slate-300">
+                      {v.instagram ? `${v.instagram.plays ?? '—'} plays · ${v.instagram.likes} likes` : v.ig_url ? 'Published' : '—'}
+                      {v.ig_url && (
+                        <a href={v.ig_url} target="_blank" rel="noreferrer" className="ml-1.5 inline text-pink-400">
+                          <ExternalLink className="w-3 h-3 inline" />
+                        </a>
+                      )}
+                    </td>
+                    <td className="py-2.5 px-3 font-mono text-slate-300">
+                      {v.facebook ? `${v.facebook.views} views · ${v.facebook.likes} likes` : v.fb_url ? 'Published' : '—'}
+                      {v.fb_url && (
+                        <a href={v.fb_url} target="_blank" rel="noreferrer" className="ml-1.5 inline text-blue-400">
+                          <ExternalLink className="w-3 h-3 inline" />
+                        </a>
+                      )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-          <div className="pt-2 flex flex-wrap items-center gap-3">
-            <a
-              href="https://console.cloud.google.com/apis/library/businessprofileperformance.googleapis.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs rounded-lg flex items-center gap-1.5 transition-colors shadow-md"
+        )}
+      </div>
+
+      {/* GA4 + Google Business Profile Telemetry */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 text-xs">
+        {/* GA4 Data API */}
+        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <Globe className="w-4 h-4 text-amber-400" /> Google Analytics 4 Data API
+            </h2>
+            <StatusBadge status={ga4?.status || 'NOT_CONFIGURED'} />
+          </div>
+
+          <form onSubmit={handleSaveGa4} className="flex gap-2">
+            <input
+              value={ga4PropertyId}
+              onChange={(e) => setGa4PropertyId(e.target.value)}
+              placeholder="Numeric GA4 Property ID (e.g., 423198765)"
+              className="flex-1 px-3 py-2 rounded-lg bg-[#070b14] border border-slate-700 text-white font-mono"
+            />
+            <button
+              type="submit"
+              disabled={savingGa4}
+              className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold flex items-center gap-1"
             >
-              <span>Enable Business Profile Performance API in Google Cloud</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-            <span className="text-xs text-slate-400">
-              Listing: <strong className="text-slate-200">RAIS Agencies Rayachoty (Beside Indel Money Bank)</strong>
-            </span>
+              <Save className="w-3.5 h-3.5" />
+              <span>{savingGa4 ? 'Saving...' : 'Save ID'}</span>
+            </button>
+          </form>
+
+          {ga4?.metrics ? (
+            <div className="grid grid-cols-2 gap-3">
+              <div className="p-3 rounded-lg bg-[#070b14] border border-slate-800">
+                <div className="text-slate-400">GA4 Sessions</div>
+                <div className="text-lg font-bold text-white">{ga4.metrics.sessions}</div>
+              </div>
+              <div className="p-3 rounded-lg bg-[#070b14] border border-slate-800">
+                <div className="text-slate-400">GA4 Total Users</div>
+                <div className="text-lg font-bold text-white">{ga4.metrics.users}</div>
+              </div>
+              <div className="p-3 rounded-lg bg-[#070b14] border border-slate-800">
+                <div className="text-slate-400">Page Views</div>
+                <div className="text-lg font-bold text-white">{ga4.metrics.page_views}</div>
+              </div>
+              <div className="p-3 rounded-lg bg-[#070b14] border border-slate-800">
+                <div className="text-slate-400">Conversions</div>
+                <div className="text-lg font-bold text-emerald-300">{ga4.metrics.conversions}</div>
+              </div>
+            </div>
+          ) : (
+            <div className="p-3 rounded-lg bg-[#070b14] border border-slate-800 text-slate-400">
+              {ga4?.message || 'Enter your numeric GA4 Property ID and authorize analytics.readonly scope to stream GA4 reports.'}
+            </div>
+          )}
+        </div>
+
+        {/* Google Business Profile Maps Performance */}
+        <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <h2 className="text-sm font-bold text-white flex items-center gap-2">
+              <Navigation className="w-4 h-4 text-emerald-400" /> Google Maps &amp; Search Telemetry
+            </h2>
+            <StatusBadge status={gbpPerf?.status || 'NOT_CONNECTED'} />
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            <div className="p-3 rounded-lg bg-[#070b14] border border-slate-800">
+              <div className="text-slate-400 flex items-center gap-1"><Eye className="w-3 h-3" /> Search &amp; Maps Views</div>
+              <div className="text-lg font-bold text-white mt-0.5">{totalGbpViews !== null ? totalGbpViews.toLocaleString() : '—'}</div>
+            </div>
+            <div className="p-3 rounded-lg bg-[#070b14] border border-slate-800">
+              <div className="text-slate-400 flex items-center gap-1"><Phone className="w-3 h-3" /> Call Clicks</div>
+              <div className="text-lg font-bold text-white mt-0.5">{gbpMetrics?.call_clicks ?? '—'}</div>
+            </div>
+            <div className="p-3 rounded-lg bg-[#070b14] border border-slate-800">
+              <div className="text-slate-400 flex items-center gap-1"><Navigation className="w-3 h-3" /> Direction Requests</div>
+              <div className="text-lg font-bold text-white mt-0.5">{gbpMetrics?.direction_requests ?? '—'}</div>
+            </div>
+            <div className="p-3 rounded-lg bg-[#070b14] border border-slate-800">
+              <div className="text-slate-400 flex items-center gap-1"><Globe className="w-3 h-3" /> Website Clicks</div>
+              <div className="text-lg font-bold text-white mt-0.5">{gbpMetrics?.website_clicks ?? '—'}</div>
+            </div>
+          </div>
+
+          <div className="p-3 rounded-lg bg-[#070b14] border border-slate-800 text-slate-400">
+            {gbpPerf?.notice || gbpPerf?.error_message || gbpPerf?.actionable_instruction || 'Real telemetry only — metrics show "—" when OAuth or Google Performance API quota approval is pending.'}
           </div>
         </div>
-      )}
+      </div>
     </div>
   );
 };
