@@ -1,7 +1,8 @@
 import React from 'react';
 import { ShoppingBag, X, MessageSquare, ArrowRight } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { BUSINESS_INFO, PRODUCTS } from '../data/catalogue';
+import { BUSINESS_INFO } from '../data/catalogue';
+import { useCatalogProducts } from '../hooks/useCatalogProducts';
 
 interface RequisitionBarProps {
   quoteCount: number;
@@ -18,12 +19,14 @@ export const RequisitionBar: React.FC<RequisitionBarProps> = ({
   onClearQuote,
   quoteItems = {}
 }) => {
+  const { products } = useCatalogProducts();
+
   // Build WhatsApp text payload with selected SKUs & quantities (Zero-Pricing Rule Compliant)
   const buildWhatsAppUrl = () => {
     const itemsList = Object.entries(quoteItems)
       .filter(([_, qty]) => qty > 0)
       .map(([sku, qty]) => {
-        const prod = PRODUCTS.find((p) => p.sku === sku);
+        const prod = products.find((p) => p.sku === sku);
         return `• ${prod ? prod.name : sku} (${prod ? prod.pack : ''}) — ${qty} Unit${qty > 1 ? 's' : ''}`;
       })
       .join('\n');

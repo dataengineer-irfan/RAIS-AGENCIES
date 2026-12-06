@@ -1,9 +1,11 @@
 import React from 'react';
-import { BUSINESS_INFO, PRODUCTS } from '../data/catalogue';
+import { BUSINESS_INFO } from '../data/catalogue';
+import { useCatalogProducts } from '../hooks/useCatalogProducts';
 import { MapPin, Snowflake, Award, ShieldCheck, Truck, Users, ArrowRight } from 'lucide-react';
 import { RaisLogo } from '../components/RaisLogo';
 
 export const AboutPage: React.FC = () => {
+  const { products } = useCatalogProducts();
   return (
     <div className="py-12 sm:py-20 bg-[#081026] text-white min-h-screen relative overflow-hidden">
       {/* Background radial ambient lights */}
@@ -55,7 +57,7 @@ export const AboutPage: React.FC = () => {
           {/* Operational Metrics Strip */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-cyan-500/20">
             <div className="p-4 rounded-2xl bg-[#081026]/80 border border-cyan-500/20 text-center">
-              <div className="font-serif text-3xl font-black text-cyan-300">{PRODUCTS.length}+</div>
+              <div className="font-serif text-3xl font-black text-cyan-300">{products.length}+</div>
               <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider mt-1">Wholesale Items</div>
             </div>
             <div className="p-4 rounded-2xl bg-[#081026]/80 border border-cyan-500/20 text-center">

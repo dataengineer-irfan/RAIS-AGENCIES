@@ -19,10 +19,11 @@ import {
   Star,
   Youtube,
 } from 'lucide-react';
-import { BUSINESS_INFO, CATEGORIES, PRODUCTS, ProductItem } from '../data/catalogue';
+import { BUSINESS_INFO, CATEGORIES, ProductItem } from '../data/catalogue';
 import { AnalyticsService } from '../services/analyticsService';
 import { assetUrl } from '../utils/assetUrl';
 import { NavPage } from '../components/Header';
+import { useCatalogProducts } from '../hooks/useCatalogProducts';
 
 interface ConnectHubPageProps {
   onNavigate: (page: NavPage, categoryCode?: string) => void;
@@ -117,7 +118,7 @@ const SYNONYM_MAP: Record<string, string[]> = {
   mojito: ['syrup', 'manama', 'crush'],
 };
 
-function findSmartProducts(query: string): ProductItem[] {
+function findSmartProducts(query: string, catalogItems: ProductItem[]): ProductItem[] {
   const clean = query.toLowerCase().trim();
   if (!clean) return [];
   const rawTokens = clean.split(/[\s,]+/).filter((t) => t.length >= 2);
@@ -128,7 +129,7 @@ function findSmartProducts(query: string): ProductItem[] {
     }
   }
 
-  const scored = PRODUCTS.map((item) => {
+  const scored = catalogItems.map((item) => {
     const haystack = `${item.name} ${item.brand} ${item.categoryName} ${item.pack} ${item.sku} ${item.description}`.toLowerCase();
     let score = 0;
     if (haystack.includes(clean)) score += 10;
@@ -184,7 +185,8 @@ export const ConnectHubPage: React.FC<ConnectHubPageProps> = ({
   const [copied, setCopied] = useState(false);
 
   const t = COPY[lang];
-  const matches = useMemo(() => findSmartProducts(query), [query]);
+  const { products: liveCatalog } = useCatalogProducts();
+  const matches = useMemo(() => findSmartProducts(query, liveCatalog), [query, liveCatalog]);
   const guidance = useMemo(() => (query.trim() ? getServiceGuidance(query, lang) : null), [query, lang]);
 
   const handleCopyUrl = () => {
@@ -378,7 +380,7 @@ export const ConnectHubPage: React.FC<ConnectHubPageProps> = ({
                   }}
                   className="px-4 py-2 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-xs transition-colors"
                 >
-                  {lang === 'te' ? 'కేటలాగ్ చూడు' : 'Browse 96 Products'}
+                  {lang === 'te' ? 'కేటలాగ్ చూడు' : `Browse ${liveCatalog.length} Products`}
                 </button>
                 <a
                   href={BUSINESS_INFO.catalogueUrl}

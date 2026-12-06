@@ -17,7 +17,7 @@ const FRIENDLY_TRIGGERS: Record<string, string> = {
   campaign_approval: 'Campaign Approved',
   publishing_completion: 'Post Published',
   publishing_failure: 'Publishing Failed',
-  customer_inactivity: 'Buyer Inactive > 14 Days',
+  customer_inactivity: 'CRM Contact Idle > 14 Days (No Interaction)',
   scheduled_time: 'One-Time Scheduled Run',
   daily_schedule: 'Daily Auto Schedule',
   weekly_schedule: 'Weekly Audit Schedule',

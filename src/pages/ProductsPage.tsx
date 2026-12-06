@@ -1,10 +1,10 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { PRODUCTS, CATEGORIES, ProductItem } from '../data/catalogue';
+import React, { useState, useMemo } from 'react';
+import { ProductItem } from '../data/catalogue';
 import { Search, Plus, Minus, FileDown, LayoutGrid, List, Info, Sparkles, Snowflake, ArrowRight, QrCode, Copy, Check, ExternalLink, X } from 'lucide-react';
 import { ProductSpecModal } from '../components/ProductSpecModal';
 import { assetUrl } from '../utils/assetUrl';
 import { AnalyticsService } from '../services/analyticsService';
-import { api } from '../services/api';
+import { useCatalogProducts } from '../hooks/useCatalogProducts';
 
 interface ProductsPageProps {
   onAddToQuote: (product: ProductItem) => void;
@@ -63,24 +63,12 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   const [specProduct, setSpecProduct] = useState<ProductItem | null>(null);
   const [showQrModal, setShowQrModal] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
-  const [liveStockMap, setLiveStockMap] = useState<Record<string, boolean>>({});
-
-  useEffect(() => {
-    api.listSkus()
-      .then((skus) => {
-        const map: Record<string, boolean> = {};
-        for (const s of skus) {
-          if (s.sku) map[s.sku] = Boolean(s.in_stock);
-        }
-        setLiveStockMap(map);
-      })
-      .catch(() => {});
-  }, []);
+  const { products, stockMap: liveStockMap, categories, isLive } = useCatalogProducts();
 
   const brands = useMemo(() => {
-    const bSet = new Set(PRODUCTS.map((p) => p.brand));
+    const bSet = new Set(products.map((p) => p.brand));
     return Array.from(bSet).sort();
-  }, []);
+  }, [products]);
 
   const popularBrands = useMemo(() => {
     return [
@@ -92,7 +80,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
   }, []);
 
   const filtered = useMemo(() => {
-    return PRODUCTS.filter((item) => {
+    return products.filter((item) => {
       const matchCat = selectedCat === 'ALL' || item.categoryCode === selectedCat;
       const matchBrand = selectedBrand === 'ALL' || item.brand === selectedBrand;
       const q = search.toLowerCase().trim();
@@ -111,13 +99,13 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
       if (sortBy === 'brand') return a.brand.localeCompare(b.brand) || a.name.localeCompare(b.name);
       return a.name.localeCompare(b.name);
     });
-  }, [selectedCat, selectedBrand, search, sortBy]);
+  }, [products, selectedCat, selectedBrand, search, sortBy]);
 
   const handleUpdate = (sku: string, delta: number) => {
     if (onUpdateQty) {
       onUpdateQty(sku, delta);
     } else if (delta > 0) {
-      const item = PRODUCTS.find((p) => p.sku === sku);
+      const item = products.find((p) => p.sku === sku);
       if (item) onAddToQuote(item);
     }
   };
@@ -152,7 +140,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               <span className="sr-only"> — Commercial Food Service Master Catalogue in Rayachoty</span>
             </h1>
             <p className="text-sm text-slate-300 mt-2 max-w-2xl leading-relaxed">
-              Wholesale products and bulk packs for Rayachoty hotels, fast food centers, cafes, and bakeries. Showing {filtered.length} products across 8 categories.
+              Wholesale products and bulk packs for Rayachoty hotels, fast food centers, cafes, and bakeries. Showing {filtered.length} products across {categories.length} categories.
             </p>
           </div>
 
@@ -225,8 +213,8 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
               onChange={(e) => setSelectedCat(e.target.value)}
               className="w-full px-3 py-2.5 bg-[#081026] border border-cyan-400/30 rounded-xl text-xs text-white focus:outline-none focus:border-cyan-300 transition-colors"
             >
-              <option value="ALL">All Categories ({CATEGORIES.length})</option>
-              {CATEGORIES.map((c) => (
+              <option value="ALL">All Categories ({categories.length})</option>
+              {categories.map((c) => (
                 <option key={c.code} value={c.code}>
                   {c.name} ({c.itemCount})
                 </option>
@@ -291,7 +279,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
           <div className="flex items-center justify-between text-xs text-slate-400 pt-3 border-t border-cyan-500/20">
             <div className="flex items-center gap-4">
               <span className="font-medium text-slate-300">
-                Showing <strong className="text-cyan-300">{filtered.length}</strong> of {PRODUCTS.length} commercial SKUs
+                Showing <strong className="text-cyan-300">{filtered.length}</strong> of {products.length} commercial SKUs
               </span>
 
               {/* View Toggle */}
@@ -391,11 +379,15 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
 
                     {/* Storage Tag */}
                     <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
-                      {liveStockMap[product.sku] === false && (
+                      {liveStockMap[product.sku] === false ? (
                         <span className="px-2 py-0.5 rounded-full bg-amber-950/90 border border-amber-400/50 text-[10px] font-bold text-amber-300 backdrop-blur-md">
                           Confirm Stock
                         </span>
-                      )}
+                      ) : isLive ? (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/50 text-[10px] font-bold text-emerald-300 backdrop-blur-md">
+                          In Stock
+                        </span>
+                      ) : null}
                       <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-400/30 text-[10px] font-bold text-cyan-300 backdrop-blur-md">
                         <Snowflake className="w-2.5 h-2.5" />
                         <span>-18°C</span>
@@ -499,6 +491,7 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                   <th className="py-3.5 px-4 font-semibold">Brand</th>
                   <th className="py-3.5 px-4 font-semibold">Category</th>
                   <th className="py-3.5 px-4 font-semibold">Pack Size</th>
+                  <th className="py-3.5 px-4 font-semibold">Stock</th>
                   <th className="py-3.5 px-4 font-mono font-semibold">HSN</th>
                   <th className="py-3.5 px-4 font-semibold text-right">Wholesale Order</th>
                 </tr>
@@ -540,6 +533,17 @@ export const ProductsPage: React.FC<ProductsPageProps> = ({
                       </td>
                       <td className="py-3.5 px-4 text-slate-400">{product.categoryName}</td>
                       <td className="py-3.5 px-4 text-white font-medium">{product.pack}</td>
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        {liveStockMap[product.sku] === false ? (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-950/90 border border-amber-400/50 text-[10px] font-bold text-amber-300">
+                            Confirm Stock
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/50 text-[10px] font-bold text-emerald-300">
+                            {isLive ? 'In Stock' : 'Available'}
+                          </span>
+                        )}
+                      </td>
                       <td className="py-3.5 px-4 font-mono text-cyan-400/80">{product.hsn || '—'}</td>
                       <td className="py-3.5 px-4 text-right">
                         {inQuote ? (

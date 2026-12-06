@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { X, Trash2, Plus, Minus, MessageSquare, CheckCircle, FileText, Send, Sparkles, Star, MapPin } from 'lucide-react';
-import { PRODUCTS, BUSINESS_INFO, ProductItem } from '../data/catalogue';
+import { BUSINESS_INFO } from '../data/catalogue';
 import { api } from '../services/api';
+import { LiveProductItem, useCatalogProducts } from '../hooks/useCatalogProducts';
 
 const REGIONAL_ROUTES = [
   'Rayachoty (Hub 516269)',
@@ -37,6 +38,7 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   const [deliveryArea, setDeliveryArea] = useState('Rayachoty');
   const [notes, setNotes] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const { products } = useCatalogProducts();
 
   if (!isOpen) return null;
 
@@ -44,10 +46,10 @@ export const QuoteModal: React.FC<QuoteModalProps> = ({
   const itemsInQuote = Object.entries(quoteItems)
     .filter(([_, qty]) => qty > 0)
     .map(([sku, qty]) => {
-      const product = PRODUCTS.find((p) => p.sku === sku);
+      const product = products.find((p) => p.sku === sku);
       return { product, qty };
     })
-    .filter((item): item is { product: ProductItem; qty: number } => Boolean(item.product));
+    .filter((item): item is { product: LiveProductItem; qty: number } => Boolean(item.product));
 
   const totalUnits = itemsInQuote.reduce((acc, curr) => acc + curr.qty, 0);
 

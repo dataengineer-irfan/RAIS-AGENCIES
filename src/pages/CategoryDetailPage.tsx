@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { CATEGORIES, PRODUCTS, ProductItem } from '../data/catalogue';
+import { ProductItem } from '../data/catalogue';
 import { Snowflake, ArrowLeft, Plus, Minus, ShieldCheck, Thermometer, LayoutGrid, List, Info } from 'lucide-react';
 import { ProductSpecModal } from '../components/ProductSpecModal';
 import { assetUrl } from '../utils/assetUrl';
+import { useCatalogProducts } from '../hooks/useCatalogProducts';
 
 interface CategoryDetailPageProps {
   categoryCode: string;
@@ -61,11 +62,12 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
 }) => {
   const [viewMode, setViewMode] = useState<'grid' | 'table'>('grid');
   const [specProduct, setSpecProduct] = useState<ProductItem | null>(null);
+  const { products: allProducts, categories, stockMap, isLive } = useCatalogProducts();
 
   const category =
-    CATEGORIES.find((c) => c.code.toUpperCase() === categoryCode.toUpperCase()) ||
-    CATEGORIES[0];
-  const products: ProductItem[] = PRODUCTS.filter(
+    categories.find((c) => c.code.toUpperCase() === categoryCode.toUpperCase()) ||
+    categories[0];
+  const products: ProductItem[] = allProducts.filter(
     (p) => p.categoryCode.toUpperCase() === category.code.toUpperCase()
   );
 
@@ -73,7 +75,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
     if (onUpdateQty) {
       onUpdateQty(sku, delta);
     } else if (delta > 0) {
-      const item = PRODUCTS.find((p) => p.sku === sku);
+      const item = allProducts.find((p) => p.sku === sku);
       if (item) onAddToQuote(item);
     }
   };
@@ -293,9 +295,20 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
                       }}
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#0f1c3f] via-transparent to-transparent opacity-80" />
-                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-400/30 text-[10px] font-bold text-cyan-300 backdrop-blur-md">
-                      <Snowflake className="w-2.5 h-2.5" />
-                      <span>-18°C</span>
+                    <div className="absolute top-2.5 right-2.5 flex items-center gap-1.5">
+                      {stockMap[product.sku] === false ? (
+                        <span className="px-2 py-0.5 rounded-full bg-amber-950/90 border border-amber-400/50 text-[10px] font-bold text-amber-300 backdrop-blur-md">
+                          Confirm Stock
+                        </span>
+                      ) : isLive ? (
+                        <span className="px-2 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/50 text-[10px] font-bold text-emerald-300 backdrop-blur-md">
+                          In Stock
+                        </span>
+                      ) : null}
+                      <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-950/80 border border-cyan-400/30 text-[10px] font-bold text-cyan-300 backdrop-blur-md">
+                        <Snowflake className="w-2.5 h-2.5" />
+                        <span>-18°C</span>
+                      </div>
                     </div>
                   </div>
 
@@ -383,6 +396,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
                   <th className="py-3.5 px-4 font-semibold">Product Name</th>
                   <th className="py-3.5 px-4 font-semibold">Brand</th>
                   <th className="py-3.5 px-4 font-semibold">Pack Size</th>
+                  <th className="py-3.5 px-4 font-semibold">Stock</th>
                   <th className="py-3.5 px-4 font-mono font-semibold">HSN</th>
                   <th className="py-3.5 px-4 font-semibold text-right">Wholesale Order</th>
                 </tr>
@@ -400,6 +414,17 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
                       </td>
                       <td className="py-3.5 px-4 text-slate-300">{product.brand}</td>
                       <td className="py-3.5 px-4 text-white font-medium">{product.pack}</td>
+                      <td className="py-3.5 px-4 whitespace-nowrap">
+                        {stockMap[product.sku] === false ? (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-amber-950/90 border border-amber-400/50 text-[10px] font-bold text-amber-300">
+                            Confirm Stock
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center px-2 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/50 text-[10px] font-bold text-emerald-300">
+                            {isLive ? 'In Stock' : 'Available'}
+                          </span>
+                        )}
+                      </td>
                       <td className="py-3.5 px-4 font-mono text-cyan-400/80">{product.hsn || '—'}</td>
                       <td className="py-3.5 px-4 text-right">
                         {inQuote ? (
@@ -435,7 +460,7 @@ export const CategoryDetailPage: React.FC<CategoryDetailPageProps> = ({
             Explore Other Wholesale Categories
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
-            {CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <button
                 key={cat.code}
                 onClick={() => onSelectCategory(cat.code)}

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { invalidateCatalogCache } from '../../hooks/useCatalogProducts';
 import {
   Check,
   CheckCircle2,
@@ -226,6 +227,7 @@ export const BusinessInfoManagerView: React.FC<BusinessInfoManagerViewProps> = (
     try {
       const updated = await api.updateSku(sku.id, { in_stock: !sku.in_stock });
       setSkus((prev) => prev.map((s) => (s.id === sku.id ? updated : s)));
+      invalidateCatalogCache();
       setNotice({
         text: `${updated.name} marked ${updated.in_stock ? 'IN STOCK (-18°C)' : 'OUT OF STOCK'}. Storefront syncs live!`,
         tone: 'success',
@@ -294,10 +296,12 @@ export const BusinessInfoManagerView: React.FC<BusinessInfoManagerViewProps> = (
       if (editingSku) {
         const updated = await api.updateSku(editingSku.id, payload);
         setSkus((prev) => prev.map((s) => (s.id === editingSku.id ? updated : s)));
+        invalidateCatalogCache();
         setNotice({ text: `Updated SKU ${updated.sku}.`, tone: 'success' });
       } else {
         const created = await api.addSku(payload);
         setSkus((prev) => [created, ...prev]);
+        invalidateCatalogCache();
         setNotice({ text: `Added new SKU ${created.sku} to Neon Postgres!`, tone: 'success' });
       }
       setShowSkuModal(false);
@@ -837,6 +841,7 @@ export const BusinessInfoManagerView: React.FC<BusinessInfoManagerViewProps> = (
           if (!deleteSkuTarget) return;
           await api.deleteSku(deleteSkuTarget.id);
           setSkus((prev) => prev.filter((s) => s.id !== deleteSkuTarget.id));
+          invalidateCatalogCache();
           setDeleteSkuTarget(null);
           onStatsChange?.();
         }}

@@ -1,5 +1,5 @@
 import React from 'react';
-import { CATEGORIES, PRODUCTS } from '../data/catalogue';
+import { useCatalogProducts } from '../hooks/useCatalogProducts';
 import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { assetUrl } from '../utils/assetUrl';
@@ -34,6 +34,8 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
   selectedCategory,
   onSelectCategory
 }) => {
+  const { products, categories } = useCatalogProducts();
+
   return (
     <section id="categories" className="pt-8 pb-12 sm:pb-14 scroll-mt-28 bg-[#081026] text-white border-b border-cyan-500/20 relative overflow-hidden">
       {/* Background radial blue ambient glow */}
@@ -60,7 +62,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
 
         {/* Category Grid — 4 Columns on Desktop, 2 on Mobile */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-          {CATEGORIES.map((cat, index) => {
+          {categories.map((cat, index) => {
             const isSelected = selectedCategory === cat.code;
             const assetInfo = CATEGORY_PLINTH_IMAGES[cat.code] || { image: cat.image };
 
@@ -136,7 +138,7 @@ export const CategoryGrid: React.FC<CategoryGridProps> = ({
               onClick={() => onSelectCategory('ALL')}
               className="inline-flex items-center gap-2 px-5 py-2 rounded-full border border-cyan-400/40 bg-white/5 hover:bg-white/10 text-xs font-bold text-cyan-200 transition-colors"
             >
-              <span>Show All Products ({PRODUCTS.length})</span>
+              <span>Show All Products ({products.length})</span>
             </button>
           </div>
         )}

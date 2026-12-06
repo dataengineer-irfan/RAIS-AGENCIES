@@ -542,7 +542,7 @@ export const B2BLeadsView: React.FC<B2BLeadsViewProps> = ({ onStatsChange }) => 
       const res = await api.triggerInactiveBuyerAlerts(inactiveDays);
       setInactiveBuyers(res.buyers || []);
       setNotice({
-        text: `Checked ${res.inactive_count} inactive buyers (>${inactiveDays}d); triggered ${res.workflows_triggered} re-order workflow(s).`,
+        text: `Scanned ${res.inactive_count} CONVERTED/QUOTED CRM leads (${inactiveDays}+ days without logged CRM interaction); triggered ${res.workflows_triggered} follow-up workflow(s). Note: based on CRM interaction timestamps, not billing/purchase history.`,
         tone: 'success',
       });
     } catch (err: any) {
@@ -598,7 +598,7 @@ export const B2BLeadsView: React.FC<B2BLeadsViewProps> = ({ onStatsChange }) => 
           { id: 'crm', label: `CRM Pipeline (${leads.length})`, icon: Users },
           { id: 'quotes', label: `Wholesale Quotes (${enquiries.length || 'Desk'})`, icon: FileText },
           { id: 'discovery', label: 'Google Places Discovery', icon: Compass },
-          { id: 'inactive', label: 'Inactive Re-Order Alerts', icon: Clock },
+          { id: 'inactive', label: 'CRM Inactivity Nudge', icon: Clock },
         ].map((t) => {
           const Icon = t.icon;
           const active = subTab === t.id;
@@ -1015,9 +1015,14 @@ export const B2BLeadsView: React.FC<B2BLeadsViewProps> = ({ onStatsChange }) => 
         <div className="space-y-4">
           <div className="bg-[#0f172a] border border-slate-800 rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-bold text-white">Distributor Re-Order Inactivity Radar</h2>
-              <p className="text-xs text-slate-400">
-                Flags CONVERTED &amp; QUOTED B2B accounts with zero logged orders/interactions in the last {inactiveDays}+ days and triggers `customer_inactivity` workflows.
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-sm font-bold text-white">CRM Interaction Inactivity Radar (Lead Touchpoints)</h2>
+                <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
+                  CRM Interactions Only · Purchase History Not Connected
+                </span>
+              </div>
+              <p className="text-xs text-slate-400 mt-1">
+                Flags CONVERTED &amp; QUOTED CRM accounts with zero logged CRM calls, WhatsApp messages, or notes in the last {inactiveDays}+ days and triggers `customer_inactivity` workflows. Calculated from <code>last_interaction_at</code> / <code>created_at</code>, NOT billing or invoice order history.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -1030,10 +1035,10 @@ export const B2BLeadsView: React.FC<B2BLeadsViewProps> = ({ onStatsChange }) => 
                 }}
                 className="px-3 py-2 rounded-lg bg-[#070b14] border border-slate-700 text-white"
               >
-                <option value={7}>7+ Days Idle</option>
-                <option value={14}>14+ Days Idle</option>
-                <option value={21}>21+ Days Idle</option>
-                <option value={30}>30+ Days Idle</option>
+                <option value={7}>7+ Days No CRM Touchpoint</option>
+                <option value={14}>14+ Days No CRM Touchpoint</option>
+                <option value={21}>21+ Days No CRM Touchpoint</option>
+                <option value={30}>30+ Days No CRM Touchpoint</option>
               </select>
               <button
                 onClick={handleTriggerInactiveAlerts}
@@ -1041,16 +1046,16 @@ export const B2BLeadsView: React.FC<B2BLeadsViewProps> = ({ onStatsChange }) => 
                 className="px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold flex items-center gap-1.5 disabled:opacity-50"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>{triggeringInactive ? 'Running Alerts...' : 'Run Re-Order Workflows'}</span>
+                <span>{triggeringInactive ? 'Running Alerts...' : 'Trigger CRM Follow-Up Workflows'}</span>
               </button>
             </div>
           </div>
 
           {loadingInactive ? (
-            <div className="py-12 text-center text-slate-500 text-xs">Scanning B2B accounts...</div>
+            <div className="py-12 text-center text-slate-500 text-xs">Scanning CRM B2B interaction logs...</div>
           ) : inactiveBuyers.length === 0 ? (
             <div className="py-12 text-center text-emerald-400 text-xs bg-[#0f172a] border border-slate-800 rounded-xl">
-              All CONVERTED/QUOTED B2B accounts have recent depot interactions within the last {inactiveDays} days.
+              All CONVERTED/QUOTED CRM accounts have a logged CRM interaction within the last {inactiveDays} days. (Note: billing invoice purchase dates are not tracked here.)
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1066,7 +1071,7 @@ export const B2BLeadsView: React.FC<B2BLeadsViewProps> = ({ onStatsChange }) => 
                         </div>
                       </div>
                       <span className="px-2 py-0.5 rounded bg-rose-500/15 text-rose-300 border border-rose-500/30 font-mono text-[10px] font-bold">
-                        {b.days_since_interaction}d idle
+                        {b.days_since_interaction}d since CRM touchpoint
                       </span>
                     </div>
                     {b.product_interest && (

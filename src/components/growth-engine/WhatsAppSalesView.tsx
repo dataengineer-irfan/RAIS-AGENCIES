@@ -8,7 +8,7 @@ import {
   UserCheck,
   Users,
 } from 'lucide-react';
-import { api } from '../../services/api';
+import { api, API_HOST } from '../../services/api';
 import { NoticeBanner, StatusBadge } from './uiShared';
 
 export const WhatsAppSalesView: React.FC = () => {
@@ -259,6 +259,13 @@ export const WhatsAppSalesView: React.FC = () => {
                   className="px-3 py-2 rounded-lg bg-[#070b14] border border-slate-700 text-white font-mono"
                 />
               </div>
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] bg-[#070b14] border border-slate-800 rounded-lg px-3 py-2 text-slate-300">
+                <span>
+                  Meta Webhook Callback URL:{' '}
+                  <code className="text-emerald-300 font-mono">{API_HOST.replace(/\/$/, '')}/api/v1/whatsapp/webhook</code>
+                </span>
+                <span className="text-amber-300">Subscribe fields: messages · message_template_status_update</span>
+              </div>
               <div className="flex justify-end">
                 <button type="submit" className="px-4 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold">
                   Verify &amp; Save Cloud API Credentials
@@ -314,7 +321,18 @@ export const WhatsAppSalesView: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <label className="text-slate-300 font-semibold block">Verified Templates &amp; Parameters</label>
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <label className="text-slate-300 font-semibold block">WhatsApp Message Templates</label>
+                  {templates.some((t) => t.source === 'meta_graph_api' && t.verified) ? (
+                    <span className="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold">
+                      Synced from Meta WABA
+                    </span>
+                  ) : (
+                    <span className="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-bold">
+                      Unverified Local Presets · Connect WABA ID to Sync Approved Templates
+                    </span>
+                  )}
+                </div>
                 <div className="grid grid-cols-2 gap-2">
                   <input
                     value={templateParam1}
@@ -335,13 +353,22 @@ export const WhatsAppSalesView: React.FC = () => {
                       key={t.name}
                       type="button"
                       onClick={() => handleApplyTemplate(t)}
-                      className={`px-2.5 py-1 rounded border text-[11px] ${
+                      className={`px-2.5 py-1 rounded border text-[11px] flex items-center gap-1.5 ${
                         selectedTemplate === t.name
                           ? 'bg-emerald-500/20 border-emerald-500/40 text-emerald-300 font-bold'
                           : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border-slate-700'
                       }`}
                     >
-                      {(t.language || 'en').toUpperCase()}: {t.name}
+                      <span>{(t.language || 'en').toUpperCase()}: {t.name}</span>
+                      <span
+                        className={`px-1.5 py-0.5 rounded text-[9px] font-mono ${
+                          t.verified
+                            ? 'bg-emerald-500/20 text-emerald-300'
+                            : 'bg-amber-500/15 text-amber-300'
+                        }`}
+                      >
+                        {t.verified ? 'APPROVED' : t.status || 'SAMPLE'}
+                      </span>
                     </button>
                   ))}
                 </div>
@@ -459,7 +486,7 @@ export const WhatsAppSalesView: React.FC = () => {
             <div>
               <h2 className="text-sm font-bold text-white">Instagram Comments (&quot;RATES&quot; / &quot;PRICE&quot;) &amp; Meta DM Webhook Inbox</h2>
               <p className="text-slate-400 mt-0.5">
-                Webhook URL: <code>/api/v1/meta/webhook</code> · High-intent comments auto-log CRM leads &amp; trigger `new_enquiry`. Replies here obey the Master Kill Switch.
+                Webhook Callback URL: <code className="text-pink-300 font-mono">{API_HOST.replace(/\/$/, '')}/api/v1/meta/webhook</code> · Subscribe Meta App Webhooks to Instagram <code>comments</code> &amp; <code>messages</code> with verify token configured in backend.
               </p>
             </div>
             <span className="px-2.5 py-1 rounded bg-pink-500/15 text-pink-300 border border-pink-500/30 font-mono">
@@ -468,8 +495,13 @@ export const WhatsAppSalesView: React.FC = () => {
           </div>
 
           {webhookEvents.length === 0 ? (
-            <div className="py-12 text-center text-slate-500 text-xs bg-[#0f172a] border border-slate-800 rounded-xl">
-              No Instagram comment or DM webhook events received yet. Connect Meta Webhooks to <code>/api/v1/meta/webhook</code> to capture live buyer inquiries automatically.
+            <div className="py-12 text-center text-slate-400 text-xs bg-[#0f172a] border border-slate-800 rounded-xl space-y-2 px-4">
+              <p>
+                No live Instagram comment or DM webhook events have arrived from Meta yet.
+              </p>
+              <p className="text-slate-500">
+                Ensure your Meta App Dashboard subscribes this callback URL (<code>{API_HOST.replace(/\/$/, '')}/api/v1/meta/webhook</code>) to <code>comments</code> &amp; <code>messages</code> and App Mode is Live for public Instagram accounts.
+              </p>
             </div>
           ) : (
             <div className="space-y-3">

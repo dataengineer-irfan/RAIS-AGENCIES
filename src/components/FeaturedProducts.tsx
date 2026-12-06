@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
-import { PRODUCTS, ProductItem, CATEGORIES } from '../data/catalogue';
+import { ProductItem } from '../data/catalogue';
+import { useCatalogProducts } from '../hooks/useCatalogProducts';
 import { Search, Plus, Minus, Info, Sparkles, LayoutGrid, ListFilter } from 'lucide-react';
 import { ProductSpecModal } from './ProductSpecModal';
 import { motion } from 'framer-motion';
@@ -114,13 +115,14 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
   const [selectedBrand, setSelectedBrand] = useState('ALL');
   const [specProduct, setSpecProduct] = useState<ProductItem | null>(null);
   const [viewMode, setViewMode] = useState<'panels' | 'packshots'>('panels');
+  const { products, categories, stockMap, isLive } = useCatalogProducts();
 
   const popularBrands = useMemo(() => {
     return ['Triken', 'ITC Master Chef', 'Milky Mist', 'Del Monte', 'Amul', "Chef's Art", 'Varuna', 'Madhusudan', 'McCain', 'Foodrite', 'Godrej', 'VKL', 'Signature', 'MANAMA'];
   }, []);
 
   const filteredProducts = useMemo(() => {
-    return PRODUCTS.filter((item) => {
+    return products.filter((item) => {
       const matchesCategory = selectedCategory === 'ALL' || item.categoryCode === selectedCategory;
       const matchesBrand = selectedBrand === 'ALL' || item.brand.toLowerCase().includes(selectedBrand.toLowerCase());
       const q = searchQuery.toLowerCase().trim();
@@ -135,16 +137,16 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
         (item.keywords && item.keywords.some((k) => k.toLowerCase().includes(q)));
       return matchesCategory && matchesBrand && matchesSearch;
     });
-  }, [selectedCategory, selectedBrand, searchQuery]);
+  }, [products, selectedCategory, selectedBrand, searchQuery]);
 
   // Group products by category for panels view
   const activeCategories = useMemo(() => {
-    return CATEGORIES.filter((cat) => {
+    return categories.filter((cat) => {
       if (selectedCategory !== 'ALL' && cat.code !== selectedCategory) return false;
       // Has at least one product matching current search & brand
       return filteredProducts.some((p) => p.categoryCode === cat.code);
     });
-  }, [selectedCategory, filteredProducts]);
+  }, [categories, selectedCategory, filteredProducts]);
 
   // Balance categories across two continuous columns to eliminate uneven grid row gaps
   const [col1Categories, col2Categories] = useMemo(() => {
@@ -174,12 +176,12 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
     if (onUpdateQty) {
       onUpdateQty(sku, delta);
     } else if (delta > 0) {
-      const item = PRODUCTS.find((p) => p.sku === sku);
+      const item = products.find((p) => p.sku === sku);
       if (item) onAddToQuote(item);
     }
   };
 
-  const renderCategoryPanel = (cat: (typeof CATEGORIES)[0], catIdx: number) => {
+  const renderCategoryPanel = (cat: (typeof categories)[0], catIdx: number) => {
     const catProducts = filteredProducts.filter((p) => p.categoryCode === cat.code);
     const headerImg = CATEGORY_PLINTH_IMAGES[cat.code] || cat.image;
 
@@ -252,6 +254,14 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                       <>
                         <span className="hidden sm:inline">·</span>
                         <span className="hidden sm:inline text-[11px] text-cyan-400/80">HSN {product.hsn}</span>
+                      </>
+                    )}
+                    {isLive && (
+                      <>
+                        <span>·</span>
+                        <span className={stockMap[product.sku] === false ? 'text-amber-300 font-semibold' : 'text-emerald-300 font-semibold'}>
+                          {stockMap[product.sku] === false ? 'Confirm Stock' : 'In Stock'}
+                        </span>
                       </>
                     )}
                   </div>
@@ -386,10 +396,10 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                 : 'border-cyan-500/25 bg-[#0f1c3f]/80 text-slate-300 hover:border-cyan-400/60 hover:text-white'
             }`}
           >
-            All Products ({PRODUCTS.length})
+            All Products ({products.length})
           </button>
 
-          {CATEGORIES.map((cat) => {
+          {categories.map((cat) => {
             const isSelected = selectedCategory === cat.code;
             return (
               <button
@@ -519,6 +529,17 @@ export const FeaturedProducts: React.FC<FeaturedProductsProps> = ({
                       {qty > 0 && (
                         <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-cyan-400 text-slate-950 text-[10px] font-black uppercase tracking-wider shadow-md">
                           {qty} in quote
+                        </div>
+                      )}
+                      {qty === 0 && isLive && (
+                        <div
+                          className={`absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-md ${
+                            stockMap[product.sku] === false
+                              ? 'bg-amber-950/90 border border-amber-400/50 text-amber-300'
+                              : 'bg-emerald-950/90 border border-emerald-400/50 text-emerald-300'
+                          }`}
+                        >
+                          {stockMap[product.sku] === false ? 'Confirm Stock' : 'In Stock'}
                         </div>
                       )}
                     </div>

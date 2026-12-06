@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, MessageSquare, MapPin, Sparkles, Box, UtensilsCrossed, Store, Phone } from 'lucide-react';
-import { BUSINESS_INFO, PRODUCTS } from '../data/catalogue';
+import { BUSINESS_INFO } from '../data/catalogue';
+import { useCatalogProducts } from '../hooks/useCatalogProducts';
 import { ThreeSubZeroCanvas } from './ThreeSubZeroCanvas';
 import { HeroFoodStage } from './HeroFoodStage';
 import { assetUrl } from '../utils/assetUrl';
@@ -21,6 +22,7 @@ const SECTOR_WORDS = [
 export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
   const [activeViewer, setActiveViewer] = useState<'hub' | 'triken' | 'stage'>('hub');
   const [tickerIndex, setTickerIndex] = useState(0);
+  const { products } = useCatalogProducts();
 
   React.useEffect(() => {
     const timer = setInterval(() => {
@@ -180,7 +182,7 @@ export const Hero: React.FC<HeroProps> = ({ onOpenQuote }) => {
             >
               <div className="px-4 py-3 sm:px-5 sm:py-3.5">
                 <div className="font-serif text-2xl sm:text-3xl font-black bg-gradient-to-b from-white to-cyan-200 bg-clip-text text-transparent">
-                  {PRODUCTS.length}+
+                  {products.length}+
                 </div>
                 <div className="pt-0.5 text-[10px] sm:text-xs font-bold uppercase tracking-wider text-slate-400">
                   Products in Stock
