@@ -165,7 +165,17 @@ export const GoogleConnectionView: React.FC<GoogleConnectionViewProps> = ({ onSt
     setSyncingReviews(true);
     try {
       const res = await api.syncReviews();
-      setNotice({ text: `Synced reviews (${res.new_reviews_synced} new imported).`, tone: 'success' });
+      if (res?.status && res.status !== 'SUCCESS') {
+        setNotice({
+          text: res.message || res.detail || `Google review sync failed (${res.status}).`,
+          tone: 'error',
+        });
+        return;
+      }
+      setNotice({
+        text: res?.message || `Synced reviews (${res?.new_reviews_synced ?? 0} new imported).`,
+        tone: 'success',
+      });
       await loadReviews();
       onStatsChange?.();
     } catch (err: any) {

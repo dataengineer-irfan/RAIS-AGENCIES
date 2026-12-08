@@ -401,11 +401,11 @@ export const api = {
   },
   syncReviews: async (): Promise<any> => {
     const res = await authFetch(`${BASE_URL}/reviews/sync`, { method: 'POST' });
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.detail || `HTTP ${res.status}: Failed to sync reviews with Google`);
+      throw new Error(data.detail || data.message || `HTTP ${res.status}: Failed to sync reviews with Google`);
     }
-    return await res.json();
+    return data;
   },
   createTestReview: async (authorName?: string, rating?: number, comment?: string): Promise<any> => {
     const params = new URLSearchParams();
