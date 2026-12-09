@@ -5,7 +5,7 @@
   <!-- Home Showroom with Geotagged Shop & Depot Photos -->
   <url>
     <loc>https://dataengineer-irfan.github.io/RAIS-AGENCIES/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -28,6 +28,26 @@
     <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
+  </url>
+
+  <!-- Product Landing Page: Del Monte Foodcraft Chocolate Syrup & Mrs. Foodrite Chocolate Dressing 1.3 kg -->
+  <url>
+    <loc>https://dataengineer-irfan.github.io/RAIS-AGENCIES/chocolate-syrup-dressing-rayachoty.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://dataengineer-irfan.github.io/RAIS-AGENCIES/assets/products/delmonte_foodcraft_chocolate_syrup.jpg</image:loc>
+      <image:title>Del Monte Foodcraft Chocolate Syrup Wholesale in Rayachoty</image:title>
+      <image:caption>Del Monte Foodcraft Chocolate Syrup 1kg squeeze bottle stocked at RAIS Agencies Rayachoty</image:caption>
+      <image:geo_location>Rayachoty, Andhra Pradesh, India</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://dataengineer-irfan.github.io/RAIS-AGENCIES/assets/products/mrs_foodrite_chocolate_dressing_1_3kg.jpg</image:loc>
+      <image:title>Mrs. Foodrite Chocolate Dressing 1.3 kg in Rayachoty</image:title>
+      <image:caption>Mrs. Foodrite Chocolate Dressing 1.3 kg commercial bottle stocked at RAIS Agencies Rayachoty</image:caption>
+      <image:geo_location>Rayachoty, Andhra Pradesh, India</image:geo_location>
+    </image:image>
   </url>
 
   <!-- 1-Tap Connect Hub (WhatsApp, Maps, Full Catalogue, Social) -->

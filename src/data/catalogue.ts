@@ -1156,15 +1156,15 @@ const RAW_PRODUCTS: ProductItem[] = [
     sku: 'SYRUPS-012',
     categoryCode: 'SYRUPS',
     categoryName: 'Mojito Syrups & Fruit Crushes',
-    name: "Mrs. Foodrite Thick Chocolate Dressing (1 KG)",
+    name: "Mrs. Foodrite Chocolate Dressing (1.3 KG)",
     brand: 'Foodrite',
-    pack: '1kg',
+    pack: '1.3 kg',
     hsn: '21069099',
     price: 215.0,
-    image: '/assets/products/foodrite_thick_chocolate_bottle.jpg',
-    isFeatured: false,
-    description: "Mrs. Foodrite Thick Chocolate Dressing (1 KG squeeze bottle). Glossy rich cocoa topping for thick shakes, waffle drizzles, pancakes, sundaes & dessert parlours in Rayachoty.",
-    keywords: ["Foodrite chocolate dressing", "thick chocolate sauce", "chocolate syrup 1kg", "waffle topping"]
+    image: '/assets/products/mrs_foodrite_chocolate_dressing_1_3kg.jpg',
+    isFeatured: true,
+    description: "Mrs. Foodrite Chocolate Dressing (1.3 kg commercial squeeze bottle). Thick glossy cocoa dressing & topping for thick shakes, waffle drizzles, pancakes, sundaes, brownies & dessert parlours in Rayachoty.",
+    keywords: ["Mrs. Foodrite chocolate dressing", "Mrs Foodrite chocolate dressing 1.3kg", "Foodrite chocolate dressing", "chocolate syrup 1.3 kg", "waffle topping"]
   },
   {
     sku: 'SYRUPS-013',
@@ -1177,8 +1177,8 @@ const RAW_PRODUCTS: ProductItem[] = [
     price: 240.0,
     image: '/assets/products/delmonte_foodcraft_chocolate_syrup.jpg',
     isFeatured: true,
-    description: "Del Monte Quality Foodcraft Rich Chocolate Syrup (1 KG squeeze bottle). Smooth velvety cocoa syrup engineered for cafe cold coffees, thick chocolate shakes, sundae ice creams & brownies in Rayachoty.",
-    keywords: ["Del Monte chocolate syrup", "Foodcraft chocolate syrup", "cold coffee syrup", "chocolate milkshake sauce", "1kg"]
+    description: "Del Monte Quality Foodcraft Chocolate Syrup (1 KG squeeze bottle). Rich smooth cocoa syrup engineered for cafe cold coffees, thick chocolate milkshakes, ice cream sundaes & bakery desserts in Rayachoty.",
+    keywords: ["Del Monte Foodcraft chocolate syrup", "Foodcraft chocolate syrup", "Del Monte chocolate syrup", "cold coffee syrup", "chocolate milkshake sauce", "1kg"]
   },
   {
     sku: 'SYRUPS-014',
